@@ -1,5 +1,16 @@
 window.beezKneesBlogPosts = [
   {
+    title: "Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know",
+    slug: "compulsory-beebase-registration-2028",
+    category: "Bee Health",
+    date: "13 December 2026",
+    isoDate: "2026-12-13",
+    isoModified: "2026-12-13",
+    image: "assets/images/beekeeper-inspecting-frames.webp",
+    alt: "Beekeeper examining a brood frame covered with honeybees during a hive inspection",
+    excerpt: "Compulsory BeeBase registration is planned for March 2028, including hobby beekeepers with just one or two colonies. Discover what the proposed changes mean, why registration matters, what records may be required and how UK beekeepers can prepare."
+  },
+  {
     title: "How Can I Tell If My Bees Are Alive in Winter?",
     slug: "how-to-tell-if-bees-are-alive-in-winter",
     category: "Winter Beekeeping",
