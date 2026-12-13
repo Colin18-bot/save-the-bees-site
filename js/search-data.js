@@ -2,14 +2,14 @@ window.searchData = [
   {
     "title": "BeezKnees | UK Beekeeping Guides & HiveTag Records",
     "url": "/",
-    "description": "Practical UK beekeeping guides for beginners, covering seasonal tasks, hive health, bee diseases, equipment, swarm control and HiveTag records.",
-    "keywords": "beekeeping UK, UK beekeeping guide, beekeeping for beginners UK, seasonal beekeeping tasks, hive care, bee diseases UK, pollinator protection, apiary tips, swarm control, beekeeping equipment"
+    "description": "Practical UK beekeeping guides, seasonal tasks, bee health and swarm control, plus HiveTag for free hive inspections and veterinary medicine records.",
+    "keywords": "beekeeping UK, UK beekeeping guide, beekeeping for beginners UK, seasonal beekeeping tasks, hive care, bee diseases UK, pollinator protection, apiary tips, swarm control, beekeeping equipment, HiveTag, beekeeping records app, hive inspection records, veterinary medicine records, varroa treatment records, free hive inspections, free veterinary medicine records"
   },
   {
     "title": "About BeezKnees | UK Beekeeping Guides & HiveTag",
     "url": "/about-us",
-    "description": "Learn about BeezKnees, a UK beekeeping website by Colin Chorley offering beginner-friendly guides, seasonal advice, and HiveTag hive record tools.",
-    "keywords": "about BeezKnees, Colin Chorley, UK beekeeping, beekeeping guides UK, beginner beekeeping UK, honeybee conservation, hive health, pollinators, HiveTag records, apiary inspections"
+    "description": "Meet Colin Chorley, the South Wales beekeeper behind BeezKnees and HiveTag: practical UK beekeeping guides, pollinator support and digital hive records.",
+    "keywords": "about BeezKnees, Colin Chorley, UK beekeeping, beekeeping guides UK, beginner beekeeping UK, honeybee conservation, hive health, pollinators, HiveTag records, apiary inspections, South Wales beekeeper, pollinator support, HiveTag beekeeping app, hive inspections, veterinary medicine records, colony health, founder of BeezKnees, creator of HiveTag"
   },
   {
     "title": "Adding Supers UK | When to Add Honey Supers | BeezKnees",
@@ -368,14 +368,14 @@ window.searchData = [
   {
   "title": "Beekeeping App UK | HiveTag Records App | BeezKnees",
   "url": "/hivetag-app",
-  "description": "HiveTag is a UK beekeeping records app for inspections, apiaries, hives, tasks and logbook records, with Premium structured Feeding, Queen Records, Hive Health, reports, finance tools and NFC tags.",
-  "keywords": "beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, hive feeding records, bee feeding records, beekeeping feeding app, sugar syrup calculator, feeding bees app, Queen Records, Hive Health, colony health check, bee disease helper, varroa symptoms, foulbrood signs, chalkbrood, nosema, NFC hive tags, Cardiff beekeeping, Vale of Glamorgan beekeeper, South Wales beekeeping, HiveTag"
+  "description": "HiveTag is a UK beekeeping app with free inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds unlimited apiaries and hives, Hive Health, Queen Records, structured Feeding, reports, finance and optional NFC tags.",
+  "keywords": "beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, hive feeding records, bee feeding records, beekeeping feeding app, sugar syrup calculator, feeding bees app, Queen Records, Hive Health, colony health check, varroa symptoms, foulbrood signs, chalkbrood, nosema, NFC hive tags, Cardiff beekeeping, Vale of Glamorgan beekeeper, South Wales beekeeping, HiveTag, queen bee records, queen history, queen management, colony health, bee disease symptoms, veterinary medicine records, bee treatment records, varroa treatment tracking, beekeeping medicine register, free beekeeping app, free veterinary medicine records, medicine purchases, batch numbers, multi hive treatments, planned removal dates, treatment completion, overdue treatments, unused medicine disposal, treatment calendar, Varroa observations, inspection photos, frame counts, all hives tasks, logbook, local weather, seasonal notes, Asian Hornet Centre, queen histories, queenless colony plans, home reared queens, colony unions, swarm recovery, structured feeding, printable veterinary medicine register, PDF reports, CSV export, Excel reports, inventory, sales, expenses, finance, optional NFC, unlimited apiaries and hives, Premium, £4.99 per month"
 },
 {
   "title": "HiveTag Association Partner Programme | UK Beekeeping Associations",
   "url": "/hivetag-association-partner-program",
-  "description": "HiveTag Association Partner Programme for UK beekeeping associations, offering members 20% off Premium, complimentary association accounts and early feature input.",
-  "keywords": "HiveTag association partner programme, HiveTag partners, beekeeping association, beekeeping associations UK, beekeeping clubs UK, beekeeper member benefits, association member discount, HiveTag discount, HiveTag Premium discount, beekeeping app discount, beekeeping records app, hive records, apiary records, inspection records, queen records, digital beekeeping records, complimentary Premium accounts, association partnership, UK beekeepers"
+  "description": "UK beekeeping associations: 20% off HiveTag Premium for members, free medicine records and up to three complimentary Premium accounts for associations.",
+  "keywords": "HiveTag association partner programme, HiveTag partners, beekeeping association, beekeeping associations UK, beekeeping clubs UK, beekeeper member benefits, association member discount, HiveTag discount, HiveTag Premium discount, beekeeping app discount, beekeeping records app, hive records, apiary records, inspection records, queen records, digital beekeeping records, complimentary Premium accounts, association partnership, UK beekeepers, HiveTag, beekeeping associations, beekeeping clubs, beekeeping software, beekeeping app, queen management, Hive Health, colony health, UK beekeeping, beekeeping association discount, HiveTag Premium, veterinary medicine records, Varroa treatment records, colony management, structured feeding, seasonal beekeeper notes, 20% member discount, free veterinary medicine records, association mentoring"
 },
 {
   "title": "Honey Extraction UK | Harvest & Bottle Honey | BeezKnees",
@@ -446,8 +446,8 @@ window.searchData = [
   {
     "title": "Late Summer Varroa UK | Protecting Winter Bees | BeezKnees",
     "url": "/late-summer-varroa",
-    "description": "Late summer varroa guide for UK beekeepers, covering August and September mite pressure, monitoring, treatment timing and protecting winter bees.",
-    "keywords": "UK beekeeping, seasonal beekeeping, apiary management, beekeeping calendar, Late Summer Varroa UK | Protecting Winter Bees"
+    "description": "UK late summer varroa guide: August and September mite monitoring, treatment timing, protecting winter bees and keeping free digital treatment records.",
+    "keywords": "UK beekeeping, seasonal beekeeping, apiary management, beekeeping calendar, Late Summer Varroa UK | Protecting Winter Bees, late summer varroa UK, August varroa treatment, September varroa monitoring, winter bees, varroa treatment records, veterinary medicine records, HiveTag, post treatment checks, treatment completion, planned removal dates, follow up monitoring"
   },
   {
     "title": "Laying Workers in Bees UK | Signs, Causes & What To Do",
@@ -536,8 +536,8 @@ window.searchData = [
   {
     "title": "PPE for Varroa Treatments UK | BeezKnees",
     "url": "/ppe-varroa-treatments",
-    "description": "UK guide to PPE for varroa treatments, including gloves, eye protection, respiratory protection, safe handling and a printable checklist.",
-    "keywords": "PPE for varroa treatments UK, beekeeping PPE, varroa treatment safety, oxalic acid PPE, formic acid PPE, thymol PPE, amitraz PPE, beekeeping safety checklist"
+    "description": "UK guide to PPE for varroa treatments, safe handling, storage and disposal, with a printable checklist and free HiveTag medicine record keeping.",
+    "keywords": "PPE for varroa treatments UK, beekeeping PPE, varroa treatment safety, oxalic acid PPE, formic acid PPE, thymol PPE, amitraz PPE, beekeeping safety checklist, veterinary medicine records, unused medicine disposal, HiveTag, medicine disposal records, safe disposal, treatment records"
   },
   {
     "title": "Queen Cell Guide UK | Cups, Swarm & Supersedure | BeezKnees",
@@ -728,8 +728,8 @@ window.searchData = [
   {
     "title": "Varroa Chemical Treatments UK: Types & Timing | BeezKnees",
     "url": "/varroa-chemical-treatments",
-    "description": "UK guide to varroa chemical treatments covering types, seasonal timing, temperature limits, resistance management and safe use with PPE and record keeping.",
-    "keywords": "varroa chemical treatments UK, varroa treatment types, oxalic acid varroa UK, thymol varroa UK, amitraz varroa UK, pyrethroid varroa UK, varroa treatment timing UK, varroa resistance, safe varroa treatments PPE"
+    "description": "UK guide to chemical varroa treatments, seasonal timing, temperature, safe handling, PPE and free digital veterinary medicine record keeping.",
+    "keywords": "varroa chemical treatments UK, varroa treatment types, oxalic acid varroa UK, thymol varroa UK, amitraz varroa UK, pyrethroid varroa UK, varroa treatment timing UK, varroa resistance, safe varroa treatments PPE, varroa treatment records, veterinary medicine records bees, medicine purchases, treatment dates, batch numbers, treatment completion, five year retention"
   },
   {
     "title": "Varroa Collapse Signs UK | Symptoms, DWV & Colony Loss",
@@ -740,8 +740,8 @@ window.searchData = [
   {
     "title": "Varroa Mite Management UK | BeezKnees",
     "url": "/varroa-management",
-    "description": "Practical UK guide to varroa mite management, including monitoring, treatment timing, safe varroa control and seasonal planning for honey bee colonies.",
-    "keywords": "how to treat varroa mites UK, varroa management UK, varroa mite treatment UK, varroa monitoring, varroa mite symptoms, integrated pest management varroa"
+    "description": "Practical UK guide to varroa mite monitoring, treatment timing, safe control, seasonal planning and free digital hive treatment records.",
+    "keywords": "how to treat varroa mites UK, varroa management UK, varroa mite treatment UK, varroa monitoring, varroa mite symptoms, integrated pest management varroa, varroa treatment records, bee veterinary medicine records, HiveTag, monitor act confirm, digital varroa treatment records, planned removal dates, overdue treatments"
   },
   {
     "title": "Varroa Monitoring Methods UK | Mite Checks | BeezKnees",
@@ -768,16 +768,16 @@ window.searchData = [
     "keywords": "Varroa Symptoms UK | Signs of Infestation in Bees | BeezKnees Varroa symptoms in bees Varroa Symptoms in Bees – Signs of Infestation in UK Colonies Common signs of varroa infestation Why symptoms can appear late What to do if you suspect varroa You might also need Contact & Social Quick Links Useful Pages Beekeeping Resources"
   },
   {
-    "title": "Varroa Treatment Calendar UK | Seasonal Timing Guide",
+    "title": "Varroa Treatment Calendar UK | Timing & Schedule",
     "url": "/varroa-treatment-calendar-uk",
-    "description": "UK varroa treatment calendar and planning guide: what to monitor in spring, main late-summer treatment window, winter considerations, and record-keeping tips.",
-    "keywords": "varroa treatment calendar UK, varroa treatment timing, varroa seasonal plan UK, when to treat varroa UK, varroa late summer treatment"
+    "description": "UK varroa treatment calendar: when to monitor, treat and re-check colonies, with seasonal guidance and free HiveTag treatment records and calendar tools.",
+    "keywords": "varroa treatment calendar UK, varroa treatment timing, varroa seasonal plan UK, when to treat varroa UK, varroa late summer treatment, varroa treatment records, veterinary medicine records, HiveTag, planned removal dates, treatment completion dates, overdue active treatments, follow up monitoring, treatment calendar, HiveTag calendar"
   },
   {
     "title": "Bee Medicine Records UK | Hive Treatment Records | BeezKnees",
     "url": "/veterinary-medicine-records",
-    "description": "UK guide to bee medicine records, hive treatment logs, varroa treatment records, what to record and how long to keep records.",
-    "keywords": "beekeeping record keeping UK, veterinary medicine records bees, hive treatment records, VMD record keeping requirements, varroa treatment records, apiary medication log, veterinary medicine administration record, honey withdrawal period bees UK, medicines compliance beekeeping"
+    "description": "UK guide to bee medicine and Varroa treatment records, five-year retention, the official form and free digital record keeping with HiveTag.",
+    "keywords": "beekeeping record keeping UK, veterinary medicine records bees, hive treatment records, VMD record keeping requirements, varroa treatment records, apiary medication log, veterinary medicine administration record, honey withdrawal period bees UK, medicines compliance beekeeping, free beekeeping medicine records, HiveTag veterinary medicines, digital hive treatment register, medicine purchases, supplier, batch number, treatment completion, planned removal dates, unused medicine disposal, printable veterinary medicine register, five year retention, PDF register"
   },
   {
     "title": "Viral Diseases in Bees UK: Symptoms & Control | BeezKnees",

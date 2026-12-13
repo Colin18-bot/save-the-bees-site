@@ -263,10 +263,10 @@ export default function Pricing() {
       {/* Hero */}
       <header className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-extrabold text-green-800 tracking-tight">
-          Keep your bees organised, healthy, and happy
+          Choose the right HiveTag plan for your apiary
         </h2>
         <p className="mt-3 text-gray-600">
-          BeezKnees helps you record inspections, manage your queens, understand colony health, plan seasonal management and keep complete beekeeping records wherever you are.
+          Start with free hive records, inspections, veterinary medicines and seasonal notes. Upgrade to Premium when you need unlimited apiaries and hives, advanced colony management, reports and optional NFC hive tags.
         </p>
       </header>
 
@@ -289,13 +289,11 @@ export default function Pricing() {
 
       <div className="mb-8 rounded-xl border border-green-200 bg-green-50 p-5 text-center">
         <h3 className="text-lg font-bold text-green-900">
-          Complete beekeeping records, Queen management and intelligent Hive Health
+          Practical beekeeping records, built for UK beekeepers
         </h3>
 
         <p className="mt-2 text-sm text-green-800">
-          Record inspections and veterinary medicines, manage complete queen histories, record structured
-          colony Feeding, monitor colony health, identify trends and risks over time, generate
-          professional reports and plan seasonal management—all from a single application.
+          Both plans include inspection history, Varroa observations, veterinary medicine records, treatment tracking, tasks, weather and the Asian Hornet Centre. Premium adds structured Feeding, complete Queen Records, Hive Health, guided Colony Health Check and advanced reporting.
         </p>
       </div>
 
@@ -305,24 +303,25 @@ export default function Pricing() {
         <PlanCard
           title="Free"
           price="£0"
-          description="A simple starter plan for trying BeezKnees with one apiary, two hives and the core record-keeping tools."
+          description="For beginners and small-scale beekeepers who want to keep organised hive records without a subscription."
           features={[
-          "1 apiary",
-          "Up to 2 hives",
-          "Inspection records",
-          "Veterinary Medicines — purchase, treatment, completion and unused-medicine disposal records",
-          "To-Dos & calendar",
-          "Local weather forecasts",
-          "Photo uploads",
-          "Logbook & archive",
-          "Basic hive, apiary and inspection management",
-          "Asian Hornet Centre — identification, lookalike comparisons, observations and reporting guidance",
-        ]}
+            "1 active apiary",
+            "Up to 2 active hives",
+            "Unlimited inspection records, including Varroa observations and optional brood and stores frame counts",
+            "Veterinary Medicines — purchase, treatment, completion and unused-medicine disposal records",
+            "Treatment calendar dates, overdue warnings and Veterinary Medicines Dashboard summary",
+            "Tasks, reminders and logbook entries for individual hives or All Hives within an apiary",
+            "Local weather forecasts and Seasonal Beekeeper Notes",
+            "Calendar view, inspection history and hive archive",
+            "Photo uploads with automatic optimisation for supported formats",
+            "Core CSV data export from Settings",
+            "Asian Hornet Centre — identification, lookalike comparisons, observations and official reporting guidance"
+          ]}
           disabled={subscriptionLevel === "free" && !!user}
           busy={false}
           onClick={() => navigate(user ? "/dashboard" : "/register?redirect=/dashboard")}
           cta={user ? "Use Free plan" : "Get started — free"}
-          footnote="No credit card required. Veterinary medicine record keeping is included; the dedicated Veterinary Medicine Print / PDF register is Premium."
+          footnote="No credit card required. Veterinary medicine record keeping is included; the dedicated Print / PDF medicine register is Premium."
           highlight={false}
           currentLabel="Current Plan"
         />
@@ -331,28 +330,26 @@ export default function Pricing() {
         <PlanCard
           title="Premium"
           price={PREMIUM_PRICE_TEXT}
-          description="Unlock unlimited apiaries and hives, advanced Hive Health intelligence, complete Queen Records, premium beekeeping guides, professional reports, finance tools, NFC hive tags and additional colony management tools."
+          description="Everything in Free, with unlimited apiaries and hives, advanced colony management, professional reports, finance tools and optional NFC hive identification."
           features={[
-          "Unlimited apiaries",
-          "Unlimited hives",
-          "Hive Health with explainable health scores, trends, risks, confidence and recommended actions",
-          "Dashboard Hive Health Overview and Timeline",
-          "Colony Health Check",
-          "Queen Records with complete queen histories and colony assignments",
-          "Record queen introductions, splits, transfers, requeening and queen status changes",
-          "Year in the Apiary seasonal guide with monthly actions",
-          "Apiary and Hive Siting Guides",
-          "Step-by-step Inspection Guide",
-          "Asian Hornet Centre — identification, lookalike comparisons, observations and reporting guidance",
-          "Veterinary Medicines record keeping plus dedicated Print / PDF register",
-          "Structured Feeding records with per-hive quantities, inspection links and sugar-syrup recipe helper",
-          "Feeding history in Dashboard, printable reports, CSV and complete Excel exports",
-          "Professional reports and CSV exports",
-          "Inventory, sales, expenses and Profit & Loss",
-          "Apiary map markers",
-          "HiveTag NFC tap-to-log inspections",
-          "Directly supports the continued development of HiveTag"
-        ]}
+            "Unlimited apiaries and hives",
+            "Hive Health with explainable health scores, trends, risks, confidence and recommended actions",
+            "Dashboard Hive Health Overview and Timeline",
+            "Guided Colony Health Check",
+            "Queen Records with complete histories, introductions, splits, transfers, requeening and status changes",
+            "Queenless colony plans, home-reared queen progress, swarms and colony unions",
+            "Queen lifecycle events and follow-up dates in the Calendar",
+            "Structured Feeding for one, several or all hives, with individual quantities and optional inspection links",
+            "Sugar syrup recipe helper and Feeding history with Dashboard, report and export support",
+            "Dedicated Veterinary Medicines Print / PDF register",
+            "Year in the Apiary seasonal guide with monthly actions and infographic guides",
+            "Apiary and Hive Siting Guides and step-by-step Inspection Guide",
+            "Professional printable reports, filtered CSV exports and Excel workbooks",
+            "Inventory, sales, expenses and Profit & Loss",
+            "Apiary map markers for forage, water, risk and access notes",
+            "Optional NFC tap-to-log inspections, quick-select and Dashboard summary",
+            "Directly supports the continued development of HiveTag"
+          ]}
           disabled={false}
           busy={upgrading || openingBilling}
           onClick={() => (isPremium ? handleManageBilling() : handleUpgrade())}
@@ -367,31 +364,31 @@ export default function Pricing() {
           }
           highlight
           currentLabel="Current Plan"
-          footnote="Cancel anytime. All prices include VAT where applicable. NFC features require compatible devices and separately purchased tags."
+          footnote="Billed monthly. Cancel anytime. All prices include VAT where applicable. NFC features require compatible devices and separately purchased tags."
         />
       </div>
 
       {/* Benefit strip */}
       <section className="mt-12 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-        <h2 className="text-xl font-bold text-green-800 mb-3">Everything you need to run your apiaries</h2>
+        <h2 className="text-xl font-bold text-green-800 mb-3">Tools to support your beekeeping throughout the year</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm text-gray-700">
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Guided inspections with photographs and notes
+            Structured inspections with photographs, notes and Varroa observations
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Inspection history and logbook
+            Inspection history and individual or All Hives logbook entries
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Veterinary medicine purchase and treatment records
+            Free veterinary medicine records, treatment dates and overdue warnings
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
@@ -403,13 +400,13 @@ export default function Pricing() {
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Hive Health trends, risks and recommended actions
+            Premium Hive Health trends, risks and recommended actions
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Queen records and complete queen histories
+            Premium Queen Records, queenless plans, swarms and colony unions
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
@@ -421,7 +418,7 @@ export default function Pricing() {
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Local weather forecasts for your apiaries
+            Local weather forecasts and Seasonal Beekeeper Notes
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 mt-0.5">
@@ -433,7 +430,7 @@ export default function Pricing() {
             <span className="text-green-600 mt-0.5">
               <CheckIcon />
             </span>
-            Designed for use in the apiary on phones and tablets
+            Browser access on phones, tablets and desktops
           </li>
         </ul>
       </section>
@@ -448,9 +445,24 @@ export default function Pricing() {
           </p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-          <h3 className="font-semibold text-green-900">Is my data safe?</h3>
+          <h3 className="font-semibold text-green-900">Can I export my records?</h3>
           <p className="mt-2 text-gray-600">
-            We take data privacy seriously. Your apiaries, hives and inspection data are yours — export anytime.
+            Both plans can export core account and hive records as CSV files in a ZIP from Settings. This is not a complete backup of every module or photograph. Premium adds printable reports, filtered CSV exports, Excel workbooks and the dedicated Veterinary Medicines Print / PDF register.
+          </p>
+        </div>
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+          <h3 className="font-semibold text-green-900">Are veterinary medicine records included in Free?</h3>
+          <p className="mt-2 text-gray-600">
+            Yes. Both plans include medicine purchase, treatment, completion and unused-medicine disposal records,
+            treatment calendar dates and overdue warnings. Premium adds the dedicated Print / PDF register.
+            HiveTag does not prescribe treatments, doses or durations; follow the relevant product instructions.
+          </p>
+        </div>
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+          <h3 className="font-semibold text-green-900">Do I need NFC tags to use HiveTag?</h3>
+          <p className="mt-2 text-gray-600">
+            No. HiveTag works in a modern web browser with an internet connection, without NFC tags.
+            NFC is an optional Premium feature and requires a compatible device and separately purchased tags.
           </p>
         </div>
       </section>

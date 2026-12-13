@@ -148,10 +148,10 @@ window.beezKneesBlogPosts = [
     category: "Beekeeping Technology",
     date: "19 August 2026",
     isoDate: "2026-08-19",
-    isoModified: "2026-08-19",
+    isoModified: "2026-12-13",
     image: "assets/images/hivetag.webp",
     alt: "Beekeeper using a smartphone in an apiary to record hive inspections",
-    excerpt: "Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote, HiveSense and more, with free plans, colony health tools, queen records, NFC, voice inspections and offline use."
+    excerpt: "Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote and HiveSense. Explore free and paid plans, veterinary medicine records, colony health, queen records, NFC, voice entry and offline use. HiveTag and HiveSense details updated in December 2026."
   },
   {
     title: "Inspection Diary #1: Nine Colonies, Nine Different Stories",
