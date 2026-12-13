@@ -183,7 +183,7 @@ http://www.beezknees.co.uk/*                     https://beezknees.co.uk/:splat 
 /uk-beekeeping-associations.html                                               /uk-beekeeping-associations                                               301!
 
 # Blog homepage and article canonical URLs
-/blog/index.html                                                               /blog                                                                     301!
+/blog/index.html                                                               /blog/                                                                    301!
 /blog/posts/beehive-crown-boards-clearer-boards-explained-uk.html              /blog/posts/beehive-crown-boards-clearer-boards-explained-uk              301!
 /blog/posts/beehive-dummy-boards-followers-dividers-uk.html                    /blog/posts/beehive-dummy-boards-followers-dividers-uk                    301!
 /blog/posts/beehive-foundation-explained-uk.html                               /blog/posts/beehive-foundation-explained-uk                               301!
