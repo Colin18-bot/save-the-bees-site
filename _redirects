@@ -205,3 +205,8 @@ http://www.beezknees.co.uk/*                     https://beezknees.co.uk/:splat 
 /blog/posts/what-i-wish-i-knew-before-buying-my-first-bees.html                /blog/posts/what-i-wish-i-knew-before-buying-my-first-bees                301!
 /blog/posts/why-are-bees-flying-november-december.html                         /blog/posts/why-are-bees-flying-november-december                         301!
 /blog/posts/why-i-started-beekeeping.html                                      /blog/posts/why-i-started-beekeeping                                      301!
+
+# Legacy URLs identified by Google Search Console
+/garden-beekeeping /blog/posts/garden-beekeeping-uk 301!
+/dead-bees- /dead-bees-outside-hive 301!
+/cookie-policy /privacy 301!
