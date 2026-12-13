@@ -1,189 +1,213 @@
 # BeezKnees
 
-> BeezKnees is a UK-focused beekeeping information resource providing practical guidance on honey bee health, hive management, Varroa, queens, swarming, feeding, seasonal beekeeping, disease recognition, colony problems and digital hive record keeping through HiveTag.
+> BeezKnees is a UK-focused beekeeping information resource founded by Colin Chorley, a practising hobby beekeeper in South Wales and the creator of HiveTag. It provides practical educational guidance on honey bee health, hive management, Varroa, queens, swarming, feeding, seasonal beekeeping, colony problems and digital hive record keeping.
 
-Website: https://beezknees.co.uk/
+Base URL: https://beezknees.co.uk/
 
-## HiveTag
+Information reviewed: 13 December 2026.
 
-HiveTag is a UK beekeeping records and apiary management app designed to replace paper hive inspection sheets, notebooks and scattered spreadsheets.
+HiveTag is a browser-based beekeeping records and apiary management app for hobby and small-scale beekeepers. It is designed to replace paper inspection sheets, notebooks and scattered spreadsheets. It supports phones, tablets and computers; ordinary inspections require an internet connection.
 
-- https://beezknees.co.uk/hivetag-app
-- https://beezknees.co.uk/hivetag-association-partner-program
-- https://beezknees.co.uk/blog/posts/best-beekeeping-apps-uk
+- Free: £0, one active apiary and up to two active hives, unlimited inspection records, veterinary medicine records, treatment calendar and overdue warnings, tasks, logbook, weather and seasonal notes, core CSV export and Asian Hornet Centre. No payment card is required for the Free plan.
+- Premium: £4.99 per month, unlimited apiaries and hives, plus structured Feeding, complete Queen Records, Hive Health, Colony Health Check, seasonal guides, advanced reporting, finance tools, optional NFC hive tags and a dedicated printable/PDF veterinary medicine register. Pricing and features are subject to change; consult the HiveTag product page for current details.
+- Veterinary Medicines: both plans support medicine purchases, treatment records, planned removal dates, actual completion and unused medicine disposal. The application supports record keeping; it does not prescribe treatments, doses or treatment durations, or guarantee legal compliance. Follow authorised product instructions and applicable official guidance.
+- Queen management: Premium supports queen histories, queenless colony plans, swarm events, colony unions and tracking home-reared queens.
+- Association Partner Programme: eligible UK beekeeping associations can offer members 20% off Premium and receive up to three complimentary Premium accounts for association use, without a charge to join or an obligation to endorse HiveTag.
+
+BeezKnees guidance is educational and primarily intended for UK beekeeping conditions. It does not replace current official guidance, product labels or advice from a bee inspector. HiveTag is a separate record-keeping service, not BeeBase or an official disease reporting system.
+
+## HiveTag and Beekeeping Records
+
+- [Beekeeping App UK | HiveTag Records App](https://beezknees.co.uk/hivetag-app): HiveTag is a UK beekeeping app with free inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds unlimited apiaries and hives, Hive Health, Queen Records, structured Feeding, reports, finance and optional NFC tags.
+- [HiveTag Association Partner Programme | UK Beekeeping Associations](https://beezknees.co.uk/hivetag-association-partner-program): UK beekeeping associations: 20% off HiveTag Premium for members, free medicine records and up to three complimentary Premium accounts for associations.
+- [Best Beekeeping Apps for UK Beekeepers in 2026](https://beezknees.co.uk/blog/posts/best-beekeeping-apps-uk): Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote and HiveSense. Explore free and paid plans, veterinary medicine records, colony health, queen records, NFC, voice entry and offline use. HiveTag and HiveSense details updated in December 2026.
+
+## Veterinary Medicine Records
+
+- [Bee Medicine Records UK | Hive Treatment Records](https://beezknees.co.uk/veterinary-medicine-records): UK guide to bee medicine and Varroa treatment records, five-year retention, the official form and free digital record keeping with HiveTag.
 
 ## Main Beekeeping Guides
 
-- https://beezknees.co.uk/beekeeping-guides
-- https://beezknees.co.uk/getting-started
-- https://beezknees.co.uk/hive-management
-- https://beezknees.co.uk/equipment
-- https://beezknees.co.uk/step-by-step-inspections
-- https://beezknees.co.uk/when-to-inspect-bees-uk
+- [Beekeeping Guides UK | Beginners, Hives & Varroa](https://beezknees.co.uk/beekeeping-guides): UK beekeeping guides covering getting started, equipment, hive inspections, swarm control, varroa, hygiene, honey extraction and the beekeeping year.
+- [Getting Started with Beekeeping UK](https://beezknees.co.uk/getting-started): Beginner UK beekeeping guide covering hive location, equipment, costs, first bees, local support, first-season checks and responsible hive care.
+- [Hive Management & Inspections UK](https://beezknees.co.uk/hive-management): Practical UK guide to hive management, inspections, brood checks, stores, space, queen signs and seasonal beekeeping tasks.
+- [Beekeeping Equipment UK | Beginner Kit List](https://beezknees.co.uk/equipment): Beginner UK beekeeping equipment guide covering bee suits, hive tools, smokers, feeders, hives, honey extraction kit and useful starter supplies.
+- [Step-by-Step Hive Inspections UK | Beekeeper Checklist](https://beezknees.co.uk/step-by-step-inspections): Step-by-step UK hive inspection guide covering entrance checks, brood, stores, queen cells, pests, disease signs and inspection records.
+- [When to Inspect Bees UK | Weather, Timing & Hive Checks](https://beezknees.co.uk/when-to-inspect-bees-uk): When to inspect bees in the UK, including weather, temperature, seasonal timing, inspection frequency and when not to open a hive.
 
 ## Bee Health and Colony Problems
 
-- https://beezknees.co.uk/bee-diseases
-- https://beezknees.co.uk/bee-health-checker
-- https://beezknees.co.uk/colony-health-triage
-- https://beezknees.co.uk/hive-problems
-- https://beezknees.co.uk/post-mortem-hive-analysis
-- https://beezknees.co.uk/why-did-my-hive-die
-- https://beezknees.co.uk/dead-bees-outside-hive
-- https://beezknees.co.uk/weak-colony-bees
-- https://beezknees.co.uk/sudden-colony-death-uk
-- https://beezknees.co.uk/cluster-died-in-place
-- https://beezknees.co.uk/isolation-starvation-bees
-- https://beezknees.co.uk/starvation-in-bees-signs
+- [Honey Bee Diseases, Pests & Colony Problems UK](https://beezknees.co.uk/bee-diseases): UK bee health hub covering honey bee diseases, pests, dead bees, brood problems, varroa, starvation, colony loss, hive hygiene and when to seek inspector advice.
+- [Bee Health Checker UK | Symptoms & What to Do](https://beezknees.co.uk/bee-health-checker): Use this UK bee health checker to match hive symptoms to likely causes and safe actions, including varroa, foulbrood, viruses and pests.
+- [Colony Health Triage Tool UK](https://beezknees.co.uk/colony-health-triage): Use this UK colony health triage tool to narrow down bee colony problems, including brood issues, robbing, varroa, starvation and queen problems.
+- [Hive Problems UK | Diagnose Common Beekeeping Problems](https://beezknees.co.uk/hive-problems): UK guide to common hive problems, including dead bees, colony loss, starvation, crawling bees, queen failure, brood issues, comb problems, robbing, wasps and pests.
+- [Hive Post-Mortem Analysis UK | Why Did My Bees Die?](https://beezknees.co.uk/post-mortem-hive-analysis): UK beekeeper guide to hive post-mortem analysis, including how to inspect a dead colony, check stores, brood, varroa signs and likely causes of colony loss.
+- [Why Did My Hive Die? UK Beekeeper Colony Loss Guide](https://beezknees.co.uk/why-did-my-hive-die): Why did my hive die? UK beekeeper guide to colony loss, including starvation, varroa collapse, poisoning, robbing, queen failure, disease and winter losses.
+- [Dead Bees Outside Hive UK | Causes, Checks & What To Do](https://beezknees.co.uk/dead-bees-outside-hive): Seeing dead bees outside your hive? UK guide to common causes including natural turnover, starvation, varroa, poisoning, robbing, weather stress and what to check next.
+- [Weak Bee Colony UK | Signs, Causes & What To Do](https://beezknees.co.uk/weak-colony-bees): UK beekeeper guide to weak bee colonies, including signs, queen problems, varroa, starvation, robbing risk, wasps, poor build-up and what to do next.
+- [Sudden Colony Death UK | Why Has My Hive Died?](https://beezknees.co.uk/sudden-colony-death-uk): UK beekeeper guide to sudden colony death, including starvation, varroa collapse, poisoning, robbing, queen failure, disease and post-mortem checks.
+- [Dead Cluster of Bees UK | Why Bees Die in One Place](https://beezknees.co.uk/cluster-died-in-place): UK guide to dead clusters of bees inside the hive, including starvation, isolation starvation, cold stress, varroa, weak colonies and winter colony loss.
+- [Isolation Starvation in Bees UK | Why Bees Die With Honey Nearby](https://beezknees.co.uk/isolation-starvation-bees): UK guide to isolation starvation in bees, including why colonies die with honey nearby, key signs, winter cluster movement, prevention and when to add fondant.
+- [Starvation in Bees UK | Signs, Causes & What To Do](https://beezknees.co.uk/starvation-in-bees-signs): UK guide to starvation in honey bees, including bees with heads in cells, low stores, isolation starvation, emergency feeding and what to check.
 
 ## Bee Diseases
 
-- https://beezknees.co.uk/american-foulbrood-uk
-- https://beezknees.co.uk/european-foulbrood-uk
-- https://beezknees.co.uk/chalkbrood-uk
-- https://beezknees.co.uk/sacbrood-uk
-- https://beezknees.co.uk/deformed-wing-virus-uk
-- https://beezknees.co.uk/nosema-uk
-- https://beezknees.co.uk/foulbrood-vs-chalkbrood
-- https://beezknees.co.uk/when-to-call-bee-inspector-uk
+- [American Foulbrood UK | Symptoms, Ropiness Test & What To Do](https://beezknees.co.uk/american-foulbrood-uk): Learn how to identify American foulbrood (AFB) in the UK, including symptoms, the ropiness test, and when to contact a bee inspector.
+- [European Foulbrood UK | Symptoms, Signs & What To Do](https://beezknees.co.uk/european-foulbrood-uk): UK guide to European foulbrood in honey bees, including EFB symptoms, patchy brood, twisted larvae, what to do and when to call a bee inspector.
+- [Chalkbrood in Bees UK | Signs, Causes & What To Do](https://beezknees.co.uk/chalkbrood-uk): UK guide to chalkbrood in honey bees, including white mummified larvae, causes, when it appears and how to manage it.
+- [Sacbrood in Bees UK | Signs, Symptoms & What To Do](https://beezknees.co.uk/sacbrood-uk): UK guide to sacbrood in honey bees, including fluid-filled larvae, sac-like appearance, causes and how to manage it.
+- [Deformed Wing Virus (DWV) UK | Signs, Varroa Link & What To Do](https://beezknees.co.uk/deformed-wing-virus-uk): UK guide to deformed wing virus (DWV) in honey bees, including crippled wings, crawling bees, varroa link and what action to take.
+- [Nosema in Bees UK | Dysentery, Signs & What To Do](https://beezknees.co.uk/nosema-uk): UK guide to Nosema in honey bees, including dysentery, spotting signs, causes, weak colonies and how to manage Nosema infections.
+- [Foulbrood vs Chalkbrood UK | Key Differences](https://beezknees.co.uk/foulbrood-vs-chalkbrood): UK beekeeper guide comparing foulbrood and chalkbrood, including brood signs, seriousness, what to avoid and when to seek bee inspector advice.
+- [When to Call a Bee Inspector UK](https://beezknees.co.uk/when-to-call-bee-inspector-uk): Know when to contact a bee inspector in the UK, especially for suspected foulbrood, serious brood disease, unusual colony losses or notifiable pest concerns.
 
 ## Varroa Management
 
-- https://beezknees.co.uk/varroa-management
-- https://beezknees.co.uk/varroa-overview
-- https://beezknees.co.uk/varroa-monitoring-methods
-- https://beezknees.co.uk/varroa-treatment-calendar-uk
-- https://beezknees.co.uk/varroa-chemical-treatments
-- https://beezknees.co.uk/varroa-non-chemical-methods
-- https://beezknees.co.uk/varroa-symptoms-uk
-- https://beezknees.co.uk/varroa-collapse-signs
-- https://beezknees.co.uk/late-summer-varroa
-- https://beezknees.co.uk/ppe-varroa-treatments
-- https://beezknees.co.uk/veterinary-medicine-records
+- [Varroa Mite Management UK](https://beezknees.co.uk/varroa-management): Practical UK guide to varroa mite monitoring, treatment timing, safe control, seasonal planning and free digital hive treatment records.
+- [Varroa in 5 Minutes UK | Monitor & Treat Safely](https://beezknees.co.uk/varroa-overview): Quick UK varroa guide covering mite risk, monitoring, seasonal treatment timing, IPM methods and safe control decisions for beekeepers.
+- [Varroa Monitoring Methods UK | Mite Checks](https://beezknees.co.uk/varroa-monitoring-methods): UK guide to varroa monitoring methods: sugar roll, alcohol wash, sticky boards, drone brood checks and how to interpret results to plan safe treatments.
+- [Varroa Treatment Calendar UK | Timing & Schedule](https://beezknees.co.uk/varroa-treatment-calendar-uk): UK varroa treatment calendar: when to monitor, treat and re-check colonies, with seasonal guidance and free HiveTag treatment records and calendar tools.
+- [Varroa Chemical Treatments UK: Types & Timing](https://beezknees.co.uk/varroa-chemical-treatments): UK guide to chemical varroa treatments, seasonal timing, temperature, safe handling, PPE and free digital veterinary medicine record keeping.
+- [Non-Chemical Varroa Control UK | IPM Methods](https://beezknees.co.uk/varroa-non-chemical-methods): UK guide to non-chemical varroa control, including drone brood removal, brood breaks, shook swarm, comb renewal and IPM methods.
+- [Varroa Symptoms UK | Signs of Infestation in Bees](https://beezknees.co.uk/varroa-symptoms-uk): Learn the signs of varroa mite infestation in UK honey bee colonies, including deformed wings, crawling bees, patchy brood and when to monitor or treat.
+- [Varroa Collapse Signs UK | Symptoms, DWV & Colony Loss](https://beezknees.co.uk/varroa-collapse-signs): UK guide to varroa collapse signs in honey bees, including deformed wings, crawling bees, patchy brood, sudden colony decline and prevention.
+- [Late Summer Varroa UK | Protecting Winter Bees](https://beezknees.co.uk/late-summer-varroa): UK late summer varroa guide: August and September mite monitoring, treatment timing, protecting winter bees and keeping free digital treatment records.
+- [PPE for Varroa Treatments UK](https://beezknees.co.uk/ppe-varroa-treatments): UK guide to PPE for varroa treatments, safe handling, storage and disposal, with a printable checklist and free HiveTag medicine record keeping.
 
 ## Queens, Queen Cells and Queenless Colonies
 
-- https://beezknees.co.uk/queen-cell-guide
-- https://beezknees.co.uk/queen-cells-action
-- https://beezknees.co.uk/queen-cells-swarm-control
-- https://beezknees.co.uk/capped-queen-cells
-- https://beezknees.co.uk/charged-queen-cells
-- https://beezknees.co.uk/emergency-queen-cells
-- https://beezknees.co.uk/queen-cups
-- https://beezknees.co.uk/queen-failing-signs
-- https://beezknees.co.uk/queen-timeline
-- https://beezknees.co.uk/virgin-queen-timeline
-- https://beezknees.co.uk/cant-find-queen
-- https://beezknees.co.uk/missing-queen-what-to-check
-- https://beezknees.co.uk/queenless-colony-what-to-do
-- https://beezknees.co.uk/queenless-or-supersedure
-- https://beezknees.co.uk/drone-laying-queen
-- https://beezknees.co.uk/laying-workers-uk
-- https://beezknees.co.uk/why-so-many-drones
+- [Queen Cell Guide UK | Cups, Swarm & Supersedure](https://beezknees.co.uk/queen-cell-guide): Complete guide to queen cells in UK hives. Learn to identify swarm, supersedure and emergency cells and understand what actions to take.
+- [What To Do With Queen Cells UK](https://beezknees.co.uk/queen-cells-action): Found queen cells in a UK hive? Learn what they mean, how urgent they are and what action to take for swarm, supersedure or emergency cells.
+- [Queen Cells & Swarm Control UK](https://beezknees.co.uk/queen-cells-swarm-control): UK guide to queen cells and swarm control, including how to read swarm risk, assess colony signs and choose the right response.
+- [Capped Queen Cells UK | What To Do Next](https://beezknees.co.uk/capped-queen-cells): Found capped queen cells? Learn what they mean, how close your colony may be to swarming, and what action to take next in UK hives.
+- [Charged Queen Cells UK | What To Do](https://beezknees.co.uk/charged-queen-cells): UK guide to charged queen cells, what they mean, how urgent they are, and whether to act for swarm control, supersedure or emergency queen replacement.
+- [Emergency Queen Cells UK | What They Mean](https://beezknees.co.uk/emergency-queen-cells): Emergency queen cells explained for UK beekeepers. Learn why they appear, how to recognise them and what actions to take to support your colony.
+- [Empty Queen Cups UK](https://beezknees.co.uk/queen-cups): UK guide to empty queen cups in honey bee colonies, what they mean, when they matter, and how to respond during hive inspections.
+- [Queen Failing Signs UK | Poor Queen, Patchy Brood & What To Do](https://beezknees.co.uk/queen-failing-signs): UK beekeeper guide to failing queen signs, including patchy brood, poor laying, drone brood, supersedure cells, queenlessness and when to requeen or combine.
+- [Queen Cell Timeline UK](https://beezknees.co.uk/queen-timeline): UK queen cell timeline from egg to emergence, including capping, virgin queen timing, swarm risk and key beekeeper decision points.
+- [Virgin Queen Timeline UK | When Eggs Appear](https://beezknees.co.uk/virgin-queen-timeline): UK guide to when a virgin queen starts laying, covering mating flights, weather delays, no eggs after a split or swarm, and when to worry.
+- [Can't Find the Queen? What To Do Next (UK)](https://beezknees.co.uk/cant-find-queen): Can't find the queen in your hive? Learn how to check eggs, larvae, queen cells and colony behaviour before deciding what to do next.
+- [Missing Queen in Hive UK | Eggs, Brood & What To Check](https://beezknees.co.uk/missing-queen-what-to-check): Cannot find the queen in your hive? UK guide to checking eggs, brood, queen cells, virgin queen timing, queenless signs and what to do next.
+- [Queenless Colony UK | Signs & What To Do](https://beezknees.co.uk/queenless-colony-what-to-do): UK beekeeper guide to queenless colonies, including signs of queenlessness, how to confirm it, common causes and what to do next.
+- [Queenless or Supersedure? UK Signs & Actions](https://beezknees.co.uk/queenless-or-supersedure): Is your hive queenless or undergoing supersedure? Learn how to tell the difference and what action to take in UK beekeeping conditions.
+- [Drone-Laying Queen UK | Signs, Causes & What To Do](https://beezknees.co.uk/drone-laying-queen): UK beekeeper guide to drone-laying queens, including drone brood in worker cells, poor mating, failing queens, laying workers and what to do next.
+- [Laying Workers in Bees UK | Signs, Causes & What To Do](https://beezknees.co.uk/laying-workers-uk): UK guide to laying workers in honey bee colonies, including multiple eggs, drone brood, queenless colonies and what to do if workers start laying.
+- [Why Are There So Many Drones? UK Beekeeping Guide](https://beezknees.co.uk/why-so-many-drones): UK beekeeper guide to why a hive has lots of drones, including normal seasonal behaviour, swarm season, drone-laying queens, laying workers and when to act.
 
 ## Swarming and Colony Increase
 
-- https://beezknees.co.uk/swarm-queen
-- https://beezknees.co.uk/swarm-season-uk
-- https://beezknees.co.uk/swarm-prevention
-- https://beezknees.co.uk/artificial-swarm
-- https://beezknees.co.uk/split-hive
-- https://beezknees.co.uk/split-methods
-- https://beezknees.co.uk/after-split
-- https://beezknees.co.uk/missed-swarm
-- https://beezknees.co.uk/swarm-eggs
-- https://beezknees.co.uk/supersedure-explained
-- https://beezknees.co.uk/supersedure-action
-- https://beezknees.co.uk/supersedure-queen-cells
+- [Swarm & Queen Management UK](https://beezknees.co.uk/swarm-queen): UK swarm and queen management guide covering queen cells, swarm control, hive splits, queen timing, queenless colonies and inspection decisions.
+- [Swarm Season UK | When Bees Swarm & What to Do](https://beezknees.co.uk/swarm-season-uk): UK swarm season guide covering when bees swarm, queen cells, swarm signs, inspection timing, prevention and what beekeepers should do.
+- [Swarm Prevention UK – How to Stop Bees Swarming](https://beezknees.co.uk/swarm-prevention): Swarm prevention tips for UK beekeepers, including early warning signs, space management, inspections and practical swarm control methods.
+- [Artificial Swarm UK | Step-by-Step Swarm Control Guide](https://beezknees.co.uk/artificial-swarm): Step-by-step artificial swarm guide for UK beekeepers. Learn how to prevent swarming, split colonies safely and manage queen cells with confidence.
+- [How to Split a Hive to Prevent Swarming (UK)](https://beezknees.co.uk/split-hive): Learn how to split a hive to prevent swarming with this UK guide covering timing, equipment, queen cells, follow-up checks and common mistakes.
+- [Horizontal vs Vertical Hive Splits UK](https://beezknees.co.uk/split-methods): Compare horizontal and vertical hive splits for UK beekeepers, including swarm control, bee movement, space limits and when to use each method.
+- [After a Hive Split UK: Checks & Timing](https://beezknees.co.uk/after-split): UK guide to what to check after a hive split, when to inspect, queen cell timing, when eggs should appear and signs your split is progressing.
+- [Missed a Swarm UK | What To Do Next](https://beezknees.co.uk/missed-swarm): Missed a swarm? Learn how to assess queen cells, avoid common mistakes, manage the hive calmly and help your UK honey bee colony recover safely.
+- [After Swarming: When Do Eggs Appear?](https://beezknees.co.uk/swarm-eggs): How long after swarming before eggs appear? Understand the UK queen mating timeline, delays and when to check for a successfully laying queen.
+- [Supersedure in Bees UK | Signs, Queen Cells & What To Do](https://beezknees.co.uk/supersedure-explained): UK beekeeper guide to supersedure in honey bees, including supersedure queen cells, signs of queen replacement, how it differs from swarming and what to do.
+- [Supersedure Cells UK | Leave or Intervene?](https://beezknees.co.uk/supersedure-action): Should you leave supersedure cells? Learn when to let bees replace their queen naturally, when to monitor, and when UK hives may need intervention.
+- [Supersedure Queen Cells UK](https://beezknees.co.uk/supersedure-queen-cells): UK guide to supersedure queen cells: how to identify them, what they mean, how they differ from swarm cells and when to leave them alone.
 
 ## Feeding and Colony Stores
 
-- https://beezknees.co.uk/feeding-bees
-- https://beezknees.co.uk/feeding-bees-in-spring-uk
-- https://beezknees.co.uk/feeding-bees-for-winter-uk
-- https://beezknees.co.uk/feeding-mistakes-beekeepers
-- https://beezknees.co.uk/when-to-feed-fondant-to-bees
+- [Feeding Bees UK: When, What & How to Feed](https://beezknees.co.uk/feeding-bees): When should you feed honey bees? UK guide to sugar syrup, fondant, seasonal feeding, feeders and avoiding robbing, with practical advice for every colony.
+- [Feeding Bees in Spring UK | Syrup, Fondant & Stores](https://beezknees.co.uk/feeding-bees-in-spring-uk): Guide to feeding bees in spring in the UK, including when to use fondant or syrup, checking stores, avoiding overfeeding and supporting spring build-up.
+- [Feeding Bees for Winter UK: When & What to Feed](https://beezknees.co.uk/feeding-bees-for-winter-uk): When should you feed bees for winter in the UK? Learn about autumn syrup, winter stores, hive weight and what to do if your colony needs food in cold weather.
+- [Feeding Mistakes Beekeepers Make UK | Syrup, Fondant & Robbing](https://beezknees.co.uk/feeding-mistakes-beekeepers): UK guide to common bee feeding mistakes, including feeding syrup too late, using the wrong feed, causing robbing, overfeeding, underfeeding and weak colony checks.
+- [When to Feed Fondant to Bees (UK): Winter & Spring](https://beezknees.co.uk/when-to-feed-fondant-to-bees): Find out when UK honey bees need fondant, how to spot low winter stores, where to place it above the cluster and when syrup is a better choice.
 
 ## Seasonal Beekeeping
 
-- https://beezknees.co.uk/year-in-the-apiary
-- https://beezknees.co.uk/spring-beekeeping-uk
-- https://beezknees.co.uk/summer-beekeeping-uk
-- https://beezknees.co.uk/autumn-beekeeping-uk
-- https://beezknees.co.uk/winter-beekeeping-uk
-- https://beezknees.co.uk/winter-bee-checks-uk
-- https://beezknees.co.uk/june-gap-beekeeping
-- https://beezknees.co.uk/first-spring-inspection
+- [UK Beekeeping Calendar | Year in the Apiary](https://beezknees.co.uk/year-in-the-apiary): UK beekeeping calendar with month-by-month apiary tasks, inspections, feeding, swarm control, varroa checks and winter preparation.
+- [Spring Beekeeping UK | March, April & May Hive Tasks](https://beezknees.co.uk/spring-beekeeping-uk): Spring beekeeping tasks in the UK, covering March, April and May hive inspections, spring build-up, feeding, swarm preparation and adding space.
+- [Summer Beekeeping UK | June, July & August Hive Tasks](https://beezknees.co.uk/summer-beekeeping-uk): Summer beekeeping tasks in the UK, covering June, July and August hive inspections, honey supers, swarm checks, honey removal and late-summer varroa control.
+- [Autumn Beekeeping UK: Tasks & Winter Preparation](https://beezknees.co.uk/autumn-beekeeping-uk): What should UK beekeepers do in autumn? Follow September, October and November tasks for winter stores, Varroa, hive protection and seasonal checks.
+- [Winter Beekeeping UK | December, January & February Tasks](https://beezknees.co.uk/winter-beekeeping-uk): Winter beekeeping tasks in the UK, covering December, January and February hive checks, fondant feeding, storm damage, stores and late-winter preparation.
+- [Winter Bee Checks UK | What to Check Without Opening](https://beezknees.co.uk/winter-bee-checks-uk): Winter bee checks in the UK, including what to check without opening the hive, food stores, entrances, storm damage, mouseguards and emergency feeding.
+- [June Gap Beekeeping UK | Nectar Shortage & Feeding](https://beezknees.co.uk/june-gap-beekeeping): June gap beekeeping guide for the UK, explaining nectar shortages, signs of food stress, feeding decisions, swarm pressure and colony management.
+- [First Spring Inspection UK | What to Check in the Hive](https://beezknees.co.uk/first-spring-inspection): First spring inspection guide for UK beekeepers, covering when to open the hive, what to check, brood, stores, queen signs and common mistakes.
 
 ## Monthly Beekeeping Guides
 
-- https://beezknees.co.uk/january
-- https://beezknees.co.uk/february
-- https://beezknees.co.uk/march
-- https://beezknees.co.uk/april
-- https://beezknees.co.uk/may
-- https://beezknees.co.uk/june
-- https://beezknees.co.uk/july
-- https://beezknees.co.uk/august
-- https://beezknees.co.uk/september
-- https://beezknees.co.uk/october
-- https://beezknees.co.uk/november
-- https://beezknees.co.uk/december
+- [January Beekeeping UK | Winter Checks, Fondant & Spring Prep](https://beezknees.co.uk/january): January beekeeping tasks for UK beekeepers, including winter hive checks, fondant feeding, varroa planning, weather protection and spring preparation.
+- [February Beekeeping UK | Late Winter Checks, Fondant & Spring Prep](https://beezknees.co.uk/february): February beekeeping tasks for UK beekeepers, including late-winter hive checks, feeding, food stores, mould, moisture and spring preparation.
+- [March Beekeeping UK | Spring Hive Checks, Brood & Feeding](https://beezknees.co.uk/march): March beekeeping tasks for UK beekeepers, including first spring hive checks, food stores, brood assessment, feeding and apiary preparation.
+- [April Beekeeping UK | Inspections, Swarm Control & Supers](https://beezknees.co.uk/april): April beekeeping in the UK: inspections, swarm control, queen cells, feeding and adding supers as colonies build rapidly in spring.
+- [May Beekeeping UK | Swarm Control, Supers & Queen Cells](https://beezknees.co.uk/may): May beekeeping tasks in the UK: weekly inspections, swarm control, adding supers, queen checks and managing fast spring growth.
+- [June Beekeeping UK | Honey Flow, Supers & Swarm Checks](https://beezknees.co.uk/june): June beekeeping tasks in the UK, including honey flow, swarm checks, super management, comb replacement, bee health and hive records.
+- [July Beekeeping Tasks UK | Honey Flow, Harvest & Varroa](https://beezknees.co.uk/july): July beekeeping tasks in the UK: manage honey supers, plan harvests, continue swarm checks, monitor varroa and keep clear hive records.
+- [August Beekeeping UK | Varroa, Honey & Winter Prep](https://beezknees.co.uk/august): August beekeeping tasks in the UK: varroa treatment, honey harvest, feeding, colony checks, wasp control and winter preparation.
+- [September Beekeeping UK | Feeding, Varroa & Winter Prep](https://beezknees.co.uk/september): September beekeeping tasks for UK beekeepers, including autumn feeding, varroa checks, weak colonies, mouse guards and winter preparation.
+- [October Beekeeping UK: What to Do & Winter Checklist](https://beezknees.co.uk/october): What should UK beekeepers do in October? Check winter stores, feeding, Varroa, insulation and mouse guards with a practical October hive checklist.
+- [November Beekeeping UK | Winter Care, Fondant & Monitoring](https://beezknees.co.uk/november): November beekeeping tasks for UK beekeepers, including winter store checks, fondant feeding, hive protection, pest checks and planning ahead.
+- [December Beekeeping UK | Fondant, Oxalic Acid & Winter Care](https://beezknees.co.uk/december): December beekeeping tasks in the UK: check winter stores, add fondant, time oxalic acid treatment, manage condensation and protect hives from winter weather.
 
 ## Pests and Other Threats
 
-- https://beezknees.co.uk/bee-pests
-- https://beezknees.co.uk/wasps-beehives-uk
-- https://beezknees.co.uk/wax-moth-uk
-- https://beezknees.co.uk/mice-in-beehives
-- https://beezknees.co.uk/ants-in-beehives
-- https://beezknees.co.uk/small-hive-beetle-uk
-- https://beezknees.co.uk/asian-hornet-uk
-- https://beezknees.co.uk/pesticide-poisoning-bees
+- [Bee Pests UK | Identification & Prevention](https://beezknees.co.uk/bee-pests): UK guide to bee pests including wax moth, mice, wasps, ants, small hive beetle and Asian hornet, with signs, prevention and safe next steps.
+- [Wasps Attacking Beehives UK | Signs, Prevention & What To Do](https://beezknees.co.uk/wasps-beehives-uk): UK beekeeper guide to wasps attacking beehives, including signs, prevention, entrance reduction, robbing risk, weak colonies and what to do during an attack.
+- [Wax Moth in Beehives UK | Signs, Damage & Prevention](https://beezknees.co.uk/wax-moth-uk): UK guide to wax moth in beehives, including signs of wax moth larvae, webbing, comb damage, stored frame protection and how to prevent wax moth.
+- [Mice in Beehives UK | Signs, Damage & Prevention](https://beezknees.co.uk/mice-in-beehives): UK guide to mice in beehives, including signs of mouse damage, winter risks, mouse guards, prevention, cleaning damaged frames and what to do if mice get inside.
+- [Ants in Beehives UK | Signs, Causes & Safe Control](https://beezknees.co.uk/ants-in-beehives): UK guide to ants in beehives, including why ants are attracted to hives, when they become a problem, and how to control them safely without harming bees.
+- [Small Hive Beetle UK | Identification, Signs & What To Do](https://beezknees.co.uk/small-hive-beetle-uk): UK guide to small hive beetle (SHB), including identification, larvae, signs of infestation, UK notifiable pest status and what to do if suspected.
+- [Asian Hornet UK | Identification, Reporting & Bee Risk](https://beezknees.co.uk/asian-hornet-uk): UK guide to Asian hornet, also called yellow-legged hornet, including identification, how to report sightings, risks to honey bees and what beekeepers should do.
+- [Pesticide Poisoning in Bees UK | Signs, Dead Bees & What To Do](https://beezknees.co.uk/pesticide-poisoning-bees): UK guide to suspected pesticide poisoning in bees, including dead bees outside the hive, crawling bees, tongues out, what to record and when to contact a bee inspector.
 
 ## Common Hive Behaviour and Problems
 
-- https://beezknees.co.uk/why-bees-crawling-ground
-- https://beezknees.co.uk/bees-fanning-entrance
-- https://beezknees.co.uk/bearding-bees-uk
-- https://beezknees.co.uk/bee-orientation-flights
-- https://beezknees.co.uk/cleansing-flights
-- https://beezknees.co.uk/robbing-behaviour-bees
-- https://beezknees.co.uk/why-bees-not-drawing-comb
-- https://beezknees.co.uk/cross-comb-how-to-fix
-- https://beezknees.co.uk/queen-excluder-problems
+- [Why Are Bees Crawling on the Ground? | UK Beekeeper Guide](https://beezknees.co.uk/why-bees-crawling-ground): UK beekeeper guide to bees crawling on the ground, including varroa, deformed wing virus, poisoning, starvation, chilling, weak bees and normal losses.
+- [Bees Fanning at the Entrance UK | What It Means](https://beezknees.co.uk/bees-fanning-entrance): UK guide to bees fanning at the hive entrance, including ventilation, scent fanning, heat control, nectar processing, orientation and when to worry.
+- [Why Are Bees Bearding Outside the Hive? Causes & What to Do](https://beezknees.co.uk/bearding-bees-uk): Why are bees hanging outside your hive, even at night? Learn when bearding is normal, how to spot crowding or swarming signs, and what to check first.
+- [Bee Orientation Flights UK | What They Look Like & When To Worry](https://beezknees.co.uk/bee-orientation-flights): UK guide to bee orientation flights, including what they look like, when they happen, and how to tell them apart from robbing, swarming or absconding.
+- [Cleansing Flights in Bees UK | Normal Winter Behaviour](https://beezknees.co.uk/cleansing-flights): UK guide to cleansing flights in honey bees, including why bees fly on mild winter days, what normal cleansing flights look like and when to worry.
+- [Robbing Behaviour in Bees UK | Signs, Causes & How To Stop It](https://beezknees.co.uk/robbing-behaviour-bees): UK guide to robbing behaviour in honey bees, including signs of robbing, wasp attacks, causes, how to stop robbing and how to protect weak colonies.
+- [Why Bees Are Not Drawing Comb UK | Causes & What To Do](https://beezknees.co.uk/why-bees-not-drawing-comb): UK guide to why bees are not drawing comb, including nectar flow, feeding, temperature, colony strength, foundation, queen issues and common mistakes.
+- [Cross Comb in Beehives UK | How To Fix & Prevent It](https://beezknees.co.uk/cross-comb-how-to-fix): UK guide to cross comb in beehives, including why bees build across frames, how to fix it safely, when to save comb and how to prevent it happening again.
+- [Queen Excluder Problems UK | Bees Not Going Through Supers](https://beezknees.co.uk/queen-excluder-problems): UK guide to queen excluder problems, including bees not going through, ignored supers, honey stored below the excluder, burr comb and queen access issues.
 
 ## Brood Health
 
-- https://beezknees.co.uk/brood-pattern-guide
-- https://beezknees.co.uk/brood-problems-uk
-- https://beezknees.co.uk/chilled-brood-uk
+- [Brood Pattern Guide UK | Healthy & Patchy Brood](https://beezknees.co.uk/brood-pattern-guide): UK brood pattern guide covering eggs, larvae, capped brood, healthy patterns, patchy brood, cappings clues and when to seek advice.
+- [Brood Problems in Bees UK | Patchy Brood & Causes](https://beezknees.co.uk/brood-problems-uk): UK guide to brood problems in honey bees, including patchy brood, chilled brood, queen issues, varroa, foulbrood warning signs and what to check next.
+- [Chilled Brood in Bees UK | Signs, Causes & What To Do](https://beezknees.co.uk/chilled-brood-uk): UK guide to chilled brood in honey bees, including signs, causes, cold weather checks, weak colonies and how to prevent brood chilling.
 
 ## Honey, Wax and Beehive Equipment
 
-- https://beezknees.co.uk/honey-extraction
-- https://beezknees.co.uk/honey-regulations-uk
-- https://beezknees.co.uk/how-bees-make-honey
-- https://beezknees.co.uk/beehive-frames-explained-uk
-- https://beezknees.co.uk/beehive-foundation-explained-uk
-- https://beezknees.co.uk/adding-supers-uk
+- [Honey Extraction UK | Harvest & Bottle Honey](https://beezknees.co.uk/honey-extraction): Step-by-step UK honey extraction guide covering ripe honey, removing supers, uncapping, extracting, filtering, settling and bottling safely.
+- [Honey Regulations UK | Labelling & Food Safety](https://beezknees.co.uk/honey-regulations-uk): Plain-English guide to UK honey regulations, including labelling rules, food safety, selling honey, hygiene and official guidance links.
+- [How Bees Make Honey | Nectar to Honey Guide](https://beezknees.co.uk/how-bees-make-honey): Learn how bees make honey, from collecting nectar and adding enzymes to evaporating water, capping honey and storing it in the hive.
+- [Beehive Frames Explained: A UK Guide to SN1, SN4, DN4, 14×12 and Commercial Frames](https://beezknees.co.uk/blog/posts/beehive-frames-explained-uk): A practical UK guide to beehive frames, including SN1, SN4, DN1, DN4, Hoffman, 14×12, Commercial and Manley frames, frame spacing, timber grades and hive compatibility.
+- [Beehive Foundation Explained: Wired, Unwired, Beeswax, Plastic and Foundationless Frames](https://beezknees.co.uk/blog/posts/beehive-foundation-explained-uk): A practical UK guide to beehive foundation, including wired and unwired beeswax, frame wiring, plastic foundation, cut comb, drone foundation, small-cell foundation and foundationless frames.
+- [Adding Supers UK | When to Add Honey Supers](https://beezknees.co.uk/adding-supers-uk): When to add supers in the UK, including signs a colony needs space, spring and summer timing, drawn comb, queen excluders and common supering mistakes.
 
 ## UK Beekeeping Resources
 
-- https://beezknees.co.uk/uk-beekeeping-associations
-- https://beezknees.co.uk/beekeeping-insurance-uk
-- https://beezknees.co.uk/beekeeping-responsibilities-uk
-- https://beezknees.co.uk/apiary-risk-assessment
-- https://beezknees.co.uk/landowner-beekeeper-agreement
-- https://beezknees.co.uk/report-a-swarm
+- [UK Beekeeping Associations Directory](https://beezknees.co.uk/uk-beekeeping-associations): Find local beekeeping associations and societies across England, Wales, Scotland and Northern Ireland using the BeezKnees UK directory.
+- [Beekeeping Insurance UK | Liability & Cover](https://beezknees.co.uk/beekeeping-insurance-uk): UK beekeeping insurance guide covering public liability, association cover, landowner apiaries, policy checks and common gaps to watch for.
+- [Beekeeping Responsibilities UK | Safety & Care](https://beezknees.co.uk/beekeeping-responsibilities-uk): UK beekeeping responsibilities guide covering safety, records, varroa treatment use, landowner agreements, insurance basics, swarms and official guidance.
+- [Apiary Risk Assessment UK Template](https://beezknees.co.uk/apiary-risk-assessment): UK apiary risk assessment guide with common beekeeping hazards, sensible controls, site checks and a simple downloadable template.
+- [Landowner Beekeeper Agreement UK](https://beezknees.co.uk/landowner-beekeeper-agreement): UK landowner beekeeper agreement guide covering apiary permission, access, responsibilities, notice, insurance and a ready-to-fill template.
+- [Report a Bee Swarm UK | Safe Swarm Help](https://beezknees.co.uk/report-a-swarm): Found a bee swarm in the UK? Learn what to do, how to stay safe, identify honeybees vs wasps, and contact a local swarm collector.
+- [Free Beekeeping Downloads UK | Templates](https://beezknees.co.uk/downloads): Free UK beekeeping downloads, including bee health checkers, varroa guides, PPE notes, apiary risk templates and seasonal planning PDFs.
+- [Beekeeper’s Rule Calculator | Queen & Swarm Tool](https://beezknees.co.uk/beekeepers-rule-calculator): Free Beekeeper’s Rule calculator for queen development, swarm timing, honey flow planning, breeding dates and seasonal apiary decisions.
 
 ## Blog
 
-- https://beezknees.co.uk/blog
+- [BeezKnees Blog](https://beezknees.co.uk/blog/): Practical articles, personal apiary experiences and UK beekeeping guidance.
+- [Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know](https://beezknees.co.uk/blog/posts/compulsory-beebase-registration-2028): Compulsory BeeBase registration is planned for March 2028, including hobby beekeepers with just one or two colonies. Discover what the proposed changes mean, why registration matters, what records may be required and how UK beekeepers can prepare.
+- [How Can I Tell If My Bees Are Alive in Winter?](https://beezknees.co.uk/blog/posts/how-to-tell-if-bees-are-alive-in-winter): My practical approach to checking a silent beehive in winter without unnecessarily disturbing the bees, including listening, entrance clues, stores and when a colony may need help.
+- [Why Are My Bees Flying in November or December? A Winter Visit to My Apiary](https://beezknees.co.uk/blog/posts/why-are-bees-flying-november-december): Why honeybees sometimes fly in November and December, from cleansing flights and mild winter weather to late forage, and what I look for when visiting my apiary.
+- [How to Heft a Beehive: Is Your Colony Heavy Enough for Winter?](https://beezknees.co.uk/blog/posts/how-to-heft-a-beehive-winter-stores): My personal approach to hefting beehives during autumn and winter, checking colony food stores, recognising a hive becoming lighter and deciding when supplementary feeding may be needed.
+- [Should You Insulate a Beehive in Winter? What I've Learned Over the Years](https://beezknees.co.uk/blog/posts/should-you-insulate-a-beehive-in-winter): My personal experience of insulating beehives for winter, from wrapping wooden hives with DPC-type material to using wool-like insulation above the crown board. A practical look at heat loss, condensation and winter preparation.
+- [How to Tell Whether a Hive Is Queenless](https://beezknees.co.uk/blog/posts/how-to-tell-if-hive-is-queenless): Learn the signs of a queenless hive, how to distinguish queen loss from a brood break or virgin queen, how to use a test frame and what UK beekeepers should do next.
+- [How I Use Apivar Strips After the Honey Harvest](https://beezknees.co.uk/blog/posts/how-i-use-apivar-strips-after-honey-harvest): How I manage Varroa treatment in my own apiary after the honey harvest, from removing and extracting the supers to returning them for cleaning before starting my Apivar treatment.
 
 ## Site Information
 
-- https://beezknees.co.uk/about-us
-- https://beezknees.co.uk/contact
-- https://beezknees.co.uk/site-map
-- https://beezknees.co.uk/disclaimer
+- [About BeezKnees | UK Beekeeping Guides & HiveTag](https://beezknees.co.uk/about-us): Meet Colin Chorley, the South Wales beekeeper behind BeezKnees and HiveTag: practical UK beekeeping guides, pollinator support and digital hive records.
+- [Contact BeezKnees](https://beezknees.co.uk/contact): Contact the website owner.
+- [BeezKnees Site Map | UK Beekeeping Pages & Guides](https://beezknees.co.uk/site-map): Browse the BeezKnees site map for UK beekeeping guides, varroa resources, apiary calendar pages, bee health, swarm control and HiveTag pages.
+- [Disclaimer](https://beezknees.co.uk/disclaimer): Scope and limitations of the educational guidance.
+- [Privacy Policy](https://beezknees.co.uk/privacy): Privacy, cookies and analytics information.
+- [XML Sitemap](https://beezknees.co.uk/sitemap.xml): Full index of public website URLs.
