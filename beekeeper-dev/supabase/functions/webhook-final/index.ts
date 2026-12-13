@@ -442,6 +442,12 @@ async function handlePremiumCheckout(sessionEvent: Stripe.Checkout.Session) {
     subscription = await stripe.subscriptions.retrieve(subscriptionId);
   }
 
+  // Stripe may still be completing the first payment. Never write a stale
+  // incomplete checkout state over a successful paid-invoice update.
+  if (!subscription || !["active", "trialing"].includes(subscription.status)) {
+    throw new Error(`Checkout ${session.id} not yet active (status=${subscription?.status ?? "missing"}); retry webhook`);
+  }
+
   await upsertProfileFromCheckout(session, subscription);
 
   const profile = (await getProfileByUserId(userId)) ?? (await getProfileByCustomerId(customerId));
@@ -585,8 +591,7 @@ async function handleSubscriptionSync(
   const customerId = stripeId(subscription.customer);
 
   if (!customerId) {
-    console.warn(`⚠️ Subscription ${subscription.id} has no customer ID.`);
-    return;
+    throw new Error(`Subscription ${subscription.id} has no customer ID; retry webhook`);
   }
 
   const status = subscription.cancel_at_period_end ? "cancels_at_period_end" : subscription.status;
@@ -611,14 +616,14 @@ async function handleSubscriptionSync(
 
   if (
     subscription.status === "incomplete" &&
-    existingProfile?.subscription_status === "active" &&
+    ["active", "trialing", "cancels_at_period_end"].includes(existingProfile?.subscription_status ?? "") &&
     existingProfile?.stripe_subscription_id === subscription.id
   ) {
     console.log(`ℹ️ Ignoring stale incomplete status for active subscription ${subscription.id}`);
     return;
   }
 
-  const { data: updatedProfiles, error: updateError } = await supabase
+  let updateQuery = supabase
     .from("profiles")
     .update({
       subscription_level: level,
@@ -627,18 +632,29 @@ async function handleSubscriptionSync(
       current_period_end: toIso(subscription.current_period_end),
       updated_at: new Date().toISOString(),
     })
-    .eq("stripe_customer_id", customerId)
-    .select("user_id");
+    .eq("stripe_customer_id", customerId);
+
+  // Atomic database guard: a concurrent incomplete event may not undo
+  // active Premium access from a verified payment.
+  if (subscription.status === "incomplete") {
+    updateQuery = updateQuery.or("subscription_status.is.null,subscription_status.not.in.(active,trialing,cancels_at_period_end)");
+  }
+  const { data: updatedProfiles, error: updateError } = await updateQuery.select("user_id");
 
   if (updateError) {
     throw updateError;
   }
 
-  if (!updatedProfiles || updatedProfiles.length === 0) {
-    console.warn(`⚠️ No Supabase profile found for Stripe customer ${customerId}`);
-  } else {
-    console.log(`✅ Subscription ${subscription.id} synchronised as ${status}`);
+  if (!updatedProfiles?.length) {
+    const current = await getProfileByCustomerId(customerId);
+    if (subscription.status === "incomplete" && current &&
+        ["active", "trialing", "cancels_at_period_end"].includes(current.subscription_status)) {
+      console.log(`ℹ️ Ignored stale incomplete subscription update for customer ${customerId}`);
+      return;
+    }
+    throw new Error(`Subscription ${subscription.id} did not update a matching profile; retry webhook`);
   }
+  console.log(`✅ Subscription ${subscription.id} synchronised as ${status}`);
 
   /*
    * Send the cancellation confirmation when cancellation is first
@@ -752,6 +768,9 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
   }
 
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  if (subscription.status === "incomplete") {
+    throw new Error(`Paid invoice ${invoice.id} still has incomplete subscription ${subscriptionId}; retry webhook`);
+  }
 
   const status = subscription.cancel_at_period_end ? "cancels_at_period_end" : subscription.status;
 
@@ -774,11 +793,10 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     throw updateError;
   }
 
-  if (!updatedProfiles || updatedProfiles.length === 0) {
-    console.warn(`⚠️ No Supabase profile found for Stripe customer ${customerId}`);
-  } else {
-    console.log(`✅ Paid invoice synchronised subscription ${subscription.id} as ${status}`);
+  if (!updatedProfiles?.length) {
+    throw new Error(`Paid invoice ${invoice.id} could not update Stripe customer ${customerId}; retry webhook`);
   }
+  console.log(`✅ Paid invoice synchronised subscription ${subscription.id} as ${status}`);
 
   /*
    * Stripe sends invoice.paid for the first subscription invoice as well.
