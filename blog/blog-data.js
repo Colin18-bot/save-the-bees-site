@@ -1,5 +1,16 @@
 window.beezKneesBlogPosts = [
   {
+    title: "How I Use a Honey Refractometer: Measuring Honey Moisture",
+    slug: "how-to-use-honey-refractometer",
+    category: "Honey Harvesting & Equipment",
+    date: "14 December 2026",
+    isoDate: "2026-12-14",
+    isoModified: "2026-12-14",
+    image: "assets/images/honey-refractometer-hero.webp",
+    alt: "Handheld honey refractometer beside a jar of golden honey and honeycomb",
+    excerpt: "My practical guide to using a honey refractometer when harvesting honey, including why I aim for 18% moisture, how to calibrate the instrument, take accurate readings, understand UK honey moisture limits and reduce the risk of fermentation."
+  },
+  {
     title: "Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know",
     slug: "compulsory-beebase-registration-2028",
     category: "Bee Health",

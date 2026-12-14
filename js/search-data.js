@@ -874,5 +874,139 @@ window.searchData = [
     "url": "/year-in-the-apiary",
     "description": "UK beekeeping calendar with month-by-month apiary tasks, inspections, feeding, swarm control, varroa checks and winter preparation.",
     "keywords": "monthly beekeeping calendar UK, year in the apiary, beekeeping tasks by month, seasonal beekeeping UK, what to do in the apiary each month, UK beekeeping seasons, beekeeping calendar, apiary management, seasonal beekeeping tasks"
+  },
+
+  // Blog articles (generated from blog-data.js; refresh when new posts are published)
+  {
+    "title": "How I Use a Honey Refractometer: Measuring Honey Moisture",
+    "url": "/blog/posts/how-to-use-honey-refractometer",
+    "description": "My practical guide to using a honey refractometer when harvesting honey, including why I aim for 18% moisture, how to calibrate the instrument, take accurate readings, understand UK honey moisture limits and reduce the risk of fermentation.",
+    "keywords": "honey refractometer, how to use honey refractometer, honey moisture content, honey water content, 18% moisture, refractometer calibration, how to read refractometer, Brix, Baume, honey fermentation, honey extraction, honey harvesting, capped honey, honey testing, UK honey moisture limits, honey quality, beekeeping equipment"
+  },
+  {
+    "title": "Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know",
+    "url": "/blog/posts/compulsory-beebase-registration-2028",
+    "description": "Compulsory BeeBase registration is planned for March 2028, including hobby beekeepers with just one or two colonies. Discover what the proposed changes mean, why registration matters, what records may be required and how UK beekeepers can prepare.",
+    "keywords": "Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know, Bee Health, compulsory beebase registration 2028, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How Can I Tell If My Bees Are Alive in Winter?",
+    "url": "/blog/posts/how-to-tell-if-bees-are-alive-in-winter",
+    "description": "My practical approach to checking a silent beehive in winter without unnecessarily disturbing the bees, including listening, entrance clues, stores and when a colony may need help.",
+    "keywords": "How Can I Tell If My Bees Are Alive in Winter?, Winter Beekeeping, how to tell if bees are alive in winter, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Why Are My Bees Flying in November or December? A Winter Visit to My Apiary",
+    "url": "/blog/posts/why-are-bees-flying-november-december",
+    "description": "Why honeybees sometimes fly in November and December, from cleansing flights and mild winter weather to late forage, and what I look for when visiting my apiary.",
+    "keywords": "Why Are My Bees Flying in November or December? A Winter Visit to My Apiary, Winter Beekeeping, why are bees flying november december, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How to Heft a Beehive: Is Your Colony Heavy Enough for Winter?",
+    "url": "/blog/posts/how-to-heft-a-beehive-winter-stores",
+    "description": "My personal approach to hefting beehives during autumn and winter, checking colony food stores, recognising a hive becoming lighter and deciding when supplementary feeding may be needed.",
+    "keywords": "How to Heft a Beehive: Is Your Colony Heavy Enough for Winter?, Winter Beekeeping, how to heft a beehive winter stores, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Should You Insulate a Beehive in Winter? What I've Learned Over the Years",
+    "url": "/blog/posts/should-you-insulate-a-beehive-in-winter",
+    "description": "My personal experience of insulating beehives for winter, from wrapping wooden hives with DPC-type material to using wool-like insulation above the crown board. A practical look at heat loss, condensation and winter preparation.",
+    "keywords": "Should You Insulate a Beehive in Winter? What I've Learned Over the Years, Winter Beekeeping, should you insulate a beehive in winter, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Beehive Crown Boards and Clearer Boards Explained: Types, Holes, Feeders and Bee Escapes – UK Guide",
+    "url": "/blog/posts/beehive-crown-boards-clearer-boards-explained-uk",
+    "description": "A practical UK guide to crown boards, clear boards, feeding holes, Porter escapes, rhombus, circular and Canadian clearer boards, Horsley swarm-control boards, insulation and hive compatibility.",
+    "keywords": "Beehive Crown Boards and Clearer Boards Explained: Types, Holes, Feeders and Bee Escapes – UK Guide, Beginner Beekeeping, beehive crown boards clearer boards explained uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How to Light a Bee Smoker: Fuels, Types, Safety and When to Use Smoke",
+    "url": "/blog/posts/how-to-light-a-bee-smoker-uk",
+    "description": "Learn how to light a bee smoker, choose safe fuels, compare stainless-steel, galvanised and copper smokers, and understand when and why beekeepers use smoke.",
+    "keywords": "How to Light a Bee Smoker: Fuels, Types, Safety and When to Use Smoke, Beginner Beekeeping, how to light a bee smoker uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Beehive Dummy Boards, Follower Boards and Dividers: A Complete UK Guide",
+    "url": "/blog/posts/beehive-dummy-boards-followers-dividers-uk",
+    "description": "A practical UK guide to dummy boards, follower boards, division boards and insulated hive dividers, including alternative names, materials, sizes, thicknesses, advantages and disadvantages.",
+    "keywords": "Beehive Dummy Boards, Follower Boards and Dividers: A Complete UK Guide, Beginner Beekeeping, beehive dummy boards followers dividers uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How to Tell Whether a Hive Is Queenless",
+    "url": "/blog/posts/how-to-tell-if-hive-is-queenless",
+    "description": "Learn the signs of a queenless hive, how to distinguish queen loss from a brood break or virgin queen, how to use a test frame and what UK beekeepers should do next.",
+    "keywords": "How to Tell Whether a Hive Is Queenless, Queens & Brood, how to tell if hive is queenless, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Beehive Foundation Explained: Wired, Unwired, Beeswax, Plastic and Foundationless Frames",
+    "url": "/blog/posts/beehive-foundation-explained-uk",
+    "description": "A practical UK guide to beehive foundation, including wired and unwired beeswax, frame wiring, plastic foundation, cut comb, drone foundation, small-cell foundation and foundationless frames.",
+    "keywords": "Beehive Foundation Explained: Wired, Unwired, Beeswax, Plastic and Foundationless Frames, Beginner Beekeeping, beehive foundation explained uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "My Queenless Nuc Disappeared: Wasps, Queen Failure and a Late-Season Lesson",
+    "url": "/blog/posts/queenless-nuc-disappeared-wasp-pressure",
+    "description": "A real late-season apiary lesson from a queenless six-frame poly nuc that appeared normal at the entrance, failed to establish a laying queen, and was completely empty two weeks later, with wasp pressure likely contributing to the loss.",
+    "keywords": "My Queenless Nuc Disappeared: Wasps, Queen Failure and a Late-Season Lesson, Hive Problems, queenless nuc disappeared wasp pressure, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Beehive Frames Explained: A UK Guide to SN1, SN4, DN4, 14×12 and Commercial Frames",
+    "url": "/blog/posts/beehive-frames-explained-uk",
+    "description": "A practical UK guide to beehive frames, including SN1, SN4, DN1, DN4, Hoffman, 14×12, Commercial and Manley frames, frame spacing, timber grades and hive compatibility.",
+    "keywords": "Beehive Frames Explained: A UK Guide to SN1, SN4, DN4, 14×12 and Commercial Frames, Beginner Beekeeping, beehive frames explained uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How I Use Apivar Strips After the Honey Harvest",
+    "url": "/blog/posts/how-i-use-apivar-strips-after-honey-harvest",
+    "description": "How I manage Varroa treatment in my own apiary after the honey harvest, from removing and extracting the supers to returning them for cleaning before starting my Apivar treatment.",
+    "keywords": "How I Use Apivar Strips After the Honey Harvest, Varroa Management, how i use apivar strips after honey harvest, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Best Beekeeping Apps for UK Beekeepers in 2026",
+    "url": "/blog/posts/best-beekeeping-apps-uk",
+    "description": "Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote and HiveSense. Explore free and paid plans, veterinary medicine records, colony health, queen records, NFC, voice entry and offline use. HiveTag and HiveSense details updated in December 2026.",
+    "keywords": "Best Beekeeping Apps for UK Beekeepers in 2026, Beekeeping Technology, best beekeeping apps uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Inspection Diary #1: Nine Colonies, Nine Different Stories",
+    "url": "/blog/posts/inspection-diary-1-nine-colonies-nine-different-stories",
+    "description": "A real July inspection from my Peterston Apiary, covering nine colonies, honey supers, queen status, defensive bees and the decisions needed after finding a queenless colony.",
+    "keywords": "Inspection Diary #1: Nine Colonies, Nine Different Stories, Inspection Diary, inspection diary 1 nine colonies nine different stories, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "I Found a Spotty Brood Pattern During an Inspection — It Turned Out to Be European Foulbrood",
+    "url": "/blog/posts/spotty-brood-pattern-european-foulbrood",
+    "description": "A real UK beekeeping inspection where low hive activity, a spotty brood pattern and abnormal larvae led to a confirmed case of European Foulbrood.",
+    "keywords": "I Found a Spotty Brood Pattern During an Inspection — It Turned Out to Be European Foulbrood, Bee Health, spotty brood pattern european foulbrood, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "From Fear to Fascination: My Unexpected Journey into Beekeeping",
+    "url": "/blog/posts/why-i-started-beekeeping",
+    "description": "The personal story behind how one unexpected swarm changed fear into fascination and started my beekeeping journey.",
+    "keywords": "From Fear to Fascination: My Unexpected Journey into Beekeeping, My Beekeeping Journey, why i started beekeeping, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "How Beekeeping Helps the Environment",
+    "url": "/blog/posts/how-beekeeping-helps-the-environment",
+    "description": "A personal look at pollination, biodiversity, local ecosystems and why keeping bees changed how I see nature.",
+    "keywords": "How Beekeeping Helps the Environment, Environment, how beekeeping helps the environment, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Starting Your Own Beehive: Lessons From My Personal Journey",
+    "url": "/blog/posts/starting-your-own-beehive",
+    "description": "Practical beginner lessons from my own path into beekeeping, from choosing a hive to regular inspections.",
+    "keywords": "Starting Your Own Beehive: Lessons From My Personal Journey, Beginner Beekeeping, starting your own beehive, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "Garden Beekeeping: Embracing the Buzz in Your Garden",
+    "url": "/blog/posts/garden-beekeeping-uk",
+    "description": "How garden beekeeping can work in the UK, based on my own experience of keeping bees close to home.",
+    "keywords": "Garden Beekeeping: Embracing the Buzz in Your Garden, Garden Beekeeping, garden beekeeping uk, BeezKnees blog, UK beekeeping"
+  },
+  {
+    "title": "What I Wish I Knew Before Buying My First Bees",
+    "url": "/blog/posts/what-i-wish-i-knew-before-buying-my-first-bees",
+    "description": "The lessons I wish I had known before buying my first bees, including equipment costs, honey extraction kit, time commitments and the value of joining a beekeeping association.",
+    "keywords": "What I Wish I Knew Before Buying My First Bees, Beginner Beekeeping, what i wish i knew before buying my first bees, BeezKnees blog, UK beekeeping"
   }
 ];

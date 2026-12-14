@@ -4,7 +4,7 @@
 
 Base URL: https://beezknees.co.uk/
 
-Information reviewed: 13 December 2026.
+Information reviewed: 14 December 2026.
 
 HiveTag is a browser-based beekeeping records and apiary management app for hobby and small-scale beekeepers. It is designed to replace paper inspection sheets, notebooks and scattered spreadsheets. It supports phones, tablets and computers; ordinary inspections require an internet connection.
 
@@ -174,6 +174,7 @@ BeezKnees guidance is educational and primarily intended for UK beekeeping condi
 
 ## Honey, Wax and Beehive Equipment
 
+- [How I Use a Honey Refractometer: Measuring Honey Moisture](https://beezknees.co.uk/blog/posts/how-to-use-honey-refractometer): My practical guide to using a honey refractometer when harvesting honey, including my 18% moisture target, calibration, accurate readings, UK honey moisture limits and reducing fermentation risk.
 - [Honey Extraction UK | Harvest & Bottle Honey](https://beezknees.co.uk/honey-extraction): Step-by-step UK honey extraction guide covering ripe honey, removing supers, uncapping, extracting, filtering, settling and bottling safely.
 - [Honey Regulations UK | Labelling & Food Safety](https://beezknees.co.uk/honey-regulations-uk): Plain-English guide to UK honey regulations, including labelling rules, food safety, selling honey, hygiene and official guidance links.
 - [How Bees Make Honey | Nectar to Honey Guide](https://beezknees.co.uk/how-bees-make-honey): Learn how bees make honey, from collecting nectar and adding enzymes to evaporating water, capping honey and storing it in the hive.
@@ -195,6 +196,7 @@ BeezKnees guidance is educational and primarily intended for UK beekeeping condi
 ## Blog
 
 - [BeezKnees Blog](https://beezknees.co.uk/blog/): Practical articles, personal apiary experiences and UK beekeeping guidance.
+- [How I Use a Honey Refractometer: Measuring Honey Moisture](https://beezknees.co.uk/blog/posts/how-to-use-honey-refractometer): My practical guide to using a honey refractometer when harvesting honey, including my 18% moisture target, calibration, accurate readings, UK honey moisture limits and reducing fermentation risk.
 - [Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know](https://beezknees.co.uk/blog/posts/compulsory-beebase-registration-2028): Compulsory BeeBase registration is planned for March 2028, including hobby beekeepers with just one or two colonies. Discover what the proposed changes mean, why registration matters, what records may be required and how UK beekeepers can prepare.
 - [How Can I Tell If My Bees Are Alive in Winter?](https://beezknees.co.uk/blog/posts/how-to-tell-if-bees-are-alive-in-winter): My practical approach to checking a silent beehive in winter without unnecessarily disturbing the bees, including listening, entrance clues, stores and when a colony may need help.
 - [Why Are My Bees Flying in November or December? A Winter Visit to My Apiary](https://beezknees.co.uk/blog/posts/why-are-bees-flying-november-december): Why honeybees sometimes fly in November and December, from cleansing flights and mild winter weather to late forage, and what I look for when visiting my apiary.
