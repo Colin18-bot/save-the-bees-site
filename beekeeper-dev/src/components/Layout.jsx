@@ -118,7 +118,7 @@ const Layout = ({ children }) => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-yellow-500">
+    <div className="min-h-screen md:h-screen md:min-h-0 md:overflow-hidden flex flex-col bg-yellow-500">
       {/* ✅ Loads GA only if the user has granted analytics consent */}
       <AnalyticsGate />
       <GAReporter /> {/* reports page_view on route changes when analytics is allowed */}
