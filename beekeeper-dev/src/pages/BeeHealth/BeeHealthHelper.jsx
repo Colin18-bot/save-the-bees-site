@@ -804,7 +804,7 @@ export default function BeeHealthHelper() {
           {results ? (
             <ResultsPanel
               results={results}
-              onPrint={() => window.print()}
+              onPrint={() => openColonyHealthPrintPreview(selectedRouteInfo?.label, results, qLabelById)}
               onJump={jumpToQuestion}
               qLabelById={qLabelById}
               safety={safety}
@@ -889,7 +889,7 @@ export default function BeeHealthHelper() {
 
           <ResultsPanel
             results={results}
-            onPrint={() => window.print()}
+            onPrint={() => openColonyHealthPrintPreview(selectedRouteInfo?.label, results, qLabelById)}
             onJump={jumpToQuestion}
             qLabelById={qLabelById}
             safety={safety}
@@ -1091,7 +1091,7 @@ function ResultsPanel({ results, onPrint, onJump, qLabelById, safety }) {
 
   if (results.type === "override") {
     return (
-      <div className="space-y-3">
+      <div id="beehealth-results" className="space-y-3">
         <div className="p-5 rounded border border-red-400 bg-red-50 print-card">
           <h3 className="font-bold text-red-800 text-lg">Important — immediate action required</h3>
           <p className="mt-2 text-sm text-red-900">
@@ -1150,7 +1150,7 @@ function ResultsPanel({ results, onPrint, onJump, qLabelById, safety }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div id="beehealth-results" className="space-y-3">
       <div className="p-4 rounded border bg-white no-print print-card">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -1177,6 +1177,10 @@ function ResultsPanel({ results, onPrint, onJump, qLabelById, safety }) {
           <p className="text-sm text-red-900 mt-1">{results.urgentHit.label}</p>
         </div>
       ) : null}
+
+      <div className="hidden print-only health-print-safety">
+        <InspectorSafeDisclaimer />
+      </div>
 
       {results.nextChecks?.length ? (
         <div className="p-5 rounded border bg-white print-card no-print">
@@ -1295,4 +1299,161 @@ function ResultsPanel({ results, onPrint, onJump, qLabelById, safety }) {
       ) : null}
     </div>
   );
+}
+
+/* ---------------- Dedicated Colony Health Check print document ---------------- */
+
+function openColonyHealthPrintPreview(routeLabel, results, qLabelById) {
+  const source = document.getElementById("beehealth-results");
+  const header = document.getElementById("beehealth-print");
+  if (!source || !header || !results) return;
+
+  const preview = window.open("", "_blank");
+  if (!preview) {
+    window.alert("Please allow pop-ups for HiveTag to open the print preview.");
+    return;
+  }
+  preview.opener = null;
+  const doc = preview.document;
+  doc.documentElement.lang = "en-GB";
+  doc.title = "HiveTag – Colony Health Check";
+  const base = doc.createElement("base");
+  base.href = document.baseURI;
+  const charset = doc.createElement("meta");
+  charset.setAttribute("charset", "utf-8");
+  doc.head.replaceChildren(charset, base);
+  const pending = [];
+  document.head.querySelectorAll('link[rel="stylesheet"], style').forEach((node) => {
+    const copy = doc.importNode(node, true);
+    if (node.tagName === "LINK") {
+      copy.href = node.href;
+      pending.push(new Promise((resolve) => {
+        copy.addEventListener("load", resolve, { once: true });
+        copy.addEventListener("error", resolve, { once: true });
+      }));
+    }
+    doc.head.append(copy);
+  });
+
+  const style = doc.createElement("style");
+  style.textContent = `
+    @page { size:A4 portrait; margin:12mm; }
+    html, body { margin:0; padding:0; background:#ececec; }
+    body { font:13px/1.35 Arial, Helvetica, sans-serif; color:#111; }
+    .health-toolbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:12px 18px; background:#1a3329; color:white; }
+    .health-toolbar button { background:white; color:#1a3329; border:1px solid #b8c4be; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+    .health-toolbar button:disabled { opacity:.6; cursor:wait; }
+    .health-actions { display:flex; gap:8px; }
+    .health-document { box-sizing:border-box; max-width:794px; width:calc(100% - 28px); margin:18px auto 36px; background:white; padding:12mm; box-shadow:0 1px 8px rgba(0,0,0,.18); }
+    .health-document * { box-sizing:border-box; overflow-wrap:anywhere; }
+    .health-heading { border-bottom:2px solid #183229; padding-bottom:9px; margin-bottom:12px; }
+    .health-heading h1 { font-size:22px; line-height:1.15; font-weight:700; color:#183229; margin:0 0 7px; }
+    .health-meta { font-size:11px; color:#47534d; margin:7px 0 0; }
+    .health-document .text-sm { font-size:12px !important; line-height:1.35 !important; }
+    .health-document .text-xs { font-size:11px !important; line-height:1.3 !important; }
+    .health-document .text-lg { font-size:16px !important; line-height:1.2 !important; }
+    .health-document .text-2xl { font-size:22px !important; line-height:1.15 !important; color:#183229; }
+    .health-document .print-card { border-radius:0 !important; padding:10px !important; margin:0 0 10px !important; box-shadow:none !important; }
+    .health-document .print-card h3 { font-size:16px !important; margin:0; }
+    .health-document .print-card .mt-3, .health-document .print-card .mt-4 { margin-top:8px !important; }
+    .health-document .print-card .gap-3, .health-document .print-card .gap-4 { gap:8px !important; }
+    .health-document .print-card .space-y-1 > * + * { margin-top:3px !important; }
+    .health-document .print-card a { display:inline-block; max-width:100%; color:#183229; border-radius:0; padding:3px 5px; text-decoration:underline; }
+    .health-document .print-card figure { background:white; border-radius:0; margin:0; }
+    .health-document .print-card figure img { height:125px !important; width:100%; object-fit:contain !important; background:#f1f3f2; }
+    .health-document .print-card figcaption { padding:5px 7px !important; }
+    .health-document .print-card .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .health-document .print-only { display:block !important; }
+    .health-document .health-next-checks { border:1px solid #aeb4b1; padding:10px; margin:0 0 10px; }
+    .health-next-checks h2 { font-weight:700; font-size:14px; margin:0 0 4px; }
+    .health-next-checks ul { padding-left:20px; list-style:disc; font-size:12px; }
+    .health-footer { font-size:10px; color:#47534d; border-top:1px solid #aeb4b1; padding-top:6px; margin-top:12px; }
+    @media print {
+      html, body { margin:0 !important; padding:0 !important; background:white !important; }
+      .health-toolbar { display:none !important; }
+      .health-document { width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; box-shadow:none !important; }
+      .health-heading, .health-document .print-card, .health-next-checks, .health-footer { break-inside:avoid; page-break-inside:avoid; }
+      .health-document h1, .health-document h2, .health-document h3, .health-document .font-semibold { break-after:avoid; page-break-after:avoid; }
+      .health-document figure, .health-document li { break-inside:avoid; page-break-inside:avoid; }
+      .health-document .print-card { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+  `;
+  doc.head.append(style);
+
+  const toolbar = doc.createElement("div");
+  toolbar.className = "health-toolbar";
+  const title = doc.createElement("strong");
+  title.textContent = "HiveTag – Colony Health Check";
+  const actions = doc.createElement("div");
+  actions.className = "health-actions";
+  const close = doc.createElement("button");
+  close.textContent = "Close";
+  close.addEventListener("click", () => preview.close());
+  const print = doc.createElement("button");
+  print.textContent = "Preparing report…";
+  print.disabled = true;
+  print.addEventListener("click", () => preview.print());
+  actions.append(close, print);
+  toolbar.append(title, actions);
+
+  const documentBody = doc.createElement("main");
+  documentBody.className = "health-document";
+  const heading = doc.importNode(header, true);
+  heading.removeAttribute("id");
+  heading.classList.remove("hidden", "print-only");
+  heading.classList.add("health-heading");
+  const originalTitle = heading.querySelector(".text-2xl");
+  if (originalTitle) {
+    const h1 = doc.createElement("h1");
+    h1.textContent = originalTitle.textContent;
+    originalTitle.replaceWith(h1);
+  }
+  const meta = doc.createElement("p");
+  meta.className = "health-meta";
+  meta.textContent = [
+    routeLabel ? "Assessment: " + routeLabel : "",
+    "Generated: " + new Date().toLocaleString("en-GB"),
+  ].filter(Boolean).join(" • ");
+  heading.append(meta);
+  const content = doc.importNode(source, true);
+  content.removeAttribute("id");
+  content.classList.remove("space-y-3");
+  content.querySelectorAll(".no-print, button").forEach((node) => node.remove());
+  content.querySelectorAll(".print-only").forEach((node) => node.classList.remove("hidden", "print-only"));
+  if (results.nextChecks?.length) {
+    const next = doc.createElement("section");
+    next.className = "health-next-checks";
+    const h2 = doc.createElement("h2");
+    h2.textContent = "Recommended next checks";
+    const list = doc.createElement("ul");
+    for (const id of results.nextChecks) {
+      const li = doc.createElement("li");
+      li.textContent = qLabelById?.get(id) || id;
+      list.append(li);
+    }
+    next.append(h2, list);
+    // Place after the urgent note and print safety guidance, before the outcomes.
+    const safetyBlock = content.querySelector(".health-print-safety");
+    if (safetyBlock) safetyBlock.after(next);
+    else content.prepend(next);
+  }
+  const footer = doc.createElement("div");
+  footer.className = "health-footer";
+  footer.textContent = "HiveTag • Educational inspection-support guidance";
+  documentBody.append(heading, content, footer);
+  doc.body.replaceChildren(toolbar, documentBody);
+  const imageReady = [...documentBody.querySelectorAll("img")].map((img) => {
+    img.loading = "eager";
+    return img.decode().catch(() => undefined);
+  });
+  Promise.race([
+    Promise.allSettled([...pending, ...imageReady, doc.fonts?.ready]),
+    new Promise((resolve) => window.setTimeout(resolve, 8000)),
+  ]).then(() => {
+    if (!preview.closed) {
+      print.disabled = false;
+      print.textContent = "Print / Save PDF";
+    }
+  });
+  preview.focus();
 }
