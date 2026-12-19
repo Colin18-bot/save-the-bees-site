@@ -1,5 +1,5 @@
 // src/pages/Reports/ProfitLoss.jsx
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { supabase } from "../../services/supabase";
 
@@ -30,9 +30,6 @@ export default function ProfitLoss() {
 
   const [sales, setSales] = useState([]);
   const [expenses, setExpenses] = useState([]);
-
-  // prevents double print
-  const printingRef = useRef(false);
 
   // Tab title shows UK range
   useEffect(() => {
@@ -196,8 +193,7 @@ export default function ProfitLoss() {
 
   /* ---------- PRINT / PDF (UK dates in title + visible range) ---------- */
   const handlePrint = () => {
-    if (printingRef.current) return;
-    printingRef.current = true;
+    if (loading || err) return;
 
     const salesRows =
       sales.length === 0
@@ -210,12 +206,12 @@ export default function ProfitLoss() {
             <td>${escapeHtml(r.product_name)}</td>
             <td>${escapeHtml(r.product_type)}</td>
             <td class="num">${r.qty} ${escapeHtml(r.unit)}</td>
-            <td class="num">${money(r.unit_price, currency)}</td>
-            <td class="num">${r.discount ? money(r.discount, currency) : "—"}</td>
-            <td class="num">${money(r.cogs_per_unit, currency)}</td>
-            <td class="num">${money(r.revenue, currency)}</td>
-            <td class="num">${money(r.cogs_total, currency)}</td>
-            <td class="num strong">${money(r.profit, currency)}</td>
+            <td class="num">${escapeHtml(money(r.unit_price, currency))}</td>
+            <td class="num">${r.discount ? escapeHtml(money(r.discount, currency)) : "—"}</td>
+            <td class="num">${escapeHtml(money(r.cogs_per_unit, currency))}</td>
+            <td class="num">${escapeHtml(money(r.revenue, currency))}</td>
+            <td class="num">${escapeHtml(money(r.cogs_total, currency))}</td>
+            <td class="num strong">${escapeHtml(money(r.profit, currency))}</td>
           </tr>
         `
             )
@@ -231,7 +227,7 @@ export default function ProfitLoss() {
             <td>${fmtDateUK(ex.occurred_at)}</td>
             <td>${escapeHtml(ex.category)}</td>
             <td>${escapeHtml(ex.vendor || "—")}</td>
-            <td class="num">${money(ex.amount, ex.currency || currency)}</td>
+            <td class="num">${escapeHtml(money(ex.amount, ex.currency || currency))}</td>
             <td>${escapeHtml(ex.invoice_number || "—")}</td>
             <td>${escapeHtml(ex.notes || "—")}</td>
           </tr>
@@ -242,39 +238,73 @@ export default function ProfitLoss() {
     const html = `<!doctype html><html><head><meta charset="utf-8"/>
 <title>Profit &amp; Loss ${fmtDateUK(fromDate)} to ${fmtDateUK(toDate)}</title>
 <style>
-  :root { --text:#111827; --muted:#6b7280; --border:#e5e7eb; --bg:#fff; }
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial; color:var(--text); background:var(--bg); margin:24px; }
-  h1 { font-size:20px; margin:0 0 16px; }
-  .range { color:var(--muted); margin-bottom:16px; }
-  .cards { display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-bottom:18px; }
-  .card { border:1px solid var(--border); border-radius:8px; padding:10px; }
-  .label { font-size:10px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
-  .value { font-size:16px; font-weight:700; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th, td { border-bottom:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
-  thead th { border-top:1px solid var(--border); background:#f9fafb; }
-  .num { text-align:right; white-space:nowrap; }
+  @page { size: A4 landscape; margin: 10mm; }
+  :root { --text:#111; --muted:#47534d; --border:#aeb4b1; --green:#183229; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:#ececec; }
+  body { font:13px/1.3 Arial, Helvetica, sans-serif; color:var(--text); }
+  .print-toolbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 18px; background:#1a3329; color:white; }
+  .print-actions { display:flex; gap:8px; }
+  .print-toolbar button { border:1px solid #b8c4be; background:white; color:#1a3329; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  .document { background:white; max-width:1120px; width:calc(100% - 28px); margin:18px auto 36px; padding:10mm; box-shadow:0 1px 8px rgba(0,0,0,.18); }
+  .brand { font-size:12px; font-weight:700; color:var(--green); margin-bottom:5px; }
+  h1 { font-size:22px; margin:0 0 6px; color:var(--green); }
+  .range { color:var(--muted); margin:0 0 12px; font-size:12px; }
+  .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
+  .card { border:1px solid var(--border); padding:9px; min-width:0; background:#f1f3f2; }
+  .card:last-child { background:#dfe8e3; border-color:#879e91; }
+  .label { font-size:11px; color:var(--muted); margin-bottom:4px; font-weight:700; }
+  .value { font-size:18px; font-weight:700; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; margin-top:6px; font-size:11px; line-height:1.28; table-layout:fixed; }
+  th, td { border:1px solid var(--border); padding:5px 6px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  thead th { background:#dfe8e3; color:var(--green); font-weight:700; }
+  tfoot td { background:#f1f3f2; font-weight:700; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
   .strong { font-weight:700; }
   .muted { color:var(--muted); text-align:center; padding:12px 8px; }
-  .section { margin-top:18px; }
-  .section h2 { font-size:16px; margin:0 0 6px; }
-  @media print { body { margin:12mm; } .cards { gap:8px; } }
+  .section { margin-top:15px; }
+  .section h2 { font-size:16px; margin:0 0 6px; color:var(--green); }
+  .document-footer { border-top:1px solid var(--border); margin-top:14px; padding-top:6px; display:flex; justify-content:space-between; gap:8px; font-size:10px; color:var(--muted); }
+  @media print {
+    html, body { margin:0; padding:0; background:white; }
+    .print-toolbar { display:none !important; }
+    .document { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+    .cards, .card, .report-heading, .document-footer { break-inside:avoid; page-break-inside:avoid; }
+    .section h2 { break-after:avoid; page-break-after:avoid; }
+    table, tbody, .section { break-inside:auto; page-break-inside:auto; }
+    thead { display:table-header-group; }
+    tfoot { display:table-row-group; }
+    tr, thead { break-inside:avoid; page-break-inside:avoid; }
+    thead th, tfoot td, .card { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  }
 </style>
 </head>
 <body>
-  <h2>Profit &amp; Loss</h2>
-  <div class="range">Range: ${fmtDateUK(fromDate)} – ${fmtDateUK(toDate)} • Currency: ${escapeHtml(currency)}</div>
+  <div class="print-toolbar">
+    <strong>HiveTag – Profit &amp; Loss</strong>
+    <div class="print-actions">
+      <button type="button" id="close-preview">Close</button>
+      <button type="button" id="print-preview">Print / Save PDF</button>
+    </div>
+  </div>
+  <main class="document">
+  <div class="report-heading">
+    <div class="brand">HIVETAG</div>
+    <h1>Profit &amp; Loss</h1>
+    <div class="range">Range: ${fmtDateUK(fromDate)} – ${fmtDateUK(toDate)} • Currency: ${escapeHtml(currency)} • Generated: ${dayjs().format("DD/MM/YYYY HH:mm")}</div>
+  </div>
   <div class="cards">
-    <div class="card"><div class="label">Revenue</div><div class="value">${money(totals.revenue, currency)}</div></div>
-    <div class="card"><div class="label">COGS</div><div class="value">${money(totals.cogs, currency)}</div></div>
-    <div class="card"><div class="label">Gross Profit</div><div class="value">${money(totals.gross, currency)}</div></div>
-    <div class="card"><div class="label">Expenses</div><div class="value">${money(totals.expenses, currency)}</div></div>
-    <div class="card"><div class="label">Net Profit</div><div class="value">${money(totals.net, currency)}</div></div>
+    <div class="card"><div class="label">Revenue</div><div class="value">${escapeHtml(money(totals.revenue, currency))}</div></div>
+    <div class="card"><div class="label">COGS</div><div class="value">${escapeHtml(money(totals.cogs, currency))}</div></div>
+    <div class="card"><div class="label">Gross Profit</div><div class="value">${escapeHtml(money(totals.gross, currency))}</div></div>
+    <div class="card"><div class="label">Expenses</div><div class="value">${escapeHtml(money(totals.expenses, currency))}</div></div>
+    <div class="card"><div class="label">Net Profit</div><div class="value">${escapeHtml(money(totals.net, currency))}</div></div>
   </div>
 
   <div class="section">
     <h2>Sales</h2>
     <table>
+      <colgroup><col style="width:9%"><col style="width:18%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
       <thead>
         <tr>
           <th>Date</th><th>Product</th><th>Type</th>
@@ -285,9 +315,9 @@ export default function ProfitLoss() {
       <tbody>${salesRows}</tbody>
       ${sales.length ? `<tfoot><tr>
         <td colspan="7" class="strong">Totals</td>
-        <td class="num strong">${money(totals.revenue, currency)}</td>
-        <td class="num strong">${money(totals.cogs, currency)}</td>
-        <td class="num strong">${money(totals.gross, currency)}</td>
+        <td class="num strong">${escapeHtml(money(totals.revenue, currency))}</td>
+        <td class="num strong">${escapeHtml(money(totals.cogs, currency))}</td>
+        <td class="num strong">${escapeHtml(money(totals.gross, currency))}</td>
       </tr></tfoot>` : ""}
     </table>
   </div>
@@ -295,6 +325,7 @@ export default function ProfitLoss() {
   <div class="section">
     <h2>Expenses</h2>
     <table>
+      <colgroup><col style="width:10%"><col style="width:16%"><col style="width:18%"><col style="width:12%"><col style="width:14%"><col style="width:30%"></colgroup>
       <thead>
         <tr>
           <th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Invoice #</th><th>Notes</th>
@@ -303,67 +334,30 @@ export default function ProfitLoss() {
       <tbody>${expensesRows}</tbody>
       ${expenses.length ? `<tfoot><tr>
         <td colspan="3" class="strong">Total Expenses</td>
-        <td class="num strong">${money(totals.expenses, currency)}</td>
+        <td class="num strong">${escapeHtml(money(totals.expenses, currency))}</td>
         <td colspan="2"></td>
       </tr></tfoot>` : ""}
     </table>
   </div>
 
-  <script>
-    // content-only; printing handled by parent via iframe onload
-  </script>
+  <div class="document-footer"><span>HiveTag • Beekeeping business records</span><span>Confidential — for beekeeper use</span></div>
+  </main>
 </body></html>`;
 
-    // Hidden iframe approach avoids popups and blank prints
-    const iframe = document.createElement("iframe");
-    iframe.setAttribute("title", "print-frame");
-    iframe.style.position = "fixed";
-    iframe.style.right = "0";
-    iframe.style.bottom = "0";
-    iframe.style.width = "0";
-    iframe.style.height = "0";
-    iframe.style.border = "0";
-    document.body.appendChild(iframe);
-
-    const cleanup = () => {
-      try {
-        document.body.removeChild(iframe);
-      } catch {
-        // ignore
-      }
-      printingRef.current = false;
-    };
-
-    const onLoaded = () => {
-      try {
-        const w = iframe.contentWindow;
-        if (!w) {
-          cleanup();
-          return;
-        }
-        w.onafterprint = cleanup;
-        setTimeout(() => {
-          try {
-            w.focus();
-            w.print();
-          } catch {
-            cleanup();
-          }
-        }, 80);
-      } catch {
-        cleanup();
-      }
-    };
-
-    const doc = iframe.contentDocument || iframe.contentWindow?.document;
-    if (doc) {
-      iframe.onload = onLoaded;
-      doc.open();
-      doc.write(html);
-      doc.close();
-    } else {
-      cleanup();
+    // Match the dedicated Report Centre and Veterinary Medicines preview.
+    const preview = window.open("", "_blank");
+    if (!preview) {
+      window.alert("Please allow pop-ups for HiveTag to open the print preview.");
+      return;
     }
+    preview.opener = null;
+    const doc = preview.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+    doc.getElementById("close-preview").addEventListener("click", () => preview.close());
+    doc.getElementById("print-preview").addEventListener("click", () => preview.print());
+    preview.focus();
   };
 
   /* ---------- UI ---------- */
@@ -392,7 +386,7 @@ export default function ProfitLoss() {
             <button type="button" onClick={handleExportCSV} className={`${BTN_BASE} ${BTN_SLATE}`}>
               Export CSV
             </button>
-            <button type="button" onClick={handlePrint} className={`${BTN_BASE} ${BTN_BLUE}`}>
+            <button type="button" onClick={handlePrint} disabled={loading || Boolean(err)} className={`${BTN_BASE} ${BTN_BLUE}`}>
               Print / Save PDF
             </button>
           </div>
