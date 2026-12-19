@@ -975,9 +975,7 @@ export default function QueenRecords() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-900">
-            Staging layout
-          </span>
+         
           <button
             type="button"
             onClick={handleRefresh}

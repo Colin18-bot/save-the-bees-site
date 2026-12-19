@@ -5,16 +5,16 @@
   let currentQuery = "";
 
   const featuredContainer = document.getElementById("featuredPostContainer");
-  const grid = document.getElementById("blogPostGrid");
-  const pagination = document.getElementById("blogPagination");
+  let grid = document.getElementById("blogPostGrid");
+  let pagination = document.getElementById("blogPagination");
   const searchInput = document.getElementById("blogSearch");
 
- const sortedPosts = posts.slice().sort(function (a, b) {
-  return new Date(b.isoDate) - new Date(a.isoDate);
-});
+  const sortedPosts = posts.slice().sort(function (a, b) {
+    return new Date(b.isoDate) - new Date(a.isoDate);
+  });
 
   function postUrl(post) {
-  return "posts/" + post.slug;
+    return "posts/" + post.slug;
   }
 
   function renderFeatured() {
@@ -36,25 +36,22 @@
     `;
   }
 
- function getFilteredPosts() {
-  const query = currentQuery.toLowerCase().trim();
+  function getFilteredPosts() {
+    const query = currentQuery.toLowerCase().trim();
+    const latestPosts = sortedPosts.slice(1);
+    if (!query) return latestPosts;
 
-  const latestPosts = sortedPosts.slice(1);
-
-  if (!query) return latestPosts;
-
-  return latestPosts.filter(function (post) {
-    const searchText = [
-      post.title,
-      post.category,
-      post.date,
-      post.excerpt,
-      post.slug
-    ].join(" ").toLowerCase();
-
-    return searchText.includes(query);
-  });
-}
+    return latestPosts.filter(function (post) {
+      const searchText = [
+        post.title,
+        post.category,
+        post.date,
+        post.excerpt,
+        post.slug
+      ].join(" ").toLowerCase();
+      return searchText.includes(query);
+    });
+  }
 
   function renderPosts() {
     if (!grid) return;
@@ -65,9 +62,7 @@
     const visiblePosts = filteredPosts.slice(start, start + postsPerPage);
 
     if (!visiblePosts.length) {
-      grid.innerHTML = `
-        <p>No blog posts found. Try a different search term.</p>
-      `;
+      grid.innerHTML = `<p>No blog posts found. Try a different search term.</p>`;
       renderPagination(totalPages);
       return;
     }
@@ -91,14 +86,12 @@
 
   function renderPagination(totalPages) {
     if (!pagination) return;
-
     if (totalPages <= 1) {
       pagination.innerHTML = "";
       return;
     }
 
     let buttons = "";
-
     for (let i = 1; i <= totalPages; i++) {
       buttons += `
         <button class="blog-page-btn ${i === currentPage ? "active" : ""}" type="button" data-page="${i}">
@@ -108,12 +101,11 @@
     }
 
     pagination.innerHTML = buttons;
-
     pagination.querySelectorAll("button").forEach(function (button) {
       button.addEventListener("click", function () {
         currentPage = Number(this.dataset.page);
         renderPosts();
-        document.getElementById("latest-posts").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("latest-posts")?.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
@@ -126,6 +118,20 @@
     });
   }
 
+  // Render the featured post early, before the Latest Articles section is parsed.
   renderFeatured();
-  renderPosts();
+
+  // The script is loaded before #blogPostGrid and #blogPagination exist.
+  // Look them up once the HTML is ready, then render older posts and pagination.
+  function initialiseLatestPosts() {
+    grid = document.getElementById("blogPostGrid");
+    pagination = document.getElementById("blogPagination");
+    renderPosts();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialiseLatestPosts, { once: true });
+  } else {
+    initialiseLatestPosts();
+  }
 })();

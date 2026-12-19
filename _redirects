@@ -177,3 +177,37 @@ http://www.beezknees.co.uk/*                     https://beezknees.co.uk/:splat 
 # Corrected blog article URLs
 /beehive-frames-explained-uk       /blog/posts/beehive-frames-explained-uk       301
 /beehive-foundation-explained-uk   /blog/posts/beehive-foundation-explained-uk   301
+
+# Association pages
+/hivetag-association-partner-program.html                                      /hivetag-association-partner-program                                      301!
+/uk-beekeeping-associations.html                                               /uk-beekeeping-associations                                               301!
+
+# Blog homepage and article canonical URLs
+/blog/index.html                                                               /blog/                                                                    301!
+/blog/posts/beehive-crown-boards-clearer-boards-explained-uk.html              /blog/posts/beehive-crown-boards-clearer-boards-explained-uk              301!
+/blog/posts/beehive-dummy-boards-followers-dividers-uk.html                    /blog/posts/beehive-dummy-boards-followers-dividers-uk                    301!
+/blog/posts/beehive-foundation-explained-uk.html                               /blog/posts/beehive-foundation-explained-uk                               301!
+/blog/posts/beehive-frames-explained-uk.html                                   /blog/posts/beehive-frames-explained-uk                                   301!
+/blog/posts/best-beekeeping-apps-uk.html                                       /blog/posts/best-beekeeping-apps-uk                                       301!
+/blog/posts/compulsory-beebase-registration-2028.html                          /blog/posts/compulsory-beebase-registration-2028                          301!
+/blog/posts/garden-beekeeping-uk.html                                          /blog/posts/garden-beekeeping-uk                                          301!
+/blog/posts/how-beekeeping-helps-the-environment.html                          /blog/posts/how-beekeeping-helps-the-environment                          301!
+/blog/posts/how-i-use-apivar-strips-after-honey-harvest.html                   /blog/posts/how-i-use-apivar-strips-after-honey-harvest                   301!
+/blog/posts/how-to-heft-a-beehive-winter-stores.html                           /blog/posts/how-to-heft-a-beehive-winter-stores                           301!
+/blog/posts/how-to-light-a-bee-smoker-uk.html                                  /blog/posts/how-to-light-a-bee-smoker-uk                                  301!
+/blog/posts/how-to-tell-if-bees-are-alive-in-winter.html                       /blog/posts/how-to-tell-if-bees-are-alive-in-winter                       301!
+/blog/posts/how-to-tell-if-hive-is-queenless.html                              /blog/posts/how-to-tell-if-hive-is-queenless                              301!
+/blog/posts/how-to-use-honey-refractometer.html                                 /blog/posts/how-to-use-honey-refractometer                                301!
+/blog/posts/inspection-diary-1-nine-colonies-nine-different-stories.html       /blog/posts/inspection-diary-1-nine-colonies-nine-different-stories       301!
+/blog/posts/queenless-nuc-disappeared-wasp-pressure.html                       /blog/posts/queenless-nuc-disappeared-wasp-pressure                       301!
+/blog/posts/should-you-insulate-a-beehive-in-winter.html                       /blog/posts/should-you-insulate-a-beehive-in-winter                       301!
+/blog/posts/spotty-brood-pattern-european-foulbrood.html                       /blog/posts/spotty-brood-pattern-european-foulbrood                       301!
+/blog/posts/starting-your-own-beehive.html                                     /blog/posts/starting-your-own-beehive                                     301!
+/blog/posts/what-i-wish-i-knew-before-buying-my-first-bees.html                /blog/posts/what-i-wish-i-knew-before-buying-my-first-bees                301!
+/blog/posts/why-are-bees-flying-november-december.html                         /blog/posts/why-are-bees-flying-november-december                         301!
+/blog/posts/why-i-started-beekeeping.html                                      /blog/posts/why-i-started-beekeeping                                      301!
+
+# Legacy URLs identified by Google Search Console
+/garden-beekeeping /blog/posts/garden-beekeeping-uk 301!
+/dead-bees- /dead-bees-outside-hive 301!
+/cookie-policy /privacy 301!

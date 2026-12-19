@@ -647,8 +647,61 @@ export default function Weather() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-24">
-          <div className="w-8 h-8 border-4 border-zinc-400 border-dotted rounded-full animate-spin" />
+        // Match the structure of the forecast while data loads. The previous
+        // h-24 spinner left almost no space and caused a large layout shift
+        // when the full weather panels replaced it.
+        <div
+          className="grid grid-cols-1 gap-4 items-start pb-6"
+          role="status"
+          aria-label="Loading weather forecast"
+          aria-live="polite"
+        >
+          <div className="space-y-4" aria-hidden="true">
+            <div className="bg-zinc-900 rounded shadow p-4 border border-zinc-800 min-h-[174px] animate-pulse">
+              <div className="h-6 w-44 rounded bg-zinc-700 mb-5" />
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="h-16 rounded bg-zinc-800" />
+                ))}
+              </div>
+            </div>
+            <div className="bg-zinc-900 rounded shadow p-4 border border-zinc-800 min-h-[192px] animate-pulse">
+              <div className="h-6 w-52 rounded bg-zinc-700 mb-4" />
+              <div className="flex gap-3 overflow-hidden">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="h-28 w-24 shrink-0 rounded bg-zinc-800" />
+                ))}
+              </div>
+            </div>
+            <div className="bg-zinc-900 rounded shadow p-4 border border-zinc-800 min-h-[220px] animate-pulse">
+              <div className="h-6 w-36 rounded bg-zinc-700 mb-4" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <div key={i} className="h-32 rounded bg-zinc-800" />
+                ))}
+              </div>
+            </div>
+          </div>
+          <aside className="space-y-4" aria-hidden="true">
+            <div className="bg-zinc-900 rounded border border-zinc-800 min-h-[240px] p-4 animate-pulse">
+              <div className="h-6 w-56 max-w-full bg-zinc-700 rounded mb-5" />
+              <div className="h-4 w-full bg-zinc-800 rounded mb-3" />
+              <div className="h-4 w-4/5 bg-zinc-800 rounded" />
+            </div>
+            {ENABLE_WARNINGS && (
+              <div className="bg-zinc-900 rounded border border-zinc-800 min-h-[130px] p-4 animate-pulse">
+                <div className="h-6 w-52 max-w-full bg-zinc-700 rounded mb-4" />
+                <div className="h-10 w-full bg-zinc-800 rounded" />
+              </div>
+            )}
+            {ENABLE_POLLEN && (
+              <div className="bg-zinc-900 rounded border border-zinc-800 min-h-[150px] p-4 animate-pulse">
+                <div className="h-6 w-40 bg-zinc-700 rounded mb-4" />
+                <div className="h-14 w-full bg-zinc-800 rounded" />
+              </div>
+            )}
+          </aside>
+          <span className="sr-only">Loading weather forecast…</span>
         </div>
       ) : err ? (
         <div className="text-red-700 bg-red-50 border border-red-200 rounded p-3 text-sm">

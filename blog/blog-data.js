@@ -1,5 +1,104 @@
 window.beezKneesBlogPosts = [
   {
+    title: "How I Use a Honey Refractometer: Measuring Honey Moisture",
+    slug: "how-to-use-honey-refractometer",
+    category: "Honey Harvesting & Equipment",
+    date: "14 December 2026",
+    isoDate: "2026-12-14",
+    isoModified: "2026-12-14",
+    image: "assets/images/honey-refractometer-hero.webp",
+    alt: "Handheld honey refractometer beside a jar of golden honey and honeycomb",
+    excerpt: "My practical guide to using a honey refractometer when harvesting honey, including why I aim for 18% moisture, how to calibrate the instrument, take accurate readings, understand UK honey moisture limits and reduce the risk of fermentation."
+  },
+  {
+    title: "Compulsory BeeBase Registration from 2028: What Every Beekeeper Needs to Know",
+    slug: "compulsory-beebase-registration-2028",
+    category: "Bee Health",
+    date: "13 December 2026",
+    isoDate: "2026-12-13",
+    isoModified: "2026-12-13",
+    image: "assets/images/beekeeper-inspecting-frames.webp",
+    alt: "Beekeeper examining a brood frame covered with honeybees during a hive inspection",
+    excerpt: "Compulsory BeeBase registration is planned for March 2028, including hobby beekeepers with just one or two colonies. Discover what the proposed changes mean, why registration matters, what records may be required and how UK beekeepers can prepare."
+  },
+  {
+    title: "How Can I Tell If My Bees Are Alive in Winter?",
+    slug: "how-to-tell-if-bees-are-alive-in-winter",
+    category: "Winter Beekeeping",
+    date: "8 November 2026",
+    isoDate: "2026-11-08",
+    isoModified: "2026-11-08",
+    image: "assets/images/winter-apiary.webp",
+    alt: "Wooden beehives secured for winter in a South Wales apiary",
+    excerpt: "My practical approach to checking a silent beehive in winter without unnecessarily disturbing the bees, including listening, entrance clues, stores and when a colony may need help."
+  },
+  {
+    title: "Why Are My Bees Flying in November or December? A Winter Visit to My Apiary",
+    slug: "why-are-bees-flying-november-december",
+    category: "Winter Beekeeping",
+    date: "1 November 2026",
+    isoDate: "2026-11-01",
+    isoModified: "2026-11-01",
+    image: "assets/images/winter-apiary-beezknees.webp",
+    alt: "Three wooden beehives secured with blue straps in a British apiary, with bare hedgerows behind them",
+    excerpt: "Why honeybees sometimes fly in November and December, from cleansing flights and mild winter weather to late forage, and what I look for when visiting my apiary."
+  },
+  {
+    title: "How to Heft a Beehive: Is Your Colony Heavy Enough for Winter?",
+    slug: "how-to-heft-a-beehive-winter-stores",
+    category: "Winter Beekeeping",
+    date: "28 October 2026",
+    isoDate: "2026-10-28",
+    isoModified: "2026-10-28",
+    image: "assets/images/autumn-apiary-winter-hefting-hero.webp",
+    alt: "Wooden beehives in an autumn apiary at golden hour",
+    excerpt: "My personal approach to hefting beehives during autumn and winter, checking colony food stores, recognising a hive becoming lighter and deciding when supplementary feeding may be needed."
+  },
+  {
+    title: "Should You Insulate a Beehive in Winter? What I've Learned Over the Years",
+    slug: "should-you-insulate-a-beehive-in-winter",
+    category: "Winter Beekeeping",
+    date: "27 October 2026",
+    isoDate: "2026-10-27",
+    isoModified: "2026-10-27",
+    image: "assets/images/beehive-winter-external-wrap.webp",
+    alt: "Two wooden beehives wrapped in black DPC-type material as part of my earlier winter insulation preparations",
+    excerpt: "My personal experience of insulating beehives for winter, from wrapping wooden hives with DPC-type material to using wool-like insulation above the crown board. A practical look at heat loss, condensation and winter preparation."
+   },
+   {
+    title: "Beehive Crown Boards and Clearer Boards Explained: Types, Holes, Feeders and Bee Escapes – UK Guide",
+    slug: "beehive-crown-boards-clearer-boards-explained-uk",
+    category: "Beginner Beekeeping",
+    date: "25 October 2026",
+    isoDate: "2026-10-25",
+    isoModified: "2026-10-25",
+    image: "assets/images/crown-board-central-hole.webp",
+    alt: "Wooden British National crown board with a central feeder hole on an apiary workbench",
+    excerpt: "A practical UK guide to crown boards, clear boards, feeding holes, Porter escapes, rhombus, circular and Canadian clearer boards, Horsley swarm-control boards, insulation and hive compatibility."
+  },
+  {
+    title: "How to Light a Bee Smoker: Fuels, Types, Safety and When to Use Smoke",
+    slug: "how-to-light-a-bee-smoker-uk",
+    category: "Beginner Beekeeping",
+    date: "24 October 2026",
+    isoDate: "2026-10-24",
+    isoModified: "2026-10-24",
+    image: "assets/images/bee-smoker-uk-guide.webp",
+    alt: "Traditional stainless-steel bee smoker with wooden and leather bellows producing gentle smoke",
+    excerpt: "Learn how to light a bee smoker, choose safe fuels, compare stainless-steel, galvanised and copper smokers, and understand when and why beekeepers use smoke."
+  },
+  {
+    title: "Beehive Dummy Boards, Follower Boards and Dividers: A Complete UK Guide",
+    slug: "beehive-dummy-boards-followers-dividers-uk",
+    category: "Beginner Beekeeping",
+    date: "24 October 2026",
+    isoDate: "2026-10-24",
+    isoModified: "2026-10-24",
+    image: "assets/images/beehive-dummy-follower-division-boards.webp",
+    alt: "Wooden, plastic and insulated beehive dummy boards and dividers arranged beside a British National hive",
+    excerpt: "A practical UK guide to dummy boards, follower boards, division boards and insulated hive dividers, including alternative names, materials, sizes, thicknesses, advantages and disadvantages."
+  },
+  {
     title: "How to Tell Whether a Hive Is Queenless",
     slug: "how-to-tell-if-hive-is-queenless",
     category: "Queens & Brood",
@@ -60,10 +159,10 @@ window.beezKneesBlogPosts = [
     category: "Beekeeping Technology",
     date: "19 August 2026",
     isoDate: "2026-08-19",
-    isoModified: "2026-08-19",
+    isoModified: "2026-12-13",
     image: "assets/images/hivetag.webp",
     alt: "Beekeeper using a smartphone in an apiary to record hive inspections",
-    excerpt: "Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote, HiveSense and more, with free plans, colony health tools, queen records, NFC, voice inspections and offline use."
+    excerpt: "Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote and HiveSense. Explore free and paid plans, veterinary medicine records, colony health, queen records, NFC, voice entry and offline use. HiveTag and HiveSense details updated in December 2026."
   },
   {
     title: "Inspection Diary #1: Nine Colonies, Nine Different Stories",
