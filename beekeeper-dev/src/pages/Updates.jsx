@@ -6,10 +6,58 @@ import "dayjs/locale/en-gb"; // GB locale
 
 dayjs.locale("en-gb");
 
-// HiveTag staging release candidate: 1.5.10
-
 // === MANUAL NOTES (edit these by hand) ===
 const NOTES = [
+
+    {
+    version: "1.5.11",
+    released_at: "2026-12-19T19:43:30Z",
+
+    summary:
+      "Improved printing and PDF output across HiveTag, introducing cleaner, professionally formatted documents inspired by the Veterinary Medicines register. Also improved NFC setup reliability and corrected several layout issues.",
+
+    added: [
+      "Added dedicated print previews with Print / Save PDF controls across five areas of HiveTag.",
+      "Added consistent HiveTag branding, document headings and print-friendly formatting.",
+      "Added improved A4 portrait and landscape layouts appropriate to each document."
+    ],
+
+    changed: [
+      "Reports Centre now produces cleaner, professionally formatted printable reports with improved pagination, table headings and spacing.",
+      "Profit & Loss now produces a dedicated landscape financial statement with clearer presentation of income, expenditure and totals.",
+      "Colony Health Check now produces a dedicated printable assessment with findings, recommendations and supporting guidance.",
+      "Step-by-Step Inspections now produces a cleaner printable inspection guide with improved organisation and page breaks.",
+      "NFC Setup Card now uses a professionally formatted layout with side-by-side Android and iPhone / iPad instructions.",
+      "Improved consistency across printed documents while retaining existing report filters, records and export functionality."
+    ],
+
+    fixed: [
+      "Corrected awkward page breaks that previously split information across multiple printed pages.",
+      "Corrected alignment and unequal panel heights on the printable NFC Setup Card.",
+      "Fixed continuous flickering on the NFC setup page caused by repeated loading of apiaries and hives.",
+      "Fixed NFC hive selection behaviour when switching between apiaries, including apiaries without assigned hives.",
+      "Removed the unintended Staging layout label from Queen Records on the production website."
+    ],
+
+    removed: [],
+    security: [],
+    breaking: [],
+
+    links: [
+      { label: "Reports Centre", to: "/reports/print" },
+      { label: "Profit & Loss", to: "/reports/pnl" },
+      { label: "Colony Health Check", to: "/bee-health" },
+      { label: "Step-by-Step Inspections", to: "/inspections/step-by-step" },
+      { label: "NFC Setup Card", to: "/nfc/instructions" },
+      { label: "Set Up NFC Tags", to: "/nfc" },
+      { label: "Queen Records", to: "/queens" }
+    ],
+
+    known_issues: [
+      "Print appearance may vary slightly depending on browser and printer settings.",
+      "Browsers may require pop-ups to be enabled to open dedicated print previews."
+    ]
+  },
   {
     version: "1.5.10",
     released_at: "2026-10-18T13:00:00Z",
