@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import dayjs from "dayjs";
 import { supabase } from "../../services/supabase";
 import ReportHeader from "./components/ReportHeader";
+import { openReportPrintPreview } from "./utils/openReportPrintPreview";
 import ReportFilters from "./components/ReportFilters";
 import ReportStatus from "./components/ReportStatus";
 import ExportCentre from "./components/ExportCentre";
@@ -834,7 +835,9 @@ export default function PrintReport() {
     });
   };
 
-  const handlePrint = () => window.print();
+  const handlePrint = () => {
+    openReportPrintPreview(document.querySelector(".print-report-shell"));
+  };
 
   return (
     <div className="print-report-shell max-w-7xl mx-auto">
