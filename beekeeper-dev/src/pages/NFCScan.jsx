@@ -90,11 +90,13 @@ export default function NFCScan() {
     loadSub();
   }, []);
 
-  // Load hive data for Apple / iPhone setup
+  // Load the apiaries and hives once when Premium access is confirmed.
+  // Changing a dropdown must not re-fetch the entire list.
   useEffect(() => {
-    const loadHiveData = async () => {
-      if (loadingSub || subscriptionLevel !== "premium") return;
+    if (loadingSub || subscriptionLevel !== "premium") return;
+    let active = true;
 
+    const loadHiveData = async () => {
       setLoadingHiveData(true);
 
       try {
@@ -114,6 +116,8 @@ export default function NFCScan() {
             .order("name", { ascending: true }),
         ]);
 
+        if (!active) return;
+
         if (apiaryError) {
           console.error("Error loading apiaries in NFCScan:", apiaryError);
         }
@@ -127,33 +131,23 @@ export default function NFCScan() {
 
         setApiaries(safeApiaries);
         setHives(safeHives);
-
-        // Default apiary/hive selection
-        if (safeApiaries.length > 0 && !selectedApiaryId) {
-          const firstApiaryId = safeApiaries[0].id;
-          setSelectedApiaryId(firstApiaryId);
-
-          const firstHiveInApiary = safeHives.find(
-            (h) => h.apiary_id === firstApiaryId
-          );
-
-          if (firstHiveInApiary) {
-            setSelectedHiveId(firstHiveInApiary.id);
-          } else if (safeHives.length > 0) {
-            setSelectedHiveId(safeHives[0].id);
-          }
-        } else if (!selectedHiveId && safeHives.length > 0) {
-          setSelectedHiveId(safeHives[0].id);
-        }
+        setSelectedApiaryId((current) =>
+          safeApiaries.some((apiary) => apiary.id === current)
+            ? current
+            : safeApiaries[0]?.id || ""
+        );
       } catch (err) {
-        console.error("Failed to load hive data in NFCScan:", err);
+        if (active) console.error("Failed to load hive data in NFCScan:", err);
       } finally {
-        setLoadingHiveData(false);
+        if (active) setLoadingHiveData(false);
       }
     };
 
     loadHiveData();
-  }, [loadingSub, subscriptionLevel, selectedApiaryId, selectedHiveId]);
+    return () => {
+      active = false;
+    };
+  }, [loadingSub, subscriptionLevel]);
 
   // Show messages when returning from NFC tag checkout
   useEffect(() => {
@@ -176,29 +170,26 @@ export default function NFCScan() {
   }, [location.search]);
 
   const filteredHives = useMemo(() => {
-    if (!selectedApiaryId) return hives;
+    if (!selectedApiaryId) return [];
     return hives.filter((hive) => hive.apiary_id === selectedApiaryId);
   }, [hives, selectedApiaryId]);
 
+  // Only generate a link for a hive in the selected apiary.
   const selectedHive = useMemo(() => {
-    return hives.find((h) => h.id === selectedHiveId) || null;
-  }, [hives, selectedHiveId]);
-
-  useEffect(() => {
-    if (!filteredHives.length) {
-      setSelectedHiveId("");
-      return;
-    }
-
-    const stillValid = filteredHives.some((hive) => hive.id === selectedHiveId);
-    if (!stillValid) {
-      setSelectedHiveId(filteredHives[0].id);
-    }
+    return filteredHives.find((h) => h.id === selectedHiveId) || null;
   }, [filteredHives, selectedHiveId]);
 
-  const generatedAppleLink = selectedHiveId
+  useEffect(() => {
+    setSelectedHiveId((current) =>
+      filteredHives.some((hive) => hive.id === current)
+        ? current
+        : filteredHives[0]?.id || ""
+    );
+  }, [filteredHives]);
+
+  const generatedAppleLink = selectedHive
     ? `${window.location.origin}/nfc/open?hive_id=${encodeURIComponent(
-        selectedHiveId
+        selectedHive.id
       )}`
     : "";
 
