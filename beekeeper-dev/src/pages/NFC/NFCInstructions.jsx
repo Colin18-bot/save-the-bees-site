@@ -243,7 +243,7 @@ function openNfcPrintPreview() {
     .nfc-heading img { width:52px; height:52px; object-fit:contain; flex:none; }
     .nfc-heading h1 { font-size:22px; line-height:1.15; margin:0 0 5px; color:#183229; }
     .nfc-heading p { font-size:12px; margin:0; color:#47534d; }
-    .nfc-instructions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:8px; }
+    .nfc-instructions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:8px; }
     .nfc-instructions > div { min-width:0; border:1px solid #aeb4b1; padding:8px 10px; background:white; }
     .nfc-instructions > div:first-child, .nfc-instructions > div:last-child { grid-column:1/-1; }
     .nfc-instructions > div:nth-child(2), .nfc-instructions > div:nth-child(3) { border-top:3px solid #617f6f; }
