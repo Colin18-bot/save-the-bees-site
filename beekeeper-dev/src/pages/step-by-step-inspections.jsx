@@ -730,7 +730,7 @@ body,
                   </Link>
                   <button
                     type="button"
-                    onClick={() => window.print()}
+                    onClick={() => openInspectionGuidePreview(season, mandatoryCount)}
                     className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Print this guide
@@ -914,3 +914,167 @@ body,
  * <Route path="/inspections/step-by-step" element={<StepByStepInspections />} />
  *
  */
+
+/* ---------- Dedicated printable guide ---------- */
+function openInspectionGuidePreview(season, mandatoryCount) {
+  const source = document.querySelector(".print-content");
+  if (!source) return;
+  const preview = window.open("", "_blank");
+  if (!preview) {
+    window.alert("Please allow pop-ups for HiveTag to open the print preview.");
+    return;
+  }
+  preview.opener = null;
+  const doc = preview.document;
+  doc.documentElement.lang = "en-GB";
+  doc.title = "HiveTag – Step-by-Step Hive Inspection Guide";
+  const charset = doc.createElement("meta");
+  charset.setAttribute("charset", "utf-8");
+  const base = doc.createElement("base");
+  base.href = document.baseURI;
+  doc.head.replaceChildren(charset, base);
+  const pending = [];
+  document.head.querySelectorAll('link[rel="stylesheet"], style').forEach((node) => {
+    const copy = doc.importNode(node, true);
+    if (node.tagName === "LINK") {
+      copy.href = node.href;
+      pending.push(new Promise((resolve) => {
+        copy.addEventListener("load", resolve, { once: true });
+        copy.addEventListener("error", resolve, { once: true });
+      }));
+    }
+    doc.head.append(copy);
+  });
+  const style = doc.createElement("style");
+  style.textContent = `
+    @page { size:A4 portrait; margin:12mm; }
+    html, body { margin:0; padding:0; background:#ececec; }
+    body { font:13px/1.35 Arial, Helvetica, sans-serif; color:#111; }
+    .guide-toolbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:12px 18px; background:#1a3329; color:white; }
+    .guide-actions { display:flex; gap:8px; }
+    .guide-toolbar button { background:white; color:#1a3329; border:1px solid #b8c4be; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+    .guide-toolbar button:disabled { opacity:.6; cursor:wait; }
+    .guide-document { width:calc(100% - 28px); max-width:794px; margin:18px auto 36px; background:white; padding:12mm; box-shadow:0 1px 8px rgba(0,0,0,.18); }
+    .guide-document, .guide-document * { box-sizing:border-box; overflow-wrap:anywhere; }
+    .guide-heading { display:flex; gap:12px; align-items:center; border-bottom:2px solid #183229; padding-bottom:10px; margin-bottom:12px; }
+    .guide-heading img { width:54px; height:54px; object-fit:contain; flex:none; }
+    .guide-heading h1 { color:#183229; font-size:21px; font-weight:700; line-height:1.15; margin:0 0 4px; }
+    .guide-heading p { font-size:11px; color:#47534d; margin:3px 0; }
+    .guide-season { border:1px solid #aeb4b1; padding:9px; margin-bottom:10px; }
+    .guide-season h2 { font-size:14px; font-weight:700; color:#183229; margin:0 0 5px; }
+    .guide-season ul { list-style:disc; padding-left:19px; margin:0 0 5px; }
+    .guide-season li { margin:2px 0; }
+    .guide-season .caution { border-left:3px solid #b77916; background:#fff7e2; padding:5px 7px; font-size:12px; }
+    .guide-document .print-content { margin:0 !important; padding:0 !important; max-width:none !important; }
+    .guide-document .print-content > .grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px !important; }
+    .guide-document .print-content > .grid.mt-8 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; margin-top:12px !important; }
+    .guide-document .print-content > .space-y-6 { margin-top:12px !important; }
+    .guide-document .print-step { margin:0 0 10px !important; }
+    .guide-document .print-step > div { border:1px solid #aeb4b1 !important; border-radius:0 !important; box-shadow:none !important; overflow:visible !important; }
+    .guide-document .print-step > div > div { padding:10px !important; }
+    .guide-document .print-step h2 { font-size:16px !important; line-height:1.2 !important; color:#183229; }
+    .guide-document .print-columns { grid-template-columns:repeat(2,minmax(0,1fr)) !important; display:grid !important; gap:7px !important; margin-top:8px !important; align-items:start; }
+    .guide-document .print-columns > div { grid-column:auto !important; min-width:0 !important; margin:0 !important; }
+    .guide-document .print-columns > div:first-child { grid-column:1/-1 !important; }
+    .guide-document .print-columns .h-full { height:auto !important; }
+    .guide-document .print-card { border-radius:0 !important; padding:7px !important; box-shadow:none !important; }
+    .guide-document .print-step .mt-4, .guide-document .print-step .mt-3 { margin-top:7px !important; }
+    .guide-document .print-step .gap-3, .guide-document .print-step .gap-4 { gap:7px !important; }
+    .guide-document .print-step .space-y-2 > * + *, .guide-document .print-step .space-y-1 > * + * { margin-top:3px !important; }
+    .guide-document .text-sm { font-size:12px !important; line-height:1.32 !important; }
+    .guide-document .text-xs { font-size:10.5px !important; line-height:1.25 !important; }
+    .guide-document .leading-relaxed { line-height:1.32 !important; }
+    .guide-document .print-step .rounded-full { padding:2px 5px !important; }
+    .guide-document .print-step .print-columns > div:first-child .h-10 { width:28px !important; height:28px !important; }
+    .guide-document .print-step .print-columns > div:first-child .p-3 { padding:5px !important; }
+    .guide-document .print-content > .mt-6:last-child { border-radius:0 !important; margin-top:10px !important; padding:8px !important; box-shadow:none !important; }
+    .guide-footer { border-top:1px solid #aeb4b1; margin-top:12px; padding-top:6px; font-size:10px; color:#47534d; }
+    @media print {
+      html, body { margin:0 !important; padding:0 !important; background:white !important; }
+      .guide-toolbar { display:none !important; }
+      .guide-document { width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; box-shadow:none !important; }
+      .guide-heading, .guide-season, .guide-document .print-step, .guide-document .print-card, .guide-footer { break-inside:avoid; page-break-inside:avoid; }
+      .guide-document .print-step > div { overflow:visible !important; }
+      .guide-document h1, .guide-document h2 { break-after:avoid; page-break-after:avoid; }
+      .guide-document li { break-inside:avoid; page-break-inside:avoid; }
+      .guide-document .print-card, .guide-season, .guide-document .rounded-full { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+  `;
+  doc.head.append(style);
+
+  const toolbar = doc.createElement("div");
+  toolbar.className = "guide-toolbar";
+  const title = doc.createElement("strong");
+  title.textContent = "HiveTag – Step-by-Step Hive Inspection Guide";
+  const actions = doc.createElement("div");
+  actions.className = "guide-actions";
+  const close = doc.createElement("button");
+  close.textContent = "Close";
+  close.addEventListener("click", () => preview.close());
+  const print = doc.createElement("button");
+  print.textContent = "Preparing guide…";
+  print.disabled = true;
+  print.addEventListener("click", () => preview.print());
+  actions.append(close, print);
+  toolbar.append(title, actions);
+
+  const documentBody = doc.createElement("main");
+  documentBody.className = "guide-document";
+  const heading = doc.createElement("div");
+  heading.className = "guide-heading";
+  const mark = doc.createElement("img");
+  mark.src = logo;
+  mark.alt = "HiveTag";
+  const headingText = doc.createElement("div");
+  const h1 = doc.createElement("h1");
+  h1.textContent = "Step-by-Step Hive Inspection Guide";
+  const subtitle = doc.createElement("p");
+  subtitle.textContent = "HiveTag • Practical UK beekeeping guidance • " + mandatoryCount + " mandatory steps; optional steps included";
+  const date = doc.createElement("p");
+  date.textContent = "Generated: " + new Date().toLocaleDateString("en-GB") + " • www.beezknees.co.uk";
+  headingText.append(h1, subtitle, date);
+  heading.append(mark, headingText);
+
+  const seasonal = doc.createElement("section");
+  seasonal.className = "guide-season";
+  const seasonHeading = doc.createElement("h2");
+  seasonHeading.textContent = season?.title || "Seasonal guidance";
+  const points = doc.createElement("ul");
+  for (const bullet of season?.bullets || []) {
+    const li = doc.createElement("li");
+    li.textContent = bullet;
+    points.append(li);
+  }
+  seasonal.append(seasonHeading, points);
+  if (season?.caution) {
+    const caution = doc.createElement("p");
+    caution.className = "caution";
+    caution.textContent = season.caution;
+    seasonal.append(caution);
+  }
+
+  // Clone the full guide so the wording, step labels, illustrations and safety
+  // notes are identical to the live page, regardless of overview expansion.
+  const content = doc.importNode(source, true);
+  content.querySelectorAll(".no-print, button").forEach((item) => item.remove());
+  const footer = doc.createElement("div");
+  footer.className = "guide-footer";
+  footer.textContent = "HiveTag • www.beezknees.co.uk • Adapt inspections to weather, season and colony condition.";
+  documentBody.append(heading, seasonal, content, footer);
+  doc.body.replaceChildren(toolbar, documentBody);
+
+  const imageReady = [...documentBody.querySelectorAll("img")].map((img) => {
+    img.loading = "eager";
+    return img.decode().catch(() => undefined);
+  });
+  Promise.race([
+    Promise.allSettled([...pending, ...imageReady, doc.fonts?.ready]),
+    new Promise((resolve) => window.setTimeout(resolve, 8000)),
+  ]).then(() => {
+    if (!preview.closed) {
+      print.disabled = false;
+      print.textContent = "Print / Save PDF";
+    }
+  });
+  preview.focus();
+}
