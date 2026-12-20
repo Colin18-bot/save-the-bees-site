@@ -561,41 +561,26 @@
         </ul>
       </nav>
     </header>
-    <section class="hero" aria-label="HiveTag app banner">
+    <section class="hero hero--article hero--month" aria-label="HiveTag app banner">
       <div class="hero-image">
         <img src="images/hivetag.webp" alt="HiveTag is a UK-focused web app designed to replace paper hive inspection sheets, notebooks and scattered spreadsheets by bringing apiaries, hives, inspections, tasks and logbook records into one place." width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-inner">
-        <div class="hero-card">
+        <div class="hero-card hero-card--compact">
           <span class="hero-kicker">BeezKnees members area</span>
           <h1 class="hero-title">HiveTag: a UK beekeeping app for hive inspections, apiary records and tasks</h1>
-          <p>
-            HiveTag is a UK beekeeping records app built by a beekeeper for beekeepers. Replace paper inspection sheets and scattered notebooks with organised hive histories, veterinary medicine records, tasks and seasonal guidance. Premium adds advanced colony health, queen management, feeding and finance tools.
+          <p class="hero-intro">
+            Keep your hive inspections, apiary records and tasks organised in one place — at home or in the apiary.
           </p>
-          <p>
-            HiveTag works fully without NFC for simple digital record-keeping. If you choose to upgrade to the
-            <strong>Premium</strong> plan, you can also use optional NFC hive tags to tap a hive and open its record
-            instantly — ideal for busy apiary days and wet gloves. NFC features require a compatible device and separately
-            purchased tags.
-          </p>
-          <div class="hivetag-hero-actions">
+          <div class="hero-actions">
             <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary" title="Try HiveTag free">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
               Try HiveTag – Free
             </a>
           </div>
-          <p class="hivetag-hero-meta" aria-label="Included features (available inside the Members Area)">
-            Free Members Area access (1 apiary &amp; 2 hives) • Works on phone, tablet &amp; desktop • UK-focused and beekeeper-built
-            <br />
-            <span class="hivetag-muted">
-              Inside the Free plan: Apiaries • Hives • Inspections • Veterinary Medicines • Tasks • Logbook • Weather and seasonal notes • Asian Hornet Centre
-              <br />
-              <b>Premium features:</b> Structured Feeding • Queen Records • Hive Health • Colony Health Check • Veterinary Medicines PDF register • Seasonal guides • Reports • Finance tools • NFC tags
-            </span>
-          </p>
         </div>
       </div>
     </section>
-
     <main id="main-content" class="page-wrap">
 
       <!-- HIVETAG CUSTOMER REVIEWS -->
@@ -610,12 +595,11 @@
         <div class="hive-review-grid" id="hive-review-latest">
 
           <!-- Add approved testimonials here.
-         Example:
-    <article class="hive-review" data-date="2026-12-20">
-      <p>“Customer's approved testimonial.”</p>
-      <strong>Customer display name</strong>
-    </article>
-    -->
+         <article class="hive-review" data-date="2026-12-20">
+         <p>“Customer's approved testimonial.”</p>
+         <strong>Customer display name</strong>
+         </article>
+         -->
 
         </div>
 
@@ -696,6 +680,34 @@
           empty.hidden = reviews.length > 0;
         });
       </script>
+
+      <!-- Detailed HiveTag introduction moved out of the hero to improve readability. -->
+      <section class="content-card" id="hivetag-overview">
+        <h2>About HiveTag – A UK Beekeeping Records App</h2>
+        <p>
+          HiveTag is a UK beekeeping records app built by a beekeeper for beekeepers. Replace paper inspection sheets and scattered notebooks with organised hive histories, veterinary medicine records, tasks and seasonal guidance. Premium adds advanced colony health, queen management, feeding and finance tools.
+        </p>
+        <p>
+          HiveTag works fully without NFC for simple digital record-keeping. If you choose to upgrade to the
+          <strong>Premium</strong> plan, you can also use optional NFC hive tags to tap a hive and open its record
+          instantly — ideal for busy apiary days and wet gloves. NFC features require a compatible device and separately
+          purchased tags.
+        </p>
+        <p>
+          <strong>Free Members Area access (1 apiary &amp; 2 hives)</strong> &bull;
+          Works on phone, tablet &amp; desktop &bull; UK-focused and beekeeper-built.
+        </p>
+        <div class="grid">
+          <div class="mini-card">
+            <h3>Included in the Free plan</h3>
+            <p>Apiaries &bull; Hives &bull; Inspections &bull; Veterinary Medicines &bull; Tasks &bull; Logbook &bull; Weather and seasonal notes &bull; Asian Hornet Centre</p>
+          </div>
+          <div class="mini-card">
+            <h3>Premium features</h3>
+            <p>Structured Feeding &bull; Queen Records &bull; Hive Health &bull; Colony Health Check &bull; Veterinary Medicines PDF register &bull; Seasonal guides &bull; Reports &bull; Finance tools &bull; NFC tags</p>
+          </div>
+        </div>
+      </section>
 
       <section class="content-card">
         <h2>Why Use a Beekeeping App?</h2>
