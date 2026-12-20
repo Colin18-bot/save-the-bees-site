@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>HiveTag Review Approval | BeezKnees</title>
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .review-admin-wrap {max-width:1050px;margin:3rem auto;padding:0 1rem 3rem}
+    .review-admin-wrap h1 {font-size:clamp(1.5rem,3vw,2rem);color:var(--green-900)}
+    .review-admin-panel {padding:1.5rem;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);margin-bottom:1.5rem}
+    .review-admin-login {display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+    .review-admin-login label {display:grid;gap:.3rem;flex:1;min-width:220px;font-size:.95rem;font-weight:600}
+    .review-admin-login input {width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid var(--border);border-radius:9px;font:inherit}
+    .review-admin-error {color:#a01f1f;min-height:1.5em;font-size:.9rem}
+    .review-admin-status {color:var(--text-soft);font-size:.9rem}
+    .review-admin-card {padding:1rem;margin-bottom:1rem;border:1px solid var(--border);border-left:3px solid var(--yellow-500);border-radius:12px;background:var(--green-050)}
+    .review-admin-card h3 {margin:0 0 .3rem;font-size:1rem;color:var(--green-900)}
+    .review-admin-card p {margin:.6rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .review-admin-card .review-meta {color:var(--text-soft);font-size:.85rem}
+    .review-admin-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+    .review-admin-actions button {min-height:40px;border:1px solid var(--border);border-radius:9px;background:white;cursor:pointer;font:inherit;font-weight:700;padding:.45rem .9rem}
+    .review-admin-actions .approve {background:var(--green-900);border-color:var(--green-900);color:white}
+    .review-admin-actions button:disabled {opacity:.5;cursor:wait}
+    .review-admin-actions .reject {color:#9e2121}
+    @media (max-width:600px) {.review-admin-wrap{margin-top:1.5rem}.review-admin-panel{padding:1rem}}
+  </style>
+</head>
+<body>
+  <main class="review-admin-wrap">
+    <p><a href="/hivetag-app" class="text-link">&larr; Back to HiveTag</a></p>
+    <h1>HiveTag Review Approval</h1>
+    <p class="review-admin-status">Private moderation page. Reviews are not public until you approve them.</p>
+    <section class="review-admin-panel" aria-labelledby="review-admin-sign-in">
+      <h2 id="review-admin-sign-in">Open your review queue</h2>
+      <form class="review-admin-login" id="admin-login">
+        <label for="review-admin-key">Your review administration key
+          <input type="password" id="review-admin-key" autocomplete="off" required minlength="32" placeholder="Enter your private key">
+        </label>
+        <button type="submit" class="btn btn-primary">Load Reviews</button>
+      </form>
+      <p class="review-admin-error" id="admin-error" role="alert"></p>
+      <p class="review-admin-status" id="admin-status" role="status"></p>
+    </section>
+    <section class="review-admin-panel" id="review-queue" hidden>
+      <h2>Waiting for approval</h2>
+      <div id="review-pending-items"></div>
+      <h2>Published reviews</h2>
+      <p class="review-admin-status">You can remove a published review at any time.</p>
+      <div id="review-published-items"></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const endpoint = "/.netlify/functions/hivetag-review-admin";
+      const login = document.getElementById("admin-login");
+      const keyInput = document.getElementById("review-admin-key");
+      const errorEl = document.getElementById("admin-error");
+      const statusEl = document.getElementById("admin-status");
+      const panel = document.getElementById("review-queue");
+      const pendingEl = document.getElementById("review-pending-items");
+      const publishedEl = document.getElementById("review-published-items");
+      let key = ""; // Only in page memory; never put credentials in URLs or local storage.
+
+      const safeDate = (s) => {
+        const t = new Date(s);
+        return Number.isNaN(t.valueOf()) ? "Date unavailable" :
+          t.toLocaleString("en-GB", {dateStyle:"medium",timeStyle:"short"});
+      };
+      async function callApi(method, body) {
+        const res = await fetch(endpoint, {
+          method,
+          headers: {
+            "x-review-admin-key": key,
+            "accept": "application/json",
+            ...(body ? {"content-type":"application/json"} : {}),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        return data;
+      }
+      function addText(parent, tag, content, cssClass) {
+        const el = document.createElement(tag);
+        if (cssClass) el.className = cssClass;
+        el.textContent = content;
+        parent.appendChild(el);
+        return el;
+      }
+      async function perform(action, id, button) {
+        const question = action === "approve" ? "Publish this review on BeezKnees?" :
+          action === "reject" ? "Reject and remove this review from the queue?" :
+          "Remove this review from the public website?";
+        if (!window.confirm(question)) return;
+        errorEl.textContent = "";
+        button.disabled = true;
+        try {
+          await callApi("POST", {action, id});
+          await refresh();
+          statusEl.textContent = action === "approve" ? "Review approved. It will now appear on HiveTag." :
+            action === "reject" ? "Review rejected." : "Review unpublished.";
+        } catch (e) {
+          errorEl.textContent = e.message;
+        } finally {
+          button.disabled = false;
+        }
+      }
+      function renderCard(item, isPending) {
+        const card = document.createElement("article");
+        card.className = "review-admin-card";
+        addText(card,"h3",item.displayName || "HiveTag user");
+        addText(card,"p",item.review || "");
+        addText(card,"p",`Submitted: ${safeDate(item.submittedAt)}`, "review-meta");
+        if (isPending) addText(card,"p",`Email (private): ${item.email || "Not provided"}`, "review-meta");
+        const buttons = document.createElement("div");
+        buttons.className = "review-admin-actions";
+        for (const [action, label] of isPending ?
+          [["approve","Approve & publish"],["reject","Reject"]] :
+          [["unpublish","Remove from website"]]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.className = action === "approve" ? "approve" : "reject";
+          button.addEventListener("click", () => perform(action,item.id,button));
+          buttons.appendChild(button);
+        }
+        card.appendChild(buttons);
+        return card;
+      }
+      async function refresh() {
+        statusEl.textContent = "Loading reviews...";
+        const {pending = [], published = []} = await callApi("GET");
+        pendingEl.replaceChildren(...pending.map(i => renderCard(i,true)));
+        publishedEl.replaceChildren(...published.map(i => renderCard(i,false)));
+        if (!pending.length) addText(pendingEl,"p","No reviews are awaiting approval.","review-admin-status");
+        if (!published.length) addText(publishedEl,"p","No published reviews yet.","review-admin-status");
+        panel.hidden = false;
+        statusEl.textContent = `${pending.length} waiting for approval, ${published.length} published.`;
+      }
+      login.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        key = keyInput.value;
+        errorEl.textContent = "";
+        try {
+          await refresh();
+          keyInput.value = "";
+        } catch (e) {
+          panel.hidden = true;
+          statusEl.textContent = "";
+          errorEl.textContent = e.message;
+          key = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

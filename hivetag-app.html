@@ -211,7 +211,7 @@
               "@id": "https://beezknees.co.uk/hivetag-app#breadcrumbs"
             },
             "datePublished": "2026-05-04",
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-20",
             "mainEntity": {
               "@id": "https://beezknees.co.uk/hivetag-app#software"
             }
@@ -593,14 +593,7 @@
 
         <!-- APPROVED REVIEWS: newest three shown automatically -->
         <div class="hive-review-grid" id="hive-review-latest">
-
-          <!-- Add approved testimonials here.
-         <article class="hive-review" data-date="2026-12-20">
-         <p>“Customer's approved testimonial.”</p>
-         <strong>Customer display name</strong>
-         </article>
-         -->
-
+         
         </div>
 
         <p class="hive-review-empty" id="hive-review-empty">
@@ -620,6 +613,7 @@
           <form name="hivetag-testimonials" method="POST" action="/hivetag-review-thanks.html" data-netlify="true" netlify-honeypot="bot-field" class="hive-review-form">
 
             <input type="hidden" name="form-name" value="hivetag-testimonials">
+            <input type="hidden" name="source" value="hivetag-testimonials">
 
             <p hidden>
               <label>Leave this empty:
@@ -662,24 +656,7 @@
 
       </section>
 
-      <script>
-        document.addEventListener("DOMContentLoaded", function() {
-          const latest = document.getElementById("hive-review-latest");
-          const extra = document.getElementById("hive-review-extra");
-          const older = document.getElementById("hive-review-older");
-          const empty = document.getElementById("hive-review-empty");
-          const reviews = Array.from(
-            latest.querySelectorAll(".hive-review")
-          ).sort((a, b) =>
-            (b.dataset.date || "").localeCompare(a.dataset.date || "")
-          );
-          reviews.forEach((review, index) => {
-            (index < 3 ? latest : extra).appendChild(review);
-          });
-          older.hidden = reviews.length <= 3;
-          empty.hidden = reviews.length > 0;
-        });
-      </script>
+      <script src="js/hivetag-reviews.js" defer></script>
 
       <!-- Detailed HiveTag introduction moved out of the hero to improve readability. -->
       <section class="content-card" id="hivetag-overview">
@@ -711,7 +688,7 @@
 
       <section class="content-card">
         <h2>Why Use a Beekeeping App?</h2>
-        <p class="article-updated"><strong>Last updated:</strong> 13 December 2026</p>
+        <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
         <p>Many beekeepers start with notebooks, paper inspection sheets or spreadsheets. These can work well at first, but become difficult to manage as colonies, apiaries and inspection records grow.</p>
         <p>A dedicated <strong>beekeeping app</strong> allows you to keep all hive records in one place, including inspections, apiaries, hive histories, queen records, tasks, treatments, feeding records and seasonal notes.</p>
         <p>HiveTag was built specifically as a <strong>UK beekeeping records app</strong>, helping hobby and small-scale beekeepers move from paper records to simple digital record keeping.</p>
