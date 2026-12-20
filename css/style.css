@@ -3838,3 +3838,126 @@ PRINT STYLES
   margin-left: auto;
   margin-right: auto;
 }
+
+/* ===== COMPACT HIVETAG REVIEWS ===== */
+
+.hive-reviews {
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.hive-reviews-heading {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.hive-reviews-heading h2 {
+  font-size: 1.35rem;
+  color: var(--green-900);
+  margin: 0 0 .3rem;
+}
+
+.hive-reviews-heading p,
+.hive-review-empty {
+  font-size: .9rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.hive-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.hive-review {
+  padding: 1rem;
+  background: var(--green-050);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--yellow-500);
+  border-radius: 12px;
+  font-size: .9rem;
+}
+
+.hive-review p {
+  margin: 0 0 .65rem;
+  line-height: 1.55;
+}
+
+.hive-review strong {
+  color: var(--green-900);
+  font-size: .85rem;
+}
+
+.hive-review-expand {
+  margin-top: .75rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.hive-review-expand summary {
+  cursor: pointer;
+  color: var(--green-900);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.hive-review-expand .hive-review-grid {
+  margin-top: 1rem;
+}
+
+.hive-review-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: 1rem;
+  font-size: .9rem;
+}
+
+.hive-review-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.hive-review-form input:not([type="checkbox"]),
+.hive-review-form textarea {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.hive-review-full,
+.hive-review-form button {
+  grid-column: 1 / -1;
+}
+
+.hive-review-form .hive-review-consent {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.hive-review-form .hive-review-consent input {
+  margin-top: .3rem;
+}
+
+.hive-review-form p {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--text-soft);
+}
+
+.hive-review-form button {
+  justify-self: start;
+}
+
+@media (max-width: 700px) {
+  .hive-review-grid,
+  .hive-review-form {
+    grid-template-columns: 1fr;
+  }
+}
