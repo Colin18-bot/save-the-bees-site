@@ -17,6 +17,11 @@ export default {
     const displayName = String(data["display-name"] ?? "").trim().slice(0, 60);
     const review = String(data.review ?? "").trim().slice(0, 1000);
     const email = String(data.email ?? "").trim().toLowerCase().slice(0, 254);
+    const allowedTypes = new Set([
+      "Beginner beekeeper", "Hobby beekeeper", "Commercial beekeeper", "Other",
+    ]);
+    const requestedType = String(data["beekeeper-type"] ?? "").trim();
+    const beekeeperType = allowedTypes.has(requestedType) ? requestedType : "";
     const consent = String(data["publish-consent"] ?? "").toLowerCase();
 
     if (!displayName || !review || !email || consent !== "yes") {
@@ -29,6 +34,7 @@ export default {
       id: randomUUID(),
       displayName,
       review,
+      beekeeperType,
       email, // PRIVATE: never returned from the public reviews endpoint
       submittedAt: new Date().toISOString(),
     };

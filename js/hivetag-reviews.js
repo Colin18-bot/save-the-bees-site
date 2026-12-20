@@ -33,18 +33,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Show the reviewer's name above the review text.
       const name = document.createElement("h3");
       name.className = "hive-review-name";
-      name.style.cssText = "margin:0 0 .65rem;font-size:1rem;line-height:1.4;color:var(--green-900)";
+      
       name.textContent = String(review.displayName || "HiveTag reviewer");
 
       const quote = document.createElement("p");
       quote.textContent = `“${String(review.review || "")}”`;
 
-      article.append(name, quote);
+      article.appendChild(name);
+
+      // Additional context is optional: never make up a customer category.
+      const allowedTypes = new Set([
+        "Beginner beekeeper", "Hobby beekeeper", "Commercial beekeeper", "Other",
+      ]);
+      const beekeeperType = String(review.beekeeperType || "");
+      if (allowedTypes.has(beekeeperType)) {
+        const type = document.createElement("p");
+        type.className = "hive-review-type";
+        type.textContent = beekeeperType;
+        article.appendChild(type);
+      }
+      article.appendChild(quote);
 
       // The submission date is known from Netlify; no extra form field is needed.
       const date = new Date(submittedAt);
       if (submittedAt && !Number.isNaN(date.getTime())) {
         const submitted = document.createElement("small");
+        submitted.className = "hive-review-date";
         submitted.textContent = `Submitted ${new Intl.DateTimeFormat("en-GB", {
           day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
         }).format(date)}`;
@@ -57,6 +71,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const all = [...manual, ...dynamic].sort((a, b) => b.date.localeCompare(a.date));
     latest.replaceChildren(...all.slice(0, 3).map((x) => x.element));
     extra.replaceChildren(...all.slice(3).map((x) => x.element));
+    latest.dataset.count = String(Math.min(all.length, 3));
+    extra.dataset.count = String(Math.max(0, all.length - 3));
     older.hidden = all.length <= 3;
     empty.hidden = all.length > 0;
   } catch (error) {
@@ -64,6 +80,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const all = manual.sort((a, b) => b.date.localeCompare(a.date));
     latest.replaceChildren(...all.slice(0, 3).map((x) => x.element));
     extra.replaceChildren(...all.slice(3).map((x) => x.element));
+    latest.dataset.count = String(Math.min(all.length, 3));
+    extra.dataset.count = String(Math.max(0, all.length - 3));
     older.hidden = all.length <= 3;
     empty.hidden = all.length > 0;
   }

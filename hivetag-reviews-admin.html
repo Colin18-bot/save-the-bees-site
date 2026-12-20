@@ -115,6 +115,7 @@
         const card = document.createElement("article");
         card.className = "review-admin-card";
         addText(card,"h3",item.displayName || "HiveTag user");
+        if (item.beekeeperType) addText(card,"p",`Type of beekeeper: ${item.beekeeperType}`,"review-meta");
         addText(card,"p",item.review || "");
         addText(card,"p",`Submitted: ${safeDate(item.submittedAt)}`, "review-meta");
         if (isPending) addText(card,"p",`Email (private): ${item.email || "Not provided"}`, "review-meta");

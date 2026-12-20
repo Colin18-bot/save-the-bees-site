@@ -26,6 +26,7 @@ const publicReview = (item) => ({
   id: item.id,
   displayName: item.displayName,
   review: item.review,
+  beekeeperType: item.beekeeperType || "",
   submittedAt: item.submittedAt,
 });
 

@@ -24,6 +24,9 @@ export default async (request) => {
         id: String(review.id ?? key),
         displayName: String(review.displayName ?? "").slice(0, 60),
         review: String(review.review ?? "").slice(0, 1000),
+        beekeeperType: [
+          "Beginner beekeeper", "Hobby beekeeper", "Commercial beekeeper", "Other",
+        ].includes(review.beekeeperType) ? review.beekeeperType : "",
         submittedAt: String(review.submittedAt ?? ""),
       };
     }));
