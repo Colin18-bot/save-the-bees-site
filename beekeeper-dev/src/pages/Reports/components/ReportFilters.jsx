@@ -29,6 +29,7 @@ export default function ReportFilters({
   hasQueenData,
   runQuery,
   loading,
+  scopeReady,
   error,
 }) {
   const canUseQueenReports = isPremium || hasQueenData;
@@ -62,7 +63,7 @@ export default function ReportFilters({
             <option value="">All apiaries</option>
             {apiaries.map((apiary) => (
               <option key={apiary.id} value={apiary.id}>
-                {apiary.name}
+                {apiary.name}{apiary.archived_at ? " (Archived)" : ""}
               </option>
             ))}
           </select>
@@ -78,7 +79,7 @@ export default function ReportFilters({
             <option value="">All hives</option>
             {hivesForApiary.map((hive) => (
               <option key={hive.id} value={hive.id}>
-                {hive.name}
+                {hive.name}{hive.archiveLabel ? " (Archived)" : ""}
               </option>
             ))}
           </select>
@@ -206,7 +207,7 @@ export default function ReportFilters({
           type="button"
           onClick={runQuery}
           className="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-70"
-          disabled={loading || (!isPremium && !hasQueenData)}
+          disabled={loading || !scopeReady || (!isPremium && !hasQueenData)}
         >
           {loading
             ? "Loading…"

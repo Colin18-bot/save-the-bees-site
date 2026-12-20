@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import dayjs from "dayjs";
 import { supabase } from "../../services/supabase";
 import ReportHeader from "./components/ReportHeader";
+import { getReportFilterOptions, getReportScope } from "./utils/reportScope";
 import { openReportPrintPreview } from "./utils/openReportPrintPreview";
 import ReportFilters from "./components/ReportFilters";
 import ReportStatus from "./components/ReportStatus";
@@ -128,6 +129,8 @@ export default function PrintReport() {
 
   const [apiaries, setApiaries] = useState([]);
   const [hives, setHives] = useState([]);
+  const [optionsLoaded, setOptionsLoaded] = useState(false);
+  const [generatedScopeKey, setGeneratedScopeKey] = useState(null);
   const [subscriptionLevel, setSubscriptionLevel] = useState("free");
   const [hasQueenData, setHasQueenData] = useState(false);
   const [checkingReportAccess, setCheckingReportAccess] = useState(true);
@@ -359,8 +362,10 @@ export default function PrintReport() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    setOptionsLoaded(false);
     (async () => {
-      const [{ data: apiaryRows }, { data: hiveRows }] = await Promise.all([
+      const [apiaryResult, hiveResult] = await Promise.all([
         supabase
           .from("apiaries")
           .select("id, name, archived_at")
@@ -371,15 +376,29 @@ export default function PrintReport() {
           .order("name", { ascending: true }),
       ]);
 
-      setApiaries(apiaryRows || []);
-      setHives(hiveRows || []);
+      if (cancelled) return;
+      if (apiaryResult.error || hiveResult.error) {
+        setError("Unable to load report apiaries and hives. Please reload this page.");
+        return;
+      }
+      const apiaryRows = apiaryResult.data || [];
+      const hiveRows = hiveResult.data || [];
+      setApiaries(apiaryRows);
+      setHives(hiveRows);
 
       const params = new URLSearchParams(location.search);
       const aid = params.get("apiary_id");
       const hid = params.get("hive_id");
-      if (aid) setApiaryId(aid);
-      if (hid) setHiveId(hid);
-    })();
+      if (aid || hid) {
+        const linkedHive = hiveRows.find((hive) => String(hive.id) === hid);
+        setApiaryId(aid || linkedHive?.apiary_id || "");
+        setHiveId(hid || "");
+      }
+      setOptionsLoaded(true);
+    })().catch(() => {
+      if (!cancelled) setError("Unable to load report apiaries and hives. Please reload this page.");
+    });
+    return () => { cancelled = true; };
   }, [location.search]);
 
   const apiaryName = useMemo(
@@ -393,10 +412,23 @@ export default function PrintReport() {
     [hives]
   );
 
-  const hivesForApiary = useMemo(() => {
-    if (!apiaryId) return hives;
-    return hives.filter((h) => String(h.apiary_id) === String(apiaryId));
-  }, [hives, apiaryId]);
+  const { availableApiaries, hivesForApiary } = useMemo(
+    () => getReportFilterOptions(apiaries, hives, apiaryId, includeArchived),
+    [apiaries, hives, apiaryId, includeArchived]
+  );
+
+  const invalidApiary = Boolean(apiaryId && !availableApiaries.some((apiary) => String(apiary.id) === String(apiaryId)));
+  const invalidHive = Boolean(hiveId && !hivesForApiary.some((hive) => String(hive.id) === String(hiveId)));
+
+  useEffect(() => {
+    if (!optionsLoaded) return;
+    if (invalidApiary) {
+      setApiaryId("");
+      setHiveId("");
+    } else if (invalidHive) {
+      setHiveId("");
+    }
+  }, [optionsLoaded, invalidApiary, invalidHive]);
 
   const hiveName = (id) => hiveMap.get(id)?.name || "Unknown Hive";
   const apiaryForHive = (hid) => (hid ? hiveMap.get(hid)?.apiary_id || "" : "");
@@ -425,14 +457,15 @@ export default function PrintReport() {
     return `${fmtUK(inspection.date)} — ${inspection.hive_id ? hiveName(inspection.hive_id) : "Unknown hive"}`;
   };
 
-  const reportScope = useMemo(() => {
-    if (hiveId) return hiveName(hiveId);
-    if (apiaryId) return apiaryName.get(apiaryId) || "Selected apiary";
-    return "All apiaries and hives";
-  }, [apiaryId, hiveId, apiaryName, hives]);
+  const { apiaryLabel, hiveLabel, reportScope } = useMemo(
+    () => getReportScope(apiaryId, hiveId, apiaries, hives),
+    [apiaryId, hiveId, apiaries, hives]
+  );
+  const scopeKey = JSON.stringify([apiaryId, hiveId, includeArchived]);
+  const scopeChanged = generatedScopeKey !== null && generatedScopeKey !== scopeKey;
 
   const runQuery = async () => {
-    if (checkingReportAccess) return;
+    if (checkingReportAccess || !optionsLoaded || invalidApiary || invalidHive) return;
 
     setLoading(true);
     setError("");
@@ -456,6 +489,7 @@ export default function PrintReport() {
       });
 
       setReportData(nextReportData);
+      setGeneratedScopeKey(scopeKey);
       setHasGeneratedReport(true);
       setActiveTab((current) => {
         const validTabs = [
@@ -481,14 +515,14 @@ export default function PrintReport() {
   };
 
   useEffect(() => {
-    if (!hasGeneratedReport) return;
+    if (!hasGeneratedReport || !optionsLoaded || invalidApiary || invalidHive) return;
     if (didAutoRunSavedReportRef.current) return;
     if (!apiaries.length && !hives.length) return;
 
     didAutoRunSavedReportRef.current = true;
     runQuery();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apiaries.length, hives.length, hasGeneratedReport]);
+  }, [apiaries.length, hives.length, hasGeneratedReport, optionsLoaded, invalidApiary, invalidHive]);
 
   const intelligence = useMemo(() => analyzeInspectionSet(inspections), [inspections]);
 
@@ -1038,7 +1072,8 @@ export default function PrintReport() {
 
       <div className="no-print">
         <ReportHeader
-          reportScope={reportScope}
+          apiaryLabel={apiaryLabel}
+          hiveLabel={hiveLabel}
           fromDate={fromDate}
           toDate={toDate}
           generatedAt={generatedAt}
@@ -1047,7 +1082,7 @@ export default function PrintReport() {
       </div>
 
       <ReportFilters
-        apiaries={apiaries}
+        apiaries={availableApiaries}
         hivesForApiary={hivesForApiary}
         apiaryId={apiaryId}
         setApiaryId={setApiaryId}
@@ -1075,12 +1110,15 @@ export default function PrintReport() {
         hasQueenData={hasQueenData}
         runQuery={runQuery}
         loading={loading || checkingReportAccess}
+        scopeReady={optionsLoaded && !invalidApiary && !invalidHive}
         error={error}
       />
 
-      {totalRecords === 0 ? (
+      {totalRecords === 0 || scopeChanged || invalidApiary || invalidHive || !optionsLoaded ? (
         <div className="mt-6 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-gray-600">
-          Generate a report to load printable records and enable CSV exports.
+          {scopeChanged
+            ? "Report scope changed. Select Generate / Refresh Report to update the printable records and exports."
+            : "Generate a report to load printable records and enable CSV exports."}
         </div>
       ) : (
         <>

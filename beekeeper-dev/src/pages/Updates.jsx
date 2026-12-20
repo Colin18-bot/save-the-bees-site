@@ -8,6 +8,31 @@ dayjs.locale("en-gb");
 
 // === MANUAL NOTES (edit these by hand) ===
 const NOTES = [
+  {
+    version: "1.5.12",
+    released_at: "2026-12-20T09:52:23Z",
+
+    summary:
+      "Improved the Reports Centre scope display and archived apiary and hive selection, making it clearer which records are included in generated and printed reports.",
+
+    added: [],
+    changed: [
+      "Report scope now displays both the apiary and hive, including on printed reports and PDF output.",
+      "Archived apiaries and hives are labelled when Include archived is selected."
+    ],
+    fixed: [
+      "Archived apiaries and hives are hidden from the report dropdowns unless Include archived is selected.",
+      "Unavailable selections reset automatically when archived records are excluded.",
+      "Changing the report scope or archive setting requires a refresh before printing or exporting, so previously generated records cannot be presented under the wrong scope."
+    ],
+    removed: [],
+    security: [],
+    breaking: [],
+    links: [
+      { label: "Reports Centre", to: "/reports/print" }
+    ],
+    known_issues: []
+  },
 
     {
     version: "1.5.11",
