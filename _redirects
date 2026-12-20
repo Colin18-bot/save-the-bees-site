@@ -211,3 +211,17 @@ http://www.beezknees.co.uk/*                     https://beezknees.co.uk/:splat 
 /garden-beekeeping /blog/posts/garden-beekeeping-uk 301!
 /dead-bees- /dead-bees-outside-hive 301!
 /cookie-policy /privacy 301!
+
+# HiveTag feature pages
+/hivetag-apiary-management.html                                    /hivetag-apiary-management                                         301!
+/hivetag-feeding-records.html                                      /hivetag-feeding-records                                           301!
+/hivetag-help.html                                                 /hivetag-help                                                      301!
+/hivetag-hive-health.html                                          /hivetag-hive-health                                               301!
+/hivetag-hive-inspections.html                                     /hivetag-hive-inspections                                          301!
+/hivetag-inventory-finance.html                                    /hivetag-inventory-finance                                         301!
+/hivetag-nfc-tags.html                                             /hivetag-nfc-tags                                                  301!
+/hivetag-queen-records.html                                        /hivetag-queen-records                                             301!
+/hivetag-reports.html                                              /hivetag-reports                                                   301!
+/hivetag-veterinary-medicines.html                                 /hivetag-veterinary-medicines                                      301!
+/hivetag-weather-seasonal-guidance.html                            /hivetag-weather-seasonal-guidance                                 301!
+

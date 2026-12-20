@@ -34,6 +34,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -75,7 +76,7 @@
             "name": "Bee Medicine Records UK | Hive Treatment Records | BeezKnees",
             "description": "UK guide to bee medicine and Varroa treatment records, five-year retention, the official form and free digital record keeping with HiveTag.",
             "datePublished": "2025-12-10",
-              "dateModified": "2026-12-13",
+              "dateModified": "2026-12-20",
             "inLanguage": "en-GB",
             "about": {
               "@id": "https://beezknees.co.uk/veterinary-medicine-records#article"
@@ -112,7 +113,7 @@
               "@id": "https://beezknees.co.uk/veterinary-medicine-records#webpage"
             },
             "datePublished": "2025-12-10",
-              "dateModified": "2026-12-13",
+              "dateModified": "2026-12-20",
             "inLanguage": "en-GB",
             "keywords": [
               "beekeeping record keeping",
@@ -232,7 +233,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
-          <li><a href="/hivetag-app">HiveTag</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
             Members Area
@@ -393,7 +430,7 @@
           <div class="content-card" id="overview">
             <p class="hero-kicker">Veterinary Medicine Records (UK)</p>
             <h2>Beekeeping Medicine Records (UK): Treatment Record Keeping &amp; Compliance</h2>
-            <p class="article-updated"><strong>Last updated:</strong> 13 December 2026</p>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
             <p>Keeping a clear record of any <strong>veterinary medicines</strong> used in your hives is one of those habits that quietly improves everything: it helps you make better treatment decisions, shows what has (and hasn't) worked over time, and supports good compliance when you're managing bees as a food-producing animal species. In practice, these records are most often linked to <a href="/varroa-chemical-treatments" title="Chemical varroa treatments and safe seasonal use in the UK">varroa chemical treatments</a>, treatment safety decisions, and the wider <a href="/bee-diseases" title="Bee diseases and pests overview">bee diseases and pests overview</a>.</p>
             <div class="callout">
               <strong>UK record-keeping (key point):</strong>
@@ -518,7 +555,7 @@
               <strong>Free record keeping, no subscription required</strong>
               <p>HiveTag Free includes one active apiary, up to two active hives and veterinary medicine record keeping. Premium (£4.99 per month) removes the apiary and hive limits and adds the dedicated printable register and other advanced colony management tools.</p>
               <p>HiveTag supports record keeping; it does not prescribe products, doses, treatment durations, withdrawal periods or removal dates. Enter these details using the relevant authorised product instructions and any applicable veterinary advice. You remain responsible for keeping complete records, retaining them for the required period and making them available when requested. The official form above remains an alternative to digital records.</p>
-              <p><a class="btn btn-primary" href="/hivetag-app" title="Explore free veterinary medicine records in HiveTag">Explore HiveTag &ndash; Free Medicine Records</a></p>
+              <p><a class="btn btn-primary" href="/hivetag-veterinary-medicines" title="Explore free veterinary medicine records in HiveTag">Explore HiveTag &ndash; Free Medicine Records</a></p>
             </div>
           </div>
           <div class="content-card" id="related-guides">
@@ -686,6 +723,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -759,5 +833,6 @@
     </button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>

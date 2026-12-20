@@ -366,11 +366,77 @@ window.searchData = [
     "keywords": "hive problems UK, beekeeping problems, dead bees outside hive, why did my hive die, queenless colony, weak colony bees, robbing behaviour bees, wasps beehives UK"
   },
   {
-  "title": "Beekeeping App UK | HiveTag Records App | BeezKnees",
-  "url": "/hivetag-app",
-  "description": "HiveTag is a UK beekeeping app with free inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds unlimited apiaries and hives, Hive Health, Queen Records, structured Feeding, reports, finance and optional NFC tags.",
-  "keywords": "beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, hive feeding records, bee feeding records, beekeeping feeding app, sugar syrup calculator, feeding bees app, Queen Records, Hive Health, colony health check, varroa symptoms, foulbrood signs, chalkbrood, nosema, NFC hive tags, Cardiff beekeeping, Vale of Glamorgan beekeeper, South Wales beekeeping, HiveTag, queen bee records, queen history, queen management, colony health, bee disease symptoms, veterinary medicine records, bee treatment records, varroa treatment tracking, beekeeping medicine register, free beekeeping app, free veterinary medicine records, medicine purchases, batch numbers, multi hive treatments, planned removal dates, treatment completion, overdue treatments, unused medicine disposal, treatment calendar, Varroa observations, inspection photos, frame counts, all hives tasks, logbook, local weather, seasonal notes, Asian Hornet Centre, queen histories, queenless colony plans, home reared queens, colony unions, swarm recovery, structured feeding, printable veterinary medicine register, PDF reports, CSV export, Excel reports, inventory, sales, expenses, finance, optional NFC, unlimited apiaries and hives, Premium, £4.99 per month"
-},
+    "title": "Beekeeping App UK | Manage Hives & Apiaries | HiveTag",
+    "url": "/hivetag-app",
+    "description": "Keep beekeeping records, hive inspections and veterinary medicine logs in HiveTag. Free for 1 active apiary and up to 2 hives, with unlimited inspections.",
+    "keywords": "beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, bee feeding records, hive feeding records, sugar syrup calculator, beekeeping feeding app, queen bee records, queen history, queen management, colony health, Hive Health, colony health check, bee disease symptoms, varroa symptoms, veterinary medicine records, bee treatment records, varroa treatment tracking, beekeeping medicine register, NFC hive tags, South Wales beekeeping, HiveTag, feeding bees app, Queen Records, foulbrood signs, chalkbrood, nosema, Cardiff beekeeping, Vale of Glamorgan beekeeper, free beekeeping app, free veterinary medicine records, medicine purchases, batch numbers, multi hive treatments, planned removal dates, treatment completion, overdue treatments, unused medicine disposal, treatment calendar, Varroa observations, inspection photos, frame counts, all hives tasks, logbook, local weather, seasonal notes, Asian Hornet Centre, queen histories, queenless colony plans, home reared queens, colony unions, swarm recovery, structured feeding, printable veterinary medicine register, PDF reports, CSV export, Excel reports, inventory, sales, expenses, finance, optional NFC, unlimited apiaries and hives, Premium, £4.99 per month, HiveTag app, HiveTag pricing, HiveTag free plan, HiveTag Premium plan, HiveTag Asian Hornet Centre, HiveTag Asian Hornet, Asian Hornet lookalike, Asian Hornet lookalikes, Asian Hornet identification, European Hornet comparison, Yellow-legged Asian Hornet, hornet identification app, record hornet sightings, beekeeping app on phone tablet computer"
+  },
+  {
+    "title": "Apiary Management App UK | Manage Beehives with HiveTag",
+    "url": "/hivetag-apiary-management",
+    "description": "Organise apiaries, beehives, inspection histories and follow-up tasks in HiveTag. Start free with one active apiary and up to two active hives.",
+    "keywords": "HiveTag apiary management, HiveTag apiaries, HiveTag hive management, HiveTag map markers, apiary management app, apiary management software, beehive management app, hive management app, apiary records, hive records, manage apiaries, manage beehives, add an apiary, add a hive, apiary maps, apiary map markers, apiary location, forage hotspots, water sources, apiary access notes, siting guide, hive siting guide, hive archive, apiary tasks, apiary logbook, unlimited apiaries and hives, digital apiary records"
+  },
+  {
+    "title": "Hive Inspection App UK | Free Hive Records with HiveTag",
+    "url": "/hivetag-hive-inspections",
+    "description": "Keep digital hive inspection records with HiveTag. Record queens, brood, stores, Varroa observations and photos. Free for 1 apiary and up to 2 hives.",
+    "keywords": "HiveTag hive inspections, HiveTag inspections, HiveTag inspection records, hive inspection app, beehive inspection app, bee hive inspection app, hive inspection records, hive inspection log, digital hive inspection records, free hive inspections, free beekeeping records, hive inspection checklist app, record hive inspection, record a hive inspection, record inspections, hive history, queen evidence, eggs recorded, brood pattern, brood frame counts, food stores, stores frame counts, colony temperament, Varroa observations, inspection photos, inspection notes, follow-up inspections, inspection tasks, unlimited inspections"
+  },
+  {
+    "title": "Queen Bee Records & Queen Management App | HiveTag",
+    "url": "/hivetag-queen-records",
+    "description": "Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.",
+    "keywords": "HiveTag queen records, HiveTag queen management, HiveTag queen history, queen bee records, queen records, queen history, queen management app, queen tracking, queen register, queen introduction, queen replacement, requeening records, queen marking, queen status, queenless colony plan, queenless colonies, home-reared queen progress, home reared queens, queen lifecycle, queen assignment, queen transfer, swarm records, split records, colony splits, unite colonies, colony unions, queen inspection evidence, queen activity timeline"
+  },
+  {
+    "title": "Hive Health & Colony Health Check | Beekeeping App HiveTag",
+    "url": "/hivetag-hive-health",
+    "description": "Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.",
+    "keywords": "HiveTag Hive Health, HiveTag colony health check, HiveTag health score, HiveTag bee health, hive health, hive health score, colony health check, colony health monitoring, bee health helper, bee disease checker, bee health check, colony health assessment, bee disease symptoms, record bee health observations, inspection health score, health score breakdown, explainable intelligence, colony health trends, hive health timeline, inspection comparison, recorded risks, priority items, recommended actions, follow-up hive checks, educational inspection support"
+  },
+  {
+    "title": "Bee Feeding Records & Sugar Syrup Calculator | HiveTag",
+    "url": "/hivetag-feeding-records",
+    "description": "Track hive feeding, feed types, quantities and history with HiveTag Premium. Record one or several hives and use the syrup recipe helper.",
+    "keywords": "HiveTag feeding, HiveTag feeding records, HiveTag sugar syrup calculator, bee feeding records, hive feeding records, beekeeping feeding app, feeding history, record bee feeding, record feeding, sugar syrup calculator, sugar syrup recipe helper, syrup recipe slider, thin syrup, medium syrup, thick syrup, prepared bee feed, invert syrup, fondant feeding records, pollen feed, protein feed, frames of stores, feed quantities, what feed was given, autumn feeding records, linked feeding inspection, multi-hive feeding, feeding report"
+  },
+  {
+    "title": "Beekeeping Veterinary Medicine Records App | HiveTag UK",
+    "url": "/hivetag-veterinary-medicines",
+    "description": "Record bee medicine purchases, treatments and disposal with HiveTag Free. Premium adds a printable veterinary medicine register for your records.",
+    "keywords": "HiveTag veterinary medicines, HiveTag medicine records, HiveTag Varroa treatment records, veterinary medicine records, bee medicine records, beekeeping veterinary medicine records, beekeeping medicine register, veterinary medicines register, veterinary medicine register, free veterinary medicine records, medicine purchase records, medicine acquisition, medicine batch numbers, record holder details, bee treatment records, Varroa treatment records, record treatment, treatment administration, treatment completion, planned removal dates, overdue treatments, treatment reminders, treatment calendar, unused medicine disposal, medicine disposal records, printable veterinary medicine register, medicine register PDF"
+  },
+  {
+    "title": "Beekeeping Weather & Seasonal Guide UK | HiveTag",
+    "url": "/hivetag-weather-seasonal-guidance",
+    "description": "Plan your apiary visits using local forecasts and seasonal beekeeper notes on HiveTag Free. Premium adds monthly visual guides and task creation.",
+    "keywords": "HiveTag weather, HiveTag seasonal guidance, HiveTag seasonal notes, HiveTag Year in the Apiary, beekeeping weather, apiary weather, local weather forecast, beekeeping forecast, five day forecast, seasonal beekeeper notes, seasonal beekeeping guidance, seasonal beekeeping tasks, year in the apiary app, monthly beekeeping guide, monthly beekeeping checklist, beekeeping calendar app, monthly apiary jobs, seasonal priorities, winter preparation tasks, default apiary weather, weather and seasonal notes, create seasonal tasks, monthly infographic guide"
+  },
+  {
+    "title": "Beekeeping Reports, Print & Excel Exports | HiveTag",
+    "url": "/hivetag-reports",
+    "description": "Review and print beekeeping records with HiveTag Premium, filter reports by scope and export CSV or Excel. Core account and hive CSV export is free.",
+    "keywords": "HiveTag reports, HiveTag report centre, HiveTag hive health report, HiveTag printing, HiveTag exports, beekeeping reports, beekeeping report centre, report centre, hive health report, hive inspection report, print hive records, print hive inspections, printable beekeeping reports, PDF reports, generate report, report filters, apiary report, hive report, inspection history export, export beekeeping records, CSV export, Excel export, Excel reports, Excel workbook, filtered CSV, data export, printable medicine register, core CSV export, beekeeping record export"
+  },
+  {
+    "title": "Beekeeping Inventory, Expenses & Honey Sales | HiveTag",
+    "url": "/hivetag-inventory-finance",
+    "description": "Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.",
+    "keywords": "HiveTag inventory, HiveTag finance, HiveTag honey sales, HiveTag expenses, HiveTag profit and loss, beekeeping inventory, beekeeping finance, beekeeping expenses, beekeeping costs, honey sales records, honey sales, record honey sales, record beekeeping expenses, beekeeping accounts, profit and loss, beekeeping profit, stock records, equipment records, hive equipment stock, inventory items, purchase price, expense tracking, sales revenue, cost of goods sold, COGS, beekeeping income"
+  },
+  {
+    "title": "NFC Hive Tags for Beekeeping | HiveTag Premium",
+    "url": "/hivetag-nfc-tags",
+    "description": "Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.",
+    "keywords": "HiveTag NFC, HiveTag NFC tags, HiveTag hive tags, NFC hive tags, NFC beehive tags, beehive NFC tags, hive identification tags, hive tagging, NFC hive identification, NFC tap-to-log, tap to log inspection, tap hive tag, scan NFC tag, NFC scanning, NFC quick-select, quick hive selection, tagged hives, associate NFC tag, compatible NFC device, optional NFC, digital hive identification, NFC Premium, how to use NFC hive tags"
+  },
+  {
+    "title": "HiveTag Help & User Guides | Free & Premium Beekeeping App",
+    "url": "/hivetag-help",
+    "description": "Get started with HiveTag: create an apiary, add hives, record inspections, use tasks and find guidance on Free and Premium features.",
+    "keywords": "HiveTag help, HiveTag user guide, HiveTag user guides, HiveTag help guide, HiveTag support, HiveTag getting started, HiveTag instructions, HiveTag tutorial, HiveTag how to use, how to use HiveTag, HiveTag setup, HiveTag registration, HiveTag sign in, HiveTag login, HiveTag free user guide, HiveTag premium user guide, HiveTag free and premium, HiveTag beginner guide, HiveTag documentation, beekeeping app help, beekeeping user guide, create an apiary, add hives, first inspection, record keeping help, HiveTag features explained"
+  },
 {
   "title": "HiveTag Association Partner Programme | UK Beekeeping Associations",
   "url": "/hivetag-association-partner-program",

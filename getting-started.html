@@ -34,6 +34,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -101,7 +102,7 @@
             "description": "Beginner UK beekeeping guide covering hive location, equipment, costs, first bees, local support, first-season checks and responsible hive care.",
             "inLanguage": "en-GB",
             "datePublished": "2025-12-10",
-              "dateModified": "2026-08-15",
+              "dateModified": "2026-12-20",
             "isPartOf": {
               "@id": "https://beezknees.co.uk/beekeeping-guides#webpage"
             },
@@ -141,7 +142,7 @@
             },
             "inLanguage": "en-GB",
             "datePublished": "2025-12-10",
-              "dateModified": "2026-08-15",
+              "dateModified": "2026-12-20",
             "articleSection": [
               "Beekeeping basics",
               "Finding local support",
@@ -259,7 +260,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
-          <li><a href="/hivetag-app">HiveTag</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
             Members Area
@@ -550,7 +587,7 @@
           <div class="content-card" id="overview">
             <p class="hero-kicker">Getting Started with Beekeeping</p>
             <h2>Getting Started with Beekeeping</h2>
-            <p class="article-updated"><strong>Last updated:</strong> 15 August 2026</p>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
             <p>If you are thinking about keeping honey bees in the UK, this guide will walk you through the main decisions you need to make before ordering your first hive or colony. Beekeeping is rewarding, but it also comes with responsibilities to your bees, your neighbours, and the wider environment.</p>
             <p>Whether you are drawn to the idea of producing your own honey, supporting pollinators, or simply learning more about these remarkable insects, it is worth spending time on the foundations first. Reading, talking to experienced beekeepers, and visiting local apiaries will give you a much clearer picture of what is involved across a full season in a UK climate.</p>
           </div>
@@ -602,7 +639,7 @@
           </div>
           <div class="content-card" id="first-season">
             <h2>Your first season in the apiary</h2>
-            <p>In your first year, aim to learn the basics well rather than chasing honey production. Regular inspections will help you understand how the colony grows, stores nectar, raises brood and responds to weather changes. Make simple notes after each inspection so you can track progress and spot patterns from week to week. If you prefer digital records, the <a href="/hivetag-app" title="HiveTag beekeeping records app">HiveTag beekeeping app</a> lets you keep inspections, hive records, tasks and notes together in one place.</p>
+            <p>In your first year, aim to learn the basics well rather than chasing honey production. Regular inspections will help you understand how the colony grows, stores nectar, raises brood and responds to weather changes. Make simple notes after each inspection so you can track progress and spot patterns from week to week. If you prefer digital records, the <a href="/hivetag-app" title="HiveTag beekeeping records app">HiveTag beekeeping app</a> lets you keep inspections, hive records, tasks and notes together in one place. The <a href="/hivetag-help">HiveTag help and user guides</a> explain how to set up an apiary and begin recording inspections.</p>
             <p>You will find it helpful to read the <em><a href="/hive-management" title="Learn about hive management and inspections">Hive management</a></em> and <em><a href="/behaviour" title="Learn how honey bees behave throughout the season">Bee behaviour</a></em> pages alongside this guide, so you can connect what you see in your own hives with the wider life cycle of the colony.</p>
           </div>
           <div class="content-card" id="health">
@@ -806,7 +843,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2025 BeezKnees. All rights reserved.</span>
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
         <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
       </div>
     </footer>
@@ -829,6 +866,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -902,5 +976,6 @@
     </button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>

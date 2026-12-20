@@ -34,6 +34,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
     <script type="application/ld+json">
       {
          "@context": "https://schema.org",
@@ -101,7 +102,7 @@
                "description": "When should you feed bees for winter in the UK? Learn about autumn syrup, winter stores, hive weight and what to do if your colony needs food in cold weather.",
                "inLanguage": "en-GB",
                "datePublished": "2026-05-01",
-                 "dateModified": "2026-10-13",
+                 "dateModified": "2026-12-20",
                "isPartOf": {
                   "@id": "https://beezknees.co.uk/beekeeping-guides#webpage"
                },
@@ -140,7 +141,7 @@
                   "@id": "https://beezknees.co.uk/feeding-bees-for-winter-uk#webpage"
                },
                "datePublished": "2026-05-01",
-                 "dateModified": "2026-10-13",
+                 "dateModified": "2026-12-20",
                "inLanguage": "en-GB",
                "articleSection": [
                   "Overview",
@@ -249,7 +250,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
-          <li><a href="/hivetag-app">HiveTag</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
             Members Area
@@ -528,7 +565,7 @@
           <div class="content-card" id="overview">
             <p class="hero-kicker">Feeding Bees for Winter</p>
             <h2>Feeding Bees for Winter UK – Autumn Stores and Syrup</h2>
-            <p class="article-updated"><strong>Last updated:</strong> 13 October 2026</p>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
             <p>Feeding bees for winter is one of the most important autumn jobs for UK beekeepers. Once honey supers are removed and varroa plans are underway, the colony needs enough accessible stores to survive winter without constant disturbance.</p>
             <p>This guide explains when to feed, how to judge stores, whether to use syrup or fondant, how to avoid robbing and what to consider with weak colonies before cold weather arrives.</p>
           </div>
@@ -764,7 +801,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom"><span>&copy; 2025 BeezKnees. All rights reserved.</span><span>Practical beekeeping guidance and resources for UK beekeepers.</span></div>
+      <div class="footer-bottom"><span>&copy; 2026 BeezKnees. All rights reserved.</span><span>Practical beekeeping guidance and resources for UK beekeepers.</span></div>
     </footer>
     <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
     <aside class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle" aria-hidden="true">
@@ -783,6 +820,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -814,5 +888,6 @@
     <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>

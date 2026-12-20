@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hive Health &amp; Colony Health Check | Beekeeping App HiveTag</title>
+    <link rel="canonical" href="https://beezknees.co.uk/hivetag-hive-health">
+    <meta name="description" content="Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.">
+    <meta name="keywords" content="HiveTag Hive Health, HiveTag colony health check, HiveTag health score, HiveTag bee health, hive health, hive health score, colony health check, colony health monitoring, bee health helper, bee disease checker, bee health check, colony health assessment, bee disease symptoms, record bee health observations, inspection health score, health score breakdown, explainable intelligence, colony health trends, hive health timeline, inspection comparison, recorded risks, priority items, recommended actions, follow-up hive checks, educational inspection support" />
+    <meta name="author" content="Colin Chorley">
+    <!-- REVIEW COPY: change to index,follow when the page is approved for production. -->
+    <meta name="robots" content="index,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hive Health &amp; Colony Health Check | Beekeeping App HiveTag">
+    <meta property="og:description" content="Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.">
+    <meta property="og:url" content="https://beezknees.co.uk/hivetag-hive-health">
+    <meta property="og:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta property="og:image:width" content="1914">
+    <meta property="og:image:height" content="822">
+    <meta property="og:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hive Health &amp; Colony Health Check | Beekeeping App HiveTag">
+    <meta name="twitter:description" content="Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.">
+    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta name="twitter:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
+    <link rel="stylesheet" href="css/hivetag-device-frames.css" />
+
+    <style>
+      /* HiveTag feature-page template. Scoped so the shared site CSS is unchanged. */
+      .hivetag-feature .feature-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin: 0 0 1.5rem;
+        padding: .85rem 1rem;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+      .hivetag-feature .feature-jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .35rem .85rem;
+        border-radius: 999px;
+        color: var(--green-900);
+        background: var(--green-100);
+        font-weight: 700;
+        font-size: .94rem;
+      }
+      .hivetag-feature .feature-jump a:hover,
+      .hivetag-feature .feature-jump a:focus-visible {
+        background: var(--green-800);
+        color: var(--white);
+      }
+      .hivetag-feature .feature-intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        align-items: start;
+        text-align: left;
+        gap: 1.6rem;
+      }
+      /* Fit tablet screens to the genuine HiveTag screenshots. */
+      .hivetag-feature #overview .hivetag-device__screen {
+        aspect-ratio: 942 / 871;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature #score-breakdown {
+        text-align: left;
+      }
+      .hivetag-feature #score-breakdown figure {
+        margin-top: 1.25rem;
+      }
+      .hivetag-feature #score-breakdown .hivetag-device__screen {
+        aspect-ratio: 940 / 687;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature figure { margin: 0; min-width: 0; }
+      .hivetag-feature figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+      }
+      .hivetag-feature figcaption {
+        margin: .65rem 0 0;
+        color: var(--text-soft);
+        font-size: .9rem;
+      }
+      .hivetag-feature .feature-facts {
+        display: grid;
+        gap: .4rem;
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--green-100);
+        color: var(--green-900);
+      }
+      .hivetag-feature .feature-facts p { margin: 0; color: var(--green-900); }
+      .hivetag-feature .feature-cards h3 {
+        display: flex;
+        align-items: baseline;
+        gap: .55rem;
+      }
+      .hivetag-feature .feature-cards h3 i { color: var(--green-700); }
+      .hivetag-feature .feature-cards p:last-child,
+      .hivetag-feature .app-step-card p:last-child,
+      .hivetag-feature .faq-card p:last-child { margin-bottom: 0; }
+      .hivetag-feature .example-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .hivetag-feature .example-record {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--white);
+      }
+      .hivetag-feature .example-record header {
+        padding: 1rem 1.15rem;
+        background: var(--green-900);
+        color: var(--white);
+      }
+      .hivetag-feature .example-record header h3 { margin: 0; color: var(--white); }
+      .hivetag-feature .example-record header p { margin: .15rem 0 0; color: var(--green-100); font-size: .9rem; }
+      .hivetag-feature .example-record dl { margin: 0; padding: .5rem 1.15rem; }
+      .hivetag-feature .example-record dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: .75rem;
+        padding: .55rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hivetag-feature .example-record dl > div:last-child { border-bottom: 0; }
+      .hivetag-feature .example-record dt { font-weight: 700; color: var(--green-900); }
+      .hivetag-feature .example-record dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+      .hivetag-feature .example-next { display: flex; flex-direction: column; justify-content: center; }
+      .hivetag-feature .feature-final { background: var(--green-900); color: var(--white); }
+      .hivetag-feature .feature-final h2,
+      .hivetag-feature .feature-final p { color: var(--white); }
+      .hivetag-feature .feature-final a.btn-secondary {
+        background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.65);
+      }
+      .hivetag-feature .feature-final a.btn-secondary:hover,
+      .hivetag-feature .feature-final a.btn-secondary:focus-visible { background: var(--white); color: var(--green-900); }
+      @media (max-width: 760px) {
+        .hivetag-feature .feature-intro-grid,
+        .hivetag-feature .example-layout { grid-template-columns: minmax(0, 1fr); }
+        .hivetag-feature .feature-jump { padding: .7rem; gap: .4rem; }
+        .hivetag-feature .feature-jump a { padding: .3rem .65rem; font-size: .88rem; }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beezknees.co.uk/#organization",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://beezknees.co.uk/#logo",
+        "url": "https://beezknees.co.uk/images/BeezKnees-Logo.webp",
+        "width": 1024,
+        "height": 1024
+      },
+      "sameAs": [
+        "https://www.facebook.com/beezkneesbeekeeping",
+        "https://www.tiktok.com/@colinchorley"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": "info@beezknees.co.uk"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beezknees.co.uk/#colin-chorley",
+      "name": "Colin Chorley",
+      "url": "https://beezknees.co.uk/about-us",
+      "affiliation": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@colinchorley"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beezknees.co.uk/#website",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://beezknees.co.uk/hivetag-hive-health#primaryimage",
+      "url": "https://beezknees.co.uk/images/hivetag-hive-health-overview.webp",
+      "width": 942,
+      "height": 871,
+      "caption": "HiveTag Premium Hive Health overview showing the latest inspection-based health score, risk summary, comparison with the previous inspection and seasonal guidance."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beezknees.co.uk/hivetag-hive-health#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beezknees.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HiveTag",
+          "item": "https://beezknees.co.uk/hivetag-app"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hive Health & Colony Health Check",
+          "item": "https://beezknees.co.uk/hivetag-hive-health"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "dateModified": "2026-12-20",
+      "datePublished": "2026-12-20",
+      "@id": "https://beezknees.co.uk/hivetag-hive-health#webpage",
+      "url": "https://beezknees.co.uk/hivetag-hive-health",
+      "name": "Hive Health & Colony Health Check | Beekeeping App HiveTag",
+      "description": "Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://beezknees.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "author": {
+        "@id": "https://beezknees.co.uk/#colin-chorley"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://beezknees.co.uk/hivetag-hive-health#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://beezknees.co.uk/hivetag-hive-health#breadcrumbs"
+      },
+      "about": {
+        "@id": "https://beezknees.co.uk/hivetag-app#software"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="topbar">
+        <a href="/" class="brand" aria-label="BeezKnees home">
+          <img src="images/BeezKnees-Logo.webp" alt="BeezKnees logo" class="brand-logo" width="1024" height="1024" decoding="async">
+          <span>BeezKnees</span>
+        </a>
+        <div class="header-actions">
+          <button class="search-toggle" id="openSearch" aria-label="Open site search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button class="mobile-menu-toggle" id="openMobileMain" aria-label="Open mobile navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Top Navigation -->
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="nav-menu" aria-label="Main Navigation Links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health" aria-current="page">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="members-link" href="https://beezknees-members.netlify.app/login">
+              Members Area
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="hero hero--article hero--month" aria-label="HiveTag Hive Health &amp; Colony Health Check">
+      <div class="hero-image">
+        <img src="images/hivetag.webp" alt="Beekeeper checking records on a phone beside beehives in an apiary" width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-card hero-card--compact">
+          <span class="hero-kicker">HiveTag · Hive Health &amp; Colony Health Check</span>
+          <h1 class="hero-title">Understand your hive’s health over time</h1>
+          <p class="hero-intro">Use recorded observations to make colony changes easier to recognise, with Hive Health trends and a guided Colony Health Check on Premium.</p>
+          <div class="hero-actions">
+            <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Start recording your colonies
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main id="main-content" class="page-wrap hivetag-feature">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/hivetag-app">HiveTag</a> / <span aria-current="page">Hive Health &amp; Colony Health Check</span>
+      </nav>
+      <nav class="feature-jump" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#score-breakdown">Score breakdown</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#example">Example</a>
+        <a href="#plans">Free &amp; Premium</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <section class="content-card" id="overview">
+        <div class="feature-intro-grid">
+          <div>
+            <h2>Turn inspection observations into a usable history</h2>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
+            <p>A single inspection gives a snapshot of the colony. Reviewing several consistent records can help you notice whether brood, stores or other observations are changing.</p>
+            <p>HiveTag Premium adds Hive Health, with explainable scores, trends, risks and suggested follow-up actions based on recorded information, alongside a guided Colony Health Check. The latest health score is calculated from the most recent inspection; earlier inspections are used to compare changes over time, not averaged into the score. These tools support your judgement; they do not confirm or exclude disease.</p>
+            <div class="feature-facts">
+              <p><strong>Free:</strong> Record health observations and Varroa information in inspections.</p>
+              <p><strong>Premium:</strong> Hive Health and guided Colony Health Check.</p>
+              <p><strong>Important:</strong> A health score is not a diagnosis or guarantee that a colony is healthy.</p>
+            </div>
+          </div>
+          <figure>
+            <div class="hivetag-device hivetag-device--tablet">
+              <div class="hivetag-device__screen">
+                <img src="images/hivetag-hive-health-overview.webp" alt="HiveTag Premium Hive Health overview showing the latest health score, recorded risk, latest inspection date, score comparison and seasonal guidance" width="942" height="871" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>The HiveTag Premium Hive Health overview shows a score of 84/100 for this example record, the latest inspection context and seasonal guidance. The score does not establish that a colony is healthy or disease-free. <a href="images/hivetag-hive-health-overview.webp" target="_blank" rel="noopener">View full-size screenshot</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-card" id="features">
+        <h2>What can Hive Health help you review?</h2>
+        <div class="grid grid-3 feature-cards">
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Health trends</h3>
+            <p>Compare recorded inspection information over time rather than relying only on the most recent visit.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Explainable scores</h3>
+            <p>See how recorded information contributes to a health score instead of treating the number in isolation.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Recorded risks</h3>
+            <p>Review potential concerns highlighted by your records and decide whether you need to investigate them.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Colony Health Check</h3>
+            <p>Work through a guided health-check process when assessing a colony concern.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Colony timeline</h3>
+            <p>See changes in recorded observations and relate them to the hive’s history.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Follow-up actions</h3>
+            <p>Use the suggested actions as prompts for further checks and keep track of the tasks you decide to undertake.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="score-breakdown">
+        <h2>Understand how your Hive Health score is calculated</h2>
+        <p>HiveTag Premium shows the findings behind the latest health score in its Explainable Intelligence section. The score starts at 60 out of 100 and is adjusted using the findings recorded during the most recent inspection. The breakdown distinguishes findings that change the score from observations that provide information only.</p>
+        <p>In the example below, confirmation of the queen and a solid brood pattern each contribute 12 points, producing a score of 84/100. Recorded moderate food stores and average colony population provide context without changing this particular score. Priority items and recommended actions help you decide what to review next.</p>
+        <p>Earlier inspection records support trend comparisons. Seasonal guidance is advisory and does not change the latest health score or overall recorded risk. A score reflects the information recorded and is not a diagnosis or a guarantee of colony health.</p>
+        <figure>
+          <div class="hivetag-device hivetag-device--tablet">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-health-score.webp" alt="HiveTag Explainable Intelligence score breakdown showing positive findings, information-only observations, overall assessment, priority items and recommended actions" width="940" height="687" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>Example of the HiveTag health score breakdown, showing why particular findings contribute points and which observations are recorded for information. <a href="images/hivetag-health-score.webp" target="_blank" rel="noopener">View full-size screenshot</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-card" id="how-it-works">
+        <h2>How to use hive health &amp; colony health check in HiveTag</h2>
+        <div class="app-step-list">
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Record consistent inspections</h3>
+              <p>Enter what you actually saw, including brood, stores, queen evidence and any health concerns.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Review Hive Health</h3>
+              <p>On Premium, open the colony’s health view and look at trends and the recorded factors behind the score.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Use a health check when appropriate</h3>
+              <p>Work through the guided Colony Health Check and note the information you can establish.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">4</span>
+            <div>
+              <h3>Plan a follow-up</h3>
+              <p>Record the actions you decide to take. If disease is suspected, seek appropriate official bee-health guidance rather than relying on the app.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="example">
+        <h2>Example: noticing a change in a colony</h2>
+        <div class="example-layout">
+          <div class="example-record">
+            <header>
+              <h3>Hive 01 · Health review</h3>
+              <p>Illustrative observation history</p>
+            </header>
+            <dl>
+              <div><dt>Earlier visit</dt><dd>Stores recorded as moderate</dd></div>
+              <div><dt>Latest visit</dt><dd>Stores recorded as low</dd></div>
+              <div><dt>Brood</dt><dd>Change noted for review</dd></div>
+              <div><dt>Next action</dt><dd>Review observations at a suitable opportunity</dd></div>
+            </dl>
+          </div>
+          <div class="mini-card example-next">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Review the context</h3>
+            <p>The comparison highlights a change, not a diagnosis. Weather, colony history and the quality of the underlying observations all matter.</p>
+            <p class="muted-note"><small>Illustrative example, not a screenshot or a real account record.</small></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card" id="plans">
+        <h2>Hive Health &amp; Colony Health Check: Free and Premium</h2>
+        <div class="grid">
+          <article class="plan-card">
+            <h3>Free Plan</h3>
+            <p class="plan-price">£0 per month</p>
+            <ul class="feature-list">
+              <li>Health observations, notes and photographs in inspections</li>
+              <li>Varroa observations</li>
+              <li>Tasks and logbook</li>
+              <li>Unlimited inspection records for your Free plan hives</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Start free</a>
+            </div>
+          </article>
+          <article class="plan-card highlight">
+            <h3>Premium Plan</h3>
+            <p class="plan-price">£4.99 / month</p>
+            <ul class="feature-list">
+              <li>Explainable Hive Health scores and trends</li>
+              <li>Recorded risks and suggested follow-up actions</li>
+              <li>Guided Colony Health Check</li>
+              <li>Unlimited apiaries and hives</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="/hivetag-app#pricing" class="btn btn-secondary">Compare all plan features</a>
+            </div>
+          </article>
+        </div>
+        <p class="muted-note">Free includes 1 active apiary and up to 2 active hives; Premium removes these limits. Both plans require an internet connection for normal record keeping.</p>
+      </section>
+
+      <section class="content-card" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>Does Hive Health diagnose bee diseases?</h3>
+            <p>No. It provides record-based decision support. It cannot confirm that a disease is present or that a colony is healthy.</p>
+          </article>
+          <article class="faq-card">
+            <h3>What if inspection records are incomplete?</h3>
+            <p>A review depends on the observations available. Record missing information as unknown rather than guessing.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Is the Colony Health Check available on Free?</h3>
+            <p>The in-app guided Colony Health Check is a Premium feature. Core inspection health observations remain available on Free.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Is there any public bee-health guidance?</h3>
+            <p>Yes. BeezKnees also provides a separate public Bee Health Checker and educational guidance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>Related HiveTag features and beekeeping guides</h2>
+        <div class="grid grid-3">
+          <article class="mini-card">
+            <h3><a href="/bee-health-checker">Public Bee Health Checker</a></h3>
+            <p>Explore the separate BeezKnees educational resource.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/hivetag-hive-inspections">Hive inspections</a></h3>
+            <p>Record consistent evidence for future comparison.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/when-to-call-bee-inspector-uk">When to seek bee-health advice</a></h3>
+            <p>Read the separate public guidance on concerns requiring specialist advice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card feature-final">
+        <h2>Build a better record of colony changes</h2>
+        <p>Keep observations on Free and explore Premium for additional health-review tools.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Create your free HiveTag account</a>
+          <a href="/hivetag-app" class="btn btn-secondary">Explore all HiveTag features</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>Contact &amp; Social</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-envelope social-icon" aria-hidden="true"></i> <a href="/contact" title="Send us a message">Contact</a></li>
+            <li>
+              <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
+
+              <a href="https://www.facebook.com/beezkneesbeekeeping" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Facebook">
+                BeezKnees
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-x-twitter social-icon" aria-hidden="true"></i>
+              <a href="https://x.com/HiveTagApp" target="_blank" rel="noopener noreferrer" aria-label="HiveTag on X">
+                @HiveTagApp
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+              <a href="https://www.instagram.com/beezknees101/" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Instagram">
+                @beezknees101
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+            <li><a href="/hive-problems">Hive Problems</a></li>
+            <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+            <li><a href="/bee-diseases">Bee Health</a></li>
+            <li><a href="/varroa-management">Varroa Management</a></li>
+            <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+            <li><a href="/hivetag-app">HiveTag</a></li>
+            <li><a href="/hivetag-association-partner-program">HiveTag Partner Programme</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Useful Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/downloads">Free Downloads</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/disclaimer">Educational Disclaimer</a></li>
+            <li><a href="#" data-open-cookie-settings>Cookie Settings</a></li>
+            <li><a href="/site-map">Site Map</a></li>
+            <li><a href="/donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Beekeeping Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/uk-beekeeping-associations">UK Beekeeping Associations Directory</a></li>
+            <li><a href="https://www.bbka.org.uk/" target="_blank" rel="noopener noreferrer">British Beekeepers Association</a></li>
+            <li><a href="https://www.cardiffbeekeepers.co.uk/" target="_blank" rel="noopener noreferrer">Cardiff, Vale and Valleys Beekeepers Association</a></li>
+            <li><a href="https://www.legislation.gov.uk/wsi/2015/1507/data.xht?view=snippet&amp;wrap=true" target="_blank" rel="noopener noreferrer">The Honey (Wales) Regulations 2015</a></li>
+            <li><a href="https://www.biodiversitywales.org.uk/Bee-Friendly" target="_blank" rel="noopener noreferrer">Wales Biodiversity Partnership</a></li>
+            <li><a href="https://www.nationalbeeunit.com/" target="_blank" rel="noopener noreferrer">BeeBase</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
+        <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
+      </div>
+    </footer>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <h2 id="mobileMenuTitle">Menu</h2>
+        <button class="mobile-close" id="closeMobileMenu" aria-label="Close mobile menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-content">
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health" aria-current="page">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="mobile-menu-cta">
+          <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Try HiveTag Free
+          </a>
+          <a class="btn btn-secondary" href="https://beezknees-members.netlify.app/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+          <a class="btn btn-secondary" href="/hivetag-app">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            HiveTag Overview
+          </a>
+        </div>
+      </div>
+    </aside>
+    <div class="search-overlay" id="searchOverlay"></div>
+    <div class="search-panel" id="searchPanel" aria-label="Search panel">
+      <form class="search-form" role="search" onsubmit="return false;">
+        <input type="search" name="q" placeholder="Search all pages... e.g. spring build-up, swarm control, feeding" aria-label="Search all pages">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="cookie-popup" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle">
+      <div class="cookie-copy cookie-panel" id="cookieIntroPanel">
+        <span class="cookie-eyebrow">Privacy choices</span>
+        <h2 id="cookieBannerTitle">We use cookies to keep the site working and measure what helps visitors most.</h2>
+        <p>
+          Necessary cookies help core parts of the site work. Analytics cookies help us understand page use through Google Analytics, but only if you choose to allow them.
+          Read our <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+      <div class="cookie-copy cookie-panel cookie-settings-panel" id="cookieSettingsPanel" hidden>
+        <span class="cookie-eyebrow">Cookie settings</span>
+        <h2>Manage your cookie preferences</h2>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <strong>Strictly necessary</strong>
+            <p>Always active. These are needed for core site functions such as saving your cookie preference.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <span class="cookie-status-pill">Always on</span>
+          </div>
+        </div>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <label for="analyticsCookiesToggle"><strong>Analytics</strong></label>
+            <p>Allows Google Analytics so we can understand which pages are used and how visitors move around the site.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <label class="cookie-switch" for="analyticsCookiesToggle">
+              <input type="checkbox" id="analyticsCookiesToggle">
+              <span class="cookie-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="cookie-actions" id="cookieIntroActions">
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="rejectCookies">Reject all</button>
+        <button type="button" class="cookie-btn cookie-btn-outline" id="openCookieSettings">Change settings</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="acceptCookies">Accept all</button>
+      </div>
+      <div class="cookie-actions" id="cookieSettingsActions" hidden>
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="backToCookieIntro">Back</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="saveCookieSettings">Save settings</button>
+      </div>
+    </div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <script src="js/search-data.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
+  </body>
+</html>

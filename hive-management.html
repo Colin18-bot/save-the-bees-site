@@ -34,6 +34,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -100,7 +101,7 @@
             "name": "Hive Management & Inspections UK | BeezKnees",
             "description": "Practical UK guide to hive management, inspections, brood checks, stores, space, queen signs and seasonal beekeeping tasks.",
             "datePublished": "2025-12-10",
-              "dateModified": "2026-08-15",
+              "dateModified": "2026-12-20",
             "inLanguage": "en-GB",
             "isPartOf": {
               "@id": "https://beezknees.co.uk/beekeeping-guides#webpage"
@@ -140,7 +141,7 @@
               "@id": "https://beezknees.co.uk/hive-management#webpage"
             },
             "datePublished": "2025-12-10",
-              "dateModified": "2026-08-15",
+              "dateModified": "2026-12-20",
             "inLanguage": "en-GB",
             "articleSection": [
               "What hive management means",
@@ -283,7 +284,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
-          <li><a href="/hivetag-app">HiveTag</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
             Members Area
@@ -572,7 +609,7 @@
           <div class="content-card" id="overview">
             <p class="hero-kicker">Hive Management</p>
             <h2>Hive Management and Beekeeping Inspections in the UK</h2>
-            <p class="article-updated"><strong>Last updated:</strong> 15 August 2026</p>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
             <p>Good hive management is mostly about <strong>paying attention</strong>. By carrying out regular <strong>beekeeping inspections</strong>, you build up a picture of how each colony develops through the year, how strong it is, how healthy it looks and when it might need help. This guide explains what hive management means in practice, how to inspect a hive step by step and how your approach changes across the UK season. It also acts as a practical bridge between routine inspections, <a href="/brood-pattern-guide" title="How to read brood pattern health and what common issues look like (UK)">spotting brood problems early</a> and using the right <a href="/bee-diseases" title="Bee diseases and pests overview">bee disease pages</a> when something does not look right.</p>
             <p>The advice here is written for mixed experience beekeepers – from newer keepers who want a clear structure for inspections, through to improvers who want to tighten up their hive management and record keeping. If you want a more detailed frame-by-frame walkthrough, see <a href="/step-by-step-inspections" title="Step-by-step hive inspection guide for UK beekeepers">Step-by-Step Inspections</a>. If your inspections raise questions about queen cells, swarming or unusual brood patterns, it is worth exploring the <a href="/swarm-queen" title="Swarm control, queen cells, splits and queen-related hive decisions">Swarm &amp; Queen</a> section alongside this guide. If you are trying to work out whether a pattern looks like disease, stress or a management issue, also use the <a href="/colony-health-triage" title="Interactive bee colony health triage tool for UK beekeepers">colony health triage tool</a> and <a href="/bee-health-checker" title="Identify bee problems by symptoms and choose safe next actions">Bee Health Checker</a>.</p>
             <div class="callout">
@@ -635,7 +672,7 @@
               <li><strong>Reassemble the hive carefully.</strong> Return frames in order, close up the brood box, replace the crownboard and roof and ensure the hive is weather tight.</li>
               <li><strong>Record your findings.</strong> Write brief notes while they are fresh. Over time, these records become one of your most valuable hive management tools.</li>
             </ol>
-            <p>The same basic structure underpins many inspection checklists, including digital tools like the <a href="/hivetag-app" title="HiveTag beekeeping records app">HiveTag web app</a>, which lets you record inspections against individual hives and apiaries. Good notes are especially useful when you are comparing brood patterns, tracking disease concerns or trying to decide whether a problem is improving or getting worse.</p>
+            <p>The same basic structure underpins many inspection checklists, including digital tools like the <a href="/hivetag-hive-inspections" title="HiveTag digital hive inspection records">HiveTag inspection records</a>, which lets you record inspections against individual hives and apiaries. Good notes are especially useful when you are comparing brood patterns, tracking disease concerns or trying to decide whether a problem is improving or getting worse.</p>
             <p>If you prefer digital records but are not sure which system would suit you, see our <a href="/blog/posts/best-beekeeping-apps-uk" title="Compare beekeeping apps for UK beekeepers">comparison of the best beekeeping apps for UK beekeepers</a>.</p>
           </div>
           <div class="content-card" id="reading-frames">
@@ -927,7 +964,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2025 BeezKnees. All rights reserved.</span>
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
         <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
       </div>
     </footer>
@@ -950,6 +987,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -1023,5 +1097,6 @@
     </button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>

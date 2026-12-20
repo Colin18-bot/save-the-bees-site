@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen Bee Records &amp; Queen Management App | HiveTag</title>
+    <link rel="canonical" href="https://beezknees.co.uk/hivetag-queen-records">
+    <meta name="description" content="Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.">
+    <meta name="keywords" content="HiveTag queen records, HiveTag queen management, HiveTag queen history, queen bee records, queen records, queen history, queen management app, queen tracking, queen register, queen introduction, queen replacement, requeening records, queen marking, queen status, queenless colony plan, queenless colonies, home-reared queen progress, home reared queens, queen lifecycle, queen assignment, queen transfer, swarm records, split records, colony splits, unite colonies, colony unions, queen inspection evidence, queen activity timeline" />
+    <meta name="author" content="Colin Chorley">
+    <!-- REVIEW COPY: change to index,follow when the page is approved for production. -->
+    <meta name="robots" content="index,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Queen Bee Records &amp; Queen Management App | HiveTag">
+    <meta property="og:description" content="Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.">
+    <meta property="og:url" content="https://beezknees.co.uk/hivetag-queen-records">
+    <meta property="og:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta property="og:image:width" content="1914">
+    <meta property="og:image:height" content="822">
+    <meta property="og:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Queen Bee Records &amp; Queen Management App | HiveTag">
+    <meta name="twitter:description" content="Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.">
+    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta name="twitter:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
+    <link rel="stylesheet" href="css/hivetag-device-frames.css" />
+
+    <style>
+      /* HiveTag feature-page template. Scoped so the shared site CSS is unchanged. */
+      .hivetag-feature .feature-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin: 0 0 1.5rem;
+        padding: .85rem 1rem;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+      .hivetag-feature .feature-jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .35rem .85rem;
+        border-radius: 999px;
+        color: var(--green-900);
+        background: var(--green-100);
+        font-weight: 700;
+        font-size: .94rem;
+      }
+      .hivetag-feature .feature-jump a:hover,
+      .hivetag-feature .feature-jump a:focus-visible {
+        background: var(--green-800);
+        color: var(--white);
+      }
+      .hivetag-feature .feature-intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        align-items: start;
+        text-align: left;
+        gap: 1.6rem;
+      }
+      .hivetag-feature #overview .hivetag-device__screen {
+        aspect-ratio: 826 / 737;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature figure { margin: 0; min-width: 0; }
+      .hivetag-feature figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+      }
+      .hivetag-feature figcaption {
+        margin: .65rem 0 0;
+        color: var(--text-soft);
+        font-size: .9rem;
+      }
+      .hivetag-feature .feature-facts {
+        display: grid;
+        gap: .4rem;
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--green-100);
+        color: var(--green-900);
+      }
+      .hivetag-feature .feature-facts p { margin: 0; color: var(--green-900); }
+      .hivetag-feature .feature-cards h3 {
+        display: flex;
+        align-items: baseline;
+        gap: .55rem;
+      }
+      .hivetag-feature .feature-cards h3 i { color: var(--green-700); }
+      .hivetag-feature .feature-cards p:last-child,
+      .hivetag-feature .app-step-card p:last-child,
+      .hivetag-feature .faq-card p:last-child { margin-bottom: 0; }
+      .hivetag-feature .example-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .hivetag-feature .example-record {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--white);
+      }
+      .hivetag-feature .example-record header {
+        padding: 1rem 1.15rem;
+        background: var(--green-900);
+        color: var(--white);
+      }
+      .hivetag-feature .example-record header h3 { margin: 0; color: var(--white); }
+      .hivetag-feature .example-record header p { margin: .15rem 0 0; color: var(--green-100); font-size: .9rem; }
+      .hivetag-feature .example-record dl { margin: 0; padding: .5rem 1.15rem; }
+      .hivetag-feature .example-record dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: .75rem;
+        padding: .55rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hivetag-feature .example-record dl > div:last-child { border-bottom: 0; }
+      .hivetag-feature .example-record dt { font-weight: 700; color: var(--green-900); }
+      .hivetag-feature .example-record dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+      .hivetag-feature .example-next { display: flex; flex-direction: column; justify-content: center; }
+      .hivetag-feature .feature-final { background: var(--green-900); color: var(--white); }
+      .hivetag-feature .feature-final h2,
+      .hivetag-feature .feature-final p { color: var(--white); }
+      .hivetag-feature .feature-final a.btn-secondary {
+        background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.65);
+      }
+      .hivetag-feature .feature-final a.btn-secondary:hover,
+      .hivetag-feature .feature-final a.btn-secondary:focus-visible { background: var(--white); color: var(--green-900); }
+      @media (max-width: 760px) {
+        .hivetag-feature .feature-intro-grid,
+        .hivetag-feature .example-layout { grid-template-columns: minmax(0, 1fr); }
+        .hivetag-feature .feature-jump { padding: .7rem; gap: .4rem; }
+        .hivetag-feature .feature-jump a { padding: .3rem .65rem; font-size: .88rem; }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beezknees.co.uk/#organization",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://beezknees.co.uk/#logo",
+        "url": "https://beezknees.co.uk/images/BeezKnees-Logo.webp",
+        "width": 1024,
+        "height": 1024
+      },
+      "sameAs": [
+        "https://www.facebook.com/beezkneesbeekeeping",
+        "https://www.tiktok.com/@colinchorley"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": "info@beezknees.co.uk"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beezknees.co.uk/#colin-chorley",
+      "name": "Colin Chorley",
+      "url": "https://beezknees.co.uk/about-us",
+      "affiliation": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@colinchorley"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beezknees.co.uk/#website",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://beezknees.co.uk/hivetag-queen-records#primaryimage",
+      "url": "https://beezknees.co.uk/images/hivetag-queen-records.webp",
+      "width": 826,
+      "height": 737,
+      "caption": "HiveTag Premium Queen Records overview showing current queen position, recent queen activity, follow-up information and colony history controls."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beezknees.co.uk/hivetag-queen-records#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beezknees.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HiveTag",
+          "item": "https://beezknees.co.uk/hivetag-app"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Queen Records",
+          "item": "https://beezknees.co.uk/hivetag-queen-records"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "dateModified": "2026-12-20",
+      "datePublished": "2026-12-20",
+      "@id": "https://beezknees.co.uk/hivetag-queen-records#webpage",
+      "url": "https://beezknees.co.uk/hivetag-queen-records",
+      "name": "Queen Bee Records & Queen Management App | HiveTag",
+      "description": "Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://beezknees.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "author": {
+        "@id": "https://beezknees.co.uk/#colin-chorley"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://beezknees.co.uk/hivetag-queen-records#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://beezknees.co.uk/hivetag-queen-records#breadcrumbs"
+      },
+      "about": {
+        "@id": "https://beezknees.co.uk/hivetag-app#software"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="topbar">
+        <a href="/" class="brand" aria-label="BeezKnees home">
+          <img src="images/BeezKnees-Logo.webp" alt="BeezKnees logo" class="brand-logo" width="1024" height="1024" decoding="async">
+          <span>BeezKnees</span>
+        </a>
+        <div class="header-actions">
+          <button class="search-toggle" id="openSearch" aria-label="Open site search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button class="mobile-menu-toggle" id="openMobileMain" aria-label="Open mobile navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Top Navigation -->
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="nav-menu" aria-label="Main Navigation Links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records" aria-current="page">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="members-link" href="https://beezknees-members.netlify.app/login">
+              Members Area
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="hero hero--article hero--month" aria-label="HiveTag Queen Records">
+      <div class="hero-image">
+        <img src="images/hivetag.webp" alt="Beekeeper checking records on a phone beside beehives in an apiary" width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-card hero-card--compact">
+          <span class="hero-kicker">HiveTag · Queen Records</span>
+          <h1 class="hero-title">Queen bee records and colony management</h1>
+          <p class="hero-intro">Follow a queen’s history across inspections, introductions, replacements and colony changes without losing the earlier observations.</p>
+          <div class="hero-actions">
+            <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Explore HiveTag free
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main id="main-content" class="page-wrap hivetag-feature">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/hivetag-app">HiveTag</a> / <span aria-current="page">Queen Records</span>
+      </nav>
+      <nav class="feature-jump" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#example">Example</a>
+        <a href="#plans">Free &amp; Premium</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <section class="content-card" id="overview">
+        <div class="feature-intro-grid">
+          <div>
+            <h2>More than a queen-sighted checkbox</h2>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
+            <p>HiveTag Premium includes dedicated Queen Records for tracking queen histories and colony changes over time. Use the history alongside your inspections to understand why you recorded a change in status.</p>
+            <p>Record introductions, requeening, splits, transfers and home-reared queen progress. Where information is uncertain, keep it as an estimate or unknown rather than presenting it as confirmed.</p>
+            <div class="feature-facts">
+              <p><strong>Free:</strong> Record queen evidence in core hive inspections.</p>
+              <p><strong>Premium:</strong> Dedicated continuing queen histories, plans and colony events.</p>
+              <p><strong>Context:</strong> Historical inspection evidence helps preserve the reasoning behind queen records.</p>
+            </div>
+          </div>
+          <figure>
+            <div class="hivetag-device hivetag-device--tablet">
+              <div class="hivetag-device__screen">
+                <img src="images/hivetag-queen-records.webp" alt="HiveTag Premium Queen Records overview with current queen position, queen activity, planned follow-up and navigation for progress, colony unions, swarms and history" width="826" height="737" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>The HiveTag Premium Queen Records overview brings together the current queen position, recent activity, follow-up actions and historical protection. <a href="images/hivetag-queen-records.webp" target="_blank" rel="noopener">View full-size screenshot</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-card" id="features">
+        <h2>Follow the key events in a queen’s history</h2>
+        <div class="grid grid-3 feature-cards">
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-crown" aria-hidden="true"></i> Queen details</h3>
+            <p>Record an existing queen with known or estimated information, including an unknown year where appropriate.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> Introductions and transfers</h3>
+            <p>Keep track of new queens, requeening and movements between colonies rather than overwriting the previous history.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-egg" aria-hidden="true"></i> Evidence from inspections</h3>
+            <p>Use dated observations such as eggs, queen sightings and brood as context for the queen record.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Queenless colony plans</h3>
+            <p>Keep track of planned checks and follow-up actions when the colony’s queen status requires attention.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-seedling" aria-hidden="true"></i> Home-reared queen progress</h3>
+            <p>Record queen cell observations and subsequent evidence relating to emergence, mating and the start of laying.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Splits, swarms and unions</h3>
+            <p>Preserve the recorded colony and queen context when colonies change through splitting, swarming or uniting.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="how-it-works">
+        <h2>How to use queen records in HiveTag</h2>
+        <div class="app-step-list">
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Establish the starting record</h3>
+              <p>Open Queen Records on Premium and enter the known details for the queen or colony.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Keep inspection evidence</h3>
+              <p>Record what you actually observe during visits, including whether eggs or a queen were seen.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Record changes as events</h3>
+              <p>Add introductions, transfers, queenless plans or other relevant events rather than just changing an old note.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">4</span>
+            <div>
+              <h3>Check progress</h3>
+              <p>Review the history and related calendar information before the next suitable colony check.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="example">
+        <h2>Example: a queen replacement history</h2>
+        <div class="example-layout">
+          <div class="example-record">
+            <header>
+              <h3>Hive 02 · Queen history</h3>
+              <p>Illustrative sequence</p>
+            </header>
+            <dl>
+              <div><dt>Previous queen</dt><dd>Historical record retained</dd></div>
+              <div><dt>Change</dt><dd>Queen replacement recorded</dd></div>
+              <div><dt>Next observation</dt><dd>Queen status not yet confirmed</dd></div>
+              <div><dt>Later inspection</dt><dd>Eggs observed — evidence recorded</dd></div>
+            </dl>
+          </div>
+          <div class="mini-card example-next">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Preserve uncertainty</h3>
+            <p>An observation is not always proof of a particular queen’s identity or status. Keep the evidence and update the history when new information becomes available.</p>
+            <p class="muted-note"><small>Illustrative example, not a screenshot or a real account record.</small></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card" id="plans">
+        <h2>Queen Records: Free and Premium</h2>
+        <div class="grid">
+          <article class="plan-card">
+            <h3>Free Plan</h3>
+            <p class="plan-price">£0 per month</p>
+            <ul class="feature-list">
+              <li>Queen sightings and evidence in inspections</li>
+              <li>Brood observations and notes</li>
+              <li>Tasks and logbook for follow-ups</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Start free</a>
+            </div>
+          </article>
+          <article class="plan-card highlight">
+            <h3>Premium Plan</h3>
+            <p class="plan-price">£4.99 / month</p>
+            <ul class="feature-list">
+              <li>Continuing Queen Records and queen histories</li>
+              <li>Introductions, transfers, splits and requeening</li>
+              <li>Queenless plans and home-reared queen progress</li>
+              <li>Swarm and colony union records</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="/hivetag-app#pricing" class="btn btn-secondary">Compare all plan features</a>
+            </div>
+          </article>
+        </div>
+        <p class="muted-note">Free includes 1 active apiary and up to 2 active hives; Premium removes these limits. Both plans require an internet connection for normal record keeping.</p>
+      </section>
+
+      <section class="content-card" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>Is Queen Records included on Free?</h3>
+            <p>Free includes queen-related inspection observations. The dedicated Queen Records module and continuing histories are Premium.</p>
+          </article>
+          <article class="faq-card">
+            <h3>What if I do not know the queen’s year?</h3>
+            <p>Use the available unknown or estimated details rather than inventing a precise year.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Can I record a queenless colony?</h3>
+            <p>Yes. Premium includes queenless colony plans and follow-up context.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Does seeing eggs automatically prove that a particular queen is present?</h3>
+            <p>No. Record the observation as evidence and use inspection history to inform your assessment.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>Related HiveTag features and beekeeping guides</h2>
+        <div class="grid grid-3">
+          <article class="mini-card">
+            <h3><a href="/hivetag-hive-inspections">Hive inspection records</a></h3>
+            <p>Keep the observations behind queen management decisions.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/queen-timeline">Queen development timeline</a></h3>
+            <p>Learn about the stages of queen development.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/queenless-colony-what-to-do">Queenless colony guidance</a></h3>
+            <p>Read the practical BeezKnees guide to queen status.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card feature-final">
+        <h2>Keep a continuing queen history</h2>
+        <p>Start with core inspection evidence and explore Premium when you want detailed queen management records.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Create your free HiveTag account</a>
+          <a href="/hivetag-app" class="btn btn-secondary">Explore all HiveTag features</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>Contact &amp; Social</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-envelope social-icon" aria-hidden="true"></i> <a href="/contact" title="Send us a message">Contact</a></li>
+            <li>
+              <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
+
+              <a href="https://www.facebook.com/beezkneesbeekeeping" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Facebook">
+                BeezKnees
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-x-twitter social-icon" aria-hidden="true"></i>
+              <a href="https://x.com/HiveTagApp" target="_blank" rel="noopener noreferrer" aria-label="HiveTag on X">
+                @HiveTagApp
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+              <a href="https://www.instagram.com/beezknees101/" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Instagram">
+                @beezknees101
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+            <li><a href="/hive-problems">Hive Problems</a></li>
+            <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+            <li><a href="/bee-diseases">Bee Health</a></li>
+            <li><a href="/varroa-management">Varroa Management</a></li>
+            <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+            <li><a href="/hivetag-app">HiveTag</a></li>
+            <li><a href="/hivetag-association-partner-program">HiveTag Partner Programme</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Useful Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/downloads">Free Downloads</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/disclaimer">Educational Disclaimer</a></li>
+            <li><a href="#" data-open-cookie-settings>Cookie Settings</a></li>
+            <li><a href="/site-map">Site Map</a></li>
+            <li><a href="/donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Beekeeping Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/uk-beekeeping-associations">UK Beekeeping Associations Directory</a></li>
+            <li><a href="https://www.bbka.org.uk/" target="_blank" rel="noopener noreferrer">British Beekeepers Association</a></li>
+            <li><a href="https://www.cardiffbeekeepers.co.uk/" target="_blank" rel="noopener noreferrer">Cardiff, Vale and Valleys Beekeepers Association</a></li>
+            <li><a href="https://www.legislation.gov.uk/wsi/2015/1507/data.xht?view=snippet&amp;wrap=true" target="_blank" rel="noopener noreferrer">The Honey (Wales) Regulations 2015</a></li>
+            <li><a href="https://www.biodiversitywales.org.uk/Bee-Friendly" target="_blank" rel="noopener noreferrer">Wales Biodiversity Partnership</a></li>
+            <li><a href="https://www.nationalbeeunit.com/" target="_blank" rel="noopener noreferrer">BeeBase</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
+        <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
+      </div>
+    </footer>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <h2 id="mobileMenuTitle">Menu</h2>
+        <button class="mobile-close" id="closeMobileMenu" aria-label="Close mobile menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-content">
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records" aria-current="page">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="mobile-menu-cta">
+          <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Try HiveTag Free
+          </a>
+          <a class="btn btn-secondary" href="https://beezknees-members.netlify.app/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+          <a class="btn btn-secondary" href="/hivetag-app">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            HiveTag Overview
+          </a>
+        </div>
+      </div>
+    </aside>
+    <div class="search-overlay" id="searchOverlay"></div>
+    <div class="search-panel" id="searchPanel" aria-label="Search panel">
+      <form class="search-form" role="search" onsubmit="return false;">
+        <input type="search" name="q" placeholder="Search all pages... e.g. spring build-up, swarm control, feeding" aria-label="Search all pages">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="cookie-popup" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle">
+      <div class="cookie-copy cookie-panel" id="cookieIntroPanel">
+        <span class="cookie-eyebrow">Privacy choices</span>
+        <h2 id="cookieBannerTitle">We use cookies to keep the site working and measure what helps visitors most.</h2>
+        <p>
+          Necessary cookies help core parts of the site work. Analytics cookies help us understand page use through Google Analytics, but only if you choose to allow them.
+          Read our <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+      <div class="cookie-copy cookie-panel cookie-settings-panel" id="cookieSettingsPanel" hidden>
+        <span class="cookie-eyebrow">Cookie settings</span>
+        <h2>Manage your cookie preferences</h2>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <strong>Strictly necessary</strong>
+            <p>Always active. These are needed for core site functions such as saving your cookie preference.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <span class="cookie-status-pill">Always on</span>
+          </div>
+        </div>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <label for="analyticsCookiesToggle"><strong>Analytics</strong></label>
+            <p>Allows Google Analytics so we can understand which pages are used and how visitors move around the site.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <label class="cookie-switch" for="analyticsCookiesToggle">
+              <input type="checkbox" id="analyticsCookiesToggle">
+              <span class="cookie-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="cookie-actions" id="cookieIntroActions">
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="rejectCookies">Reject all</button>
+        <button type="button" class="cookie-btn cookie-btn-outline" id="openCookieSettings">Change settings</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="acceptCookies">Accept all</button>
+      </div>
+      <div class="cookie-actions" id="cookieSettingsActions" hidden>
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="backToCookieIntro">Back</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="saveCookieSettings">Save settings</button>
+      </div>
+    </div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <script src="js/search-data.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
+  </body>
+</html>

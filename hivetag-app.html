@@ -4,25 +4,25 @@
     <meta name="generator" content="HTML Tidy for HTML5 for Windows version 5.9.14" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Beekeeping App UK | HiveTag Records App | BeezKnees</title>
+    <title>Beekeeping App UK | Manage Hives &amp; Apiaries | HiveTag</title>
     <link rel="canonical" href="https://beezknees.co.uk/hivetag-app" />
-    <meta name="description" content="HiveTag is a UK beekeeping app with free hive inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds queen management and more.">
-    <meta name="keywords" content="beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, bee feeding records, hive feeding records, sugar syrup calculator, beekeeping feeding app, queen bee records, queen history, queen management, colony health, Hive Health, colony health check, bee disease symptoms, varroa symptoms, veterinary medicine records, bee treatment records, varroa treatment tracking, beekeeping medicine register, NFC hive tags, South Wales beekeeping, HiveTag" />
+    <meta name="description" content="Keep beekeeping records, hive inspections and veterinary medicine logs in HiveTag. Free for 1 active apiary and up to 2 hives, with unlimited inspections.">
+    <meta name="keywords" content="beekeeping records app, beekeeping app UK, hive inspection app, hive inspection log, digital hive records, apiary management, beekeeping logbook, bee feeding records, hive feeding records, sugar syrup calculator, beekeeping feeding app, queen bee records, queen history, queen management, colony health, Hive Health, colony health check, bee disease symptoms, varroa symptoms, veterinary medicine records, bee treatment records, varroa treatment tracking, beekeeping medicine register, NFC hive tags, South Wales beekeeping, HiveTag, feeding bees app, Queen Records, foulbrood signs, chalkbrood, nosema, Cardiff beekeeping, Vale of Glamorgan beekeeper, free beekeeping app, free veterinary medicine records, medicine purchases, batch numbers, multi hive treatments, planned removal dates, treatment completion, overdue treatments, unused medicine disposal, treatment calendar, Varroa observations, inspection photos, frame counts, all hives tasks, logbook, local weather, seasonal notes, Asian Hornet Centre, queen histories, queenless colony plans, home reared queens, colony unions, swarm recovery, structured feeding, printable veterinary medicine register, PDF reports, CSV export, Excel reports, inventory, sales, expenses, finance, optional NFC, unlimited apiaries and hives, Premium, £4.99 per month, HiveTag app, HiveTag pricing, HiveTag free plan, HiveTag Premium plan, HiveTag Asian Hornet Centre, HiveTag Asian Hornet, Asian Hornet lookalike, Asian Hornet lookalikes, Asian Hornet identification, European Hornet comparison, Yellow-legged Asian Hornet, hornet identification app, record hornet sightings, beekeeping app on phone tablet computer" />
     <meta name="author" content="Colin Chorley" />
     <meta name="robots" content="index,follow">
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Beekeeping App UK | HiveTag Records App | BeezKnees">
-    <meta property="og:description" content="Manage hive inspections, veterinary medicines, Varroa treatments and seasonal tasks with HiveTag. Premium adds Queen Records, Hive Health, Feeding, reports and NFC.">
+    <meta property="og:title" content="Beekeeping App UK | Manage Hives &amp; Apiaries | HiveTag">
+    <meta property="og:description" content="Keep beekeeping records, hive inspections and veterinary medicine logs in HiveTag. Free for 1 active apiary and up to 2 hives, with unlimited inspections.">
     <meta property="og:url" content="https://beezknees.co.uk/hivetag-app" />
     <meta property="og:image" content="https://beezknees.co.uk/images/hivetag.webp">
-    <meta property="og:image:alt" content="Screenshot of a beekeeper using the HiveTag beekeeping app, inspections and apiary management tools">
+    <meta property="og:image:alt" content="Beekeeper using a phone beside beehives in an apiary.">
     <meta property="og:image:width" content="1914">
     <meta property="og:image:height" content="822">
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Beekeeping App UK | HiveTag Records App">
-    <meta name="twitter:description" content="UK beekeeping records app with free inspections, veterinary medicine records and seasonal notes. Premium adds Queen Records, Hive Health, Feeding, reports and NFC." />
-    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag-screenshot.png">
-    <meta name="twitter:image:alt" content="Screenshot of the HiveTag beekeeping app dashboard showing hive records, inspections and apiary management tools">
+    <meta name="twitter:title" content="Beekeeping App UK | Manage Hives &amp; Apiaries | HiveTag">
+    <meta name="twitter:description" content="Keep beekeeping records, hive inspections and veterinary medicine logs in HiveTag. Free for 1 active apiary and up to 2 hives, with unlimited inspections." />
+    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta name="twitter:image:alt" content="Beekeeper using a phone beside beehives in an apiary.">
     <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
@@ -32,6 +32,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
+    <link rel="stylesheet" href="css/hivetag-device-frames.css" />
     <!-- Scoped testimonial layout: the rest of the website stylesheet is unchanged. -->
     <style>
       .hive-reviews .hive-review-grid[data-count="1"] {
@@ -78,10 +80,197 @@
         }
       }
     </style>
+
+    <style>
+      /* HiveTag landing page: aligned copy and existing reusable device frames. */
+      .hivetag-landing .ht-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin: 1.1rem 0 0;
+      }
+      .hivetag-landing .ht-jump a {
+        display: inline-flex;
+        align-items: center;
+        padding: .5rem .85rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--green-900);
+        background: var(--green-050);
+        font-weight: 700;
+        font-size: .9rem;
+      }
+      .hivetag-landing .ht-jump a:hover,
+      .hivetag-landing .ht-jump a:focus-visible {
+        background: var(--green-100);
+      }
+      .hivetag-landing .ht-feature-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(1.25rem, 3vw, 2.5rem);
+        align-items: start;
+      }
+      .hivetag-landing .ht-feature-row--phone {
+        grid-template-columns: minmax(0, 1fr) minmax(210px, 320px);
+      }
+      .hivetag-landing .ht-feature-copy {
+        min-width: 0;
+        text-align: left;
+        align-self: start;
+      }
+      .hivetag-landing .ht-feature-copy h2,
+      .hivetag-landing .ht-feature-copy h3:first-child {
+        margin-top: 0;
+      }
+      .hivetag-landing .ht-feature-copy p {
+        max-width: 72ch;
+      }
+      .hivetag-landing .ht-feature-copy ul {
+        padding-left: 1.2rem;
+        margin: .7rem 0 1rem;
+      }
+      .hivetag-landing .ht-feature-copy li + li {
+        margin-top: .35rem;
+      }
+      .hivetag-landing .ht-device-figure {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        float: none;
+        max-width: none;
+        text-align: center;
+      }
+      .hivetag-landing .ht-device-figure .hivetag-device {
+        margin-inline: auto;
+      }
+      .hivetag-landing .ht-device-figure .hivetag-device--phone {
+        max-width: 300px;
+      }
+      .hivetag-landing .ht-feature-row--tablet {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      }
+      .hivetag-landing .ht-device-figure .hivetag-device--tablet {
+        max-width: 620px;
+      }
+      .hivetag-landing .ht-device-figure .hivetag-device--desktop {
+        max-width: 680px;
+      }
+      /* Use the screenshots' real proportions, without cropping or stretching. */
+      .hivetag-landing .ht-device-figure .hivetag-device__screen {
+        aspect-ratio: auto;
+        display: block;
+      }
+      .hivetag-landing .ht-device-figure .hivetag-device__screen img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        object-fit: contain;
+      }
+      .hivetag-landing .ht-device-figure figcaption {
+        margin: .65rem auto 0;
+        max-width: 55ch;
+        color: var(--text-soft);
+        font-size: .85rem;
+        line-height: 1.5;
+      }
+      .hivetag-landing .ht-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .hivetag-landing .ht-feature-grid .mini-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        align-items: flex-start;
+      }
+      .hivetag-landing .ht-feature-grid h3 {
+        margin: 0 0 .4rem;
+        font-size: 1.13rem;
+        line-height: 1.35;
+      }
+      .hivetag-landing .ht-feature-grid p {
+        margin: .4rem 0 .75rem;
+      }
+      .hivetag-landing .ht-feature-grid .ht-feature-link {
+        margin-top: auto;
+      }
+      .hivetag-landing .ht-feature-link,
+      .hivetag-landing .ht-feature-copy a:not(.btn),
+      .hivetag-landing .ht-inline-link {
+        font-weight: 700;
+        color: var(--green-800);
+        text-decoration: underline;
+        text-underline-offset: .18em;
+      }
+      .hivetag-landing .ht-feature-link:hover,
+      .hivetag-landing .ht-feature-link:focus-visible,
+      .hivetag-landing .ht-feature-copy a:not(.btn):hover,
+      .hivetag-landing .ht-inline-link:hover {
+        color: var(--green-900);
+        text-decoration-thickness: 2px;
+      }
+      .hivetag-landing .ht-plan-label {
+        display: inline-block;
+        color: var(--green-800);
+        background: var(--green-100);
+        font-size: .8rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: .24rem .7rem;
+        margin: 0 0 .75rem;
+      }
+      .hivetag-landing .ht-plan-label--premium {
+        color: var(--green-900);
+        background: #fff2c9;
+      }
+      .hivetag-landing [id] {
+        scroll-margin-top: 155px;
+      }
+      .hivetag-landing .ht-start-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        list-style: none;
+        margin: 1rem 0;
+        padding: 0;
+      }
+      .hivetag-landing .ht-start-list li {
+        margin: 0;
+      }
+      .hivetag-landing .ht-start-list h3 {
+        margin: 0 0 .4rem;
+        font-size: 1.12rem;
+      }
+      @media (max-width: 900px) {
+        .hivetag-landing .ht-feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 700px) {
+        .hivetag-landing .ht-feature-row,
+        .hivetag-landing .ht-feature-row--phone,
+        .hivetag-landing .ht-feature-row--tablet,
+        .hivetag-landing .ht-feature-grid,
+        .hivetag-landing .ht-start-list {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hivetag-landing .ht-device-figure {
+          margin-top: .25rem;
+        }
+        .hivetag-landing [id] {
+          scroll-margin-top: 90px;
+        }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@graph": [{
+        "@graph": [
+          {
             "@type": "Organization",
             "@id": "https://beezknees.co.uk/#organization",
             "name": "BeezKnees",
@@ -97,11 +286,13 @@
               "https://www.facebook.com/beezkneesbeekeeping",
               "https://www.tiktok.com/@colinchorley"
             ],
-            "contactPoint": [{
-              "@type": "ContactPoint",
-              "contactType": "Customer Service",
-              "email": "info@beezknees.co.uk"
-            }]
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "Customer Service",
+                "email": "info@beezknees.co.uk"
+              }
+            ]
           },
           {
             "@type": "Person",
@@ -131,12 +322,13 @@
             "url": "https://beezknees.co.uk/images/hivetag.webp",
             "width": 1914,
             "height": 822,
-            "caption": "HiveTag beekeeping app dashboard for apiaries, hives, inspections, tasks and records"
+            "caption": "Beekeeper using a phone beside beehives in an apiary."
           },
           {
             "@type": "BreadcrumbList",
             "@id": "https://beezknees.co.uk/hivetag-app#breadcrumbs",
-            "itemListElement": [{
+            "itemListElement": [
+              {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
@@ -154,19 +346,16 @@
             "@type": "WebPage",
             "@id": "https://beezknees.co.uk/hivetag-app#webpage",
             "url": "https://beezknees.co.uk/hivetag-app",
-            "name": "Beekeeping App UK | HiveTag Records App | BeezKnees",
-            "description": "HiveTag is a UK beekeeping records app with free hive inspections, veterinary medicine records, Varroa treatment tracking, tasks, logbook and seasonal notes. Premium adds structured Feeding, Queen Records, Hive Health, guides, reports, finance and NFC.",
-            "about": [{
+            "name": "Beekeeping App UK | Manage Hives & Apiaries | HiveTag",
+            "description": "Keep beekeeping records, hive inspections and veterinary medicine logs in HiveTag. Free for 1 active apiary and up to 2 hives, with unlimited inspections.",
+            "about": [
+              {
                 "@type": "Thing",
-                "name": "Beekeeping app"
+                "name": "Beekeeping record keeping"
               },
               {
                 "@type": "Thing",
-                "name": "Beekeeping records"
-              },
-              {
-                "@type": "Thing",
-                "name": "Hive inspection records"
+                "name": "Hive inspections"
               },
               {
                 "@type": "Thing",
@@ -174,71 +363,8 @@
               },
               {
                 "@type": "Thing",
-                "name": "Hive management"
-              },
-              {
-                "@type": "Thing",
                 "name": "Beekeeping software"
-              },
-              {
-                "@type": "Thing",
-                "name": "Digital hive records"
-              },
-              {
-                "@type": "Thing",
-                "name": "NFC hive tags"
-              },
-              {
-                "@type": "Thing",
-                "name": "Queen bee records"
-              },
-              {
-                "@type": "Thing",
-                "name": "Queen management"
-              },
-              {
-                "@type": "Thing",
-                "name": "Colony health monitoring"
-              },
-              {
-                "@type": "Thing",
-                "name": "Bee feeding records"
-              },
-              {
-                "@type": "Thing",
-                "name": "Veterinary medicine record keeping"
-              },
-              {
-                "@type": "Thing",
-                "name": "Varroa treatment records"
               }
-            ],
-            "keywords": [
-              "beekeeping app UK",
-              "beekeeping records app",
-              "beekeeping software",
-              "hive inspection app",
-              "apiary management software",
-              "beekeeping record keeping",
-              "beekeeping logbook app",
-              "digital hive records",
-              "hive management app",
-              "bee inspection records",
-              "apiary records",
-              "NFC hive tags",
-              "queen bee records",
-              "queen history records",
-              "queen management app",
-              "bee feeding records",
-              "hive feeding records",
-              "beekeeping feeding app",
-              "sugar syrup calculator",
-              "colony health monitoring",
-              "Hive Health",
-              "beekeeping veterinary medicine records",
-              "bee treatment records UK",
-              "varroa treatment tracking",
-              "beekeeping medicine register"
             ],
             "inLanguage": "en-GB",
             "isPartOf": {
@@ -257,7 +383,7 @@
               "@id": "https://beezknees.co.uk/hivetag-app#breadcrumbs"
             },
             "datePublished": "2026-05-04",
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-20",
             "mainEntity": {
               "@id": "https://beezknees.co.uk/hivetag-app#software"
             }
@@ -270,24 +396,20 @@
               "HiveTag Beekeeping Records App",
               "HiveTag Beekeeping App"
             ],
-            "url": "https://beezknees-members.netlify.app/register",
-            "sameAs": "https://beezknees.co.uk/hivetag-app",
+            "url": "https://beezknees.co.uk/hivetag-app",
             "applicationCategory": "BusinessApplication",
             "applicationSubCategory": "Beekeeping Management Software",
             "operatingSystem": "Web",
             "browserRequirements": "Requires a modern web browser and internet connection.",
-            "description": "HiveTag is a UK-focused beekeeping records app for hobby and small-scale beekeepers. Both plans include inspections, veterinary medicine and treatment records, tasks, weather and seasonal notes, logbook and the Asian Hornet Centre. Premium adds structured Feeding, complete Queen Records, Hive Health, Colony Health Check, seasonal guides, a printable veterinary medicine register, reports, finance tools and optional NFC hive tags.",
+            "description": "HiveTag is a UK-focused beekeeping web app for beginners, hobby and small-scale beekeepers. The Free plan includes one active apiary, up to two active hives, unlimited inspections, veterinary medicine records, tasks, logbook, weather, seasonal notes and the Asian Hornet Centre. Premium costs £4.99 per month and adds unlimited apiaries and hives, advanced colony management, reports, finance and optional NFC.",
             "image": {
               "@id": "https://beezknees.co.uk/hivetag-app#primaryimage"
             },
             "screenshot": [
-              "https://beezknees.co.uk/images/hivetag-screenshot.png",
-              "https://beezknees.co.uk/images/site_inspection.webp",
-              "https://beezknees.co.uk/images/Logbook_entries.webp",
-              "https://beezknees.co.uk/images/inventory.webp",
-              "https://beezknees.co.uk/images/mobile_health.webp",
-              "https://beezknees.co.uk/images/hivetag-asian-hornet-observation.webp",
-              "https://beezknees.co.uk/images/hivetag-asian-hornet-identification.webp"
+              "https://beezknees.co.uk/images/hivetag-inspection-mobile.webp",
+              "https://beezknees.co.uk/images/hivetag-seasonal-notes.webp",
+              "https://beezknees.co.uk/images/hivetag-health-score.webp",
+              "https://beezknees.co.uk/images/hivetag-asian-hornet-lookalikes.webp"
             ],
             "creator": {
               "@id": "https://beezknees.co.uk/#colin-chorley"
@@ -304,83 +426,31 @@
               "audienceType": "UK hobby and small-scale beekeepers"
             },
             "featureList": [
-              "Apiary records",
-              "Hive records",
-              "Hive inspection logs",
-              "Digital hive records",
-              "Beekeeping logbook records",
-              "Tasks and to-do records",
-              "Structured hive Feeding records",
-              "Multi-hive Feeding with individual quantities",
-              "Sugar syrup recipe helper for thin, medium, thick and custom recipes",
-              "Feeding history with optional inspection links",
-              "Weather tools",
-              "Calendar view",
-              "Core CSV data export from Settings",
-              "Asian Hornet Centre with identification, lookalike comparisons, private observations, photographs and official reporting guidance",
-              "Year in the Apiary seasonal guide",
-              "Colony Health Check",
-              "Hive Health with explainable health scores, trends, risks and recommended actions",
-              "Queen Records and complete queen histories",
-              "Queen introductions, splits, transfers, requeening and status changes",
-              "Apiary siting guide",
-              "Hive siting guide",
-              "Step-by-step inspection guide",
-              "Printable reports",
-              "Filtered CSV exports",
-              "Inventory records",
-              "Sales records",
-              "Expense records",
-              "Profit and loss tools",
-              "Optional NFC hive tags",
-              "NFC tap-to-log inspections",
-              "Varroa observations and optional brood and stores frame counts",
-              "Veterinary medicine purchase, administration, completion and unused-medicine disposal records (Free and Premium)",
-              "Treatment calendar events and overdue warnings",
-              "Veterinary Medicines Dashboard summary",
-              "Dedicated Veterinary Medicine Print / PDF register (Premium)",
-              "Tasks and logbook entries for all hives within an apiary",
+              "Apiary and hive management",
+              "Unlimited hive inspection records on both plans",
+              "Queen evidence, brood and food stores, Varroa observations, photographs and notes",
+              "Tasks, logbook and calendar",
+              "Veterinary medicine purchase, treatment, completion and unused-medicine disposal records",
               "Local weather forecasts and Seasonal Beekeeper Notes",
-              "Queenless colony plans, home-reared queen progress, swarm and colony-union records (Premium)",
-              "Historical queen context and queen lifecycle Calendar events (Premium)",
-              "Excel reports (Premium)",
-              "Automatic photo optimisation for supported image formats"
+              "Asian Hornet Centre for identification, private observations and official reporting guidance",
+              "Core CSV account and hive records export",
+              "Queen Records and colony lifecycle history (Premium)",
+              "Structured Feeding records and syrup recipe helper (Premium)",
+              "Hive Health and Colony Health Check (Premium)",
+              "Year in the Apiary monthly guide and practical checklists (Premium)",
+              "Printable medicine register, filtered reports and CSV/Excel exports (Premium)",
+              "Inventory, sales, expenses and profit and loss (Premium)",
+              "Apiary map markers and siting guides (Premium)",
+              "Optional NFC hive identification (Premium)"
             ],
-            "keywords": [
-              "beekeeping app UK",
-              "beekeeping records app",
-              "beekeeping software",
-              "hive inspection app",
-              "apiary management software",
-              "beekeeping record keeping",
-              "beekeeping logbook app",
-              "digital hive records",
-              "hive management app",
-              "bee inspection records",
-              "apiary records",
-              "NFC hive tags",
-              "queen bee records",
-              "queen history records",
-              "queen management app",
-              "bee feeding records",
-              "hive feeding records",
-              "beekeeping feeding app",
-              "sugar syrup calculator",
-              "Hive Health",
-              "colony health monitoring",
-              "beekeeping veterinary medicine records",
-              "bee treatment records UK",
-              "varroa treatment tracking",
-              "beekeeping medicine register"
-            ],
-            "softwareVersion": "Web app",
-            "softwareHelp": "https://beezknees.co.uk/hivetag-app",
+            "softwareHelp": "https://beezknees.co.uk/hivetag-help",
             "applicationSuite": "BeezKnees HiveTag",
             "isAccessibleForFree": true,
-            "offers": [{
+            "offers": [
+              {
                 "@type": "Offer",
                 "name": "HiveTag Free Plan",
-                "description": "Free HiveTag plan: 1 active apiary, up to 2 active hives, unlimited inspection records, Veterinary Medicines records, treatment calendar and overdue warnings, tasks, logbook, weather and seasonal notes, core CSV export and Asian Hornet Centre.",
+                "description": "Free plan: 1 active apiary, up to 2 active hives, unlimited inspections, core veterinary medicine records, tasks, logbook, calendar, weather and seasonal notes, core CSV export and the Asian Hornet Centre.",
                 "price": "0",
                 "priceCurrency": "GBP",
                 "url": "https://beezknees-members.netlify.app/register",
@@ -389,7 +459,7 @@
               {
                 "@type": "Offer",
                 "name": "HiveTag Premium Plan",
-                "description": "HiveTag Premium at £4.99 per month includes everything in Free with unlimited apiaries and hives, structured Feeding, Queen Records, Hive Health, Colony Health Check, seasonal guides, printable veterinary medicine register, reports, Excel exports, finance tools and optional NFC hive tags.",
+                "description": "Premium: £4.99 per month, everything in Free plus unlimited apiaries and hives, Queen Records, Feeding, Hive Health, Colony Health Check, seasonal guides, reporting, finance and optional NFC.",
                 "price": "4.99",
                 "priceCurrency": "GBP",
                 "url": "https://beezknees-members.netlify.app/register",
@@ -411,44 +481,21 @@
             "isPartOf": {
               "@id": "https://beezknees.co.uk/hivetag-app#webpage"
             },
-            "mainEntity": [{
+            "mainEntity": [
+              {
                 "@type": "Question",
-                "name": "Can I keep veterinary medicine and Varroa treatment records for free?",
+                "name": "Is HiveTag a free beekeeping app?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Free and Premium members can record Varroa observations, medicine purchases, treatments, planned removal and completion dates and unused-medicine disposal. Calendar events and overdue warnings help track treatments. Premium adds a dedicated printable Veterinary Medicine register that can be saved as a PDF. HiveTag does not prescribe medicines or calculate treatment durations."
+                  "text": "Yes. HiveTag Free includes one active apiary, up to two active hives and unlimited hive inspections, plus veterinary medicine records, tasks, logbook, weather and seasonal notes. No credit card is required. Premium costs £4.99 per month and adds unlimited apiaries and hives and advanced tools."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Does HiveTag need an internet connection?",
+                "name": "Does HiveTag work on phones, tablets and computers?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. HiveTag runs in a modern web browser on a phone, tablet or computer. Normal hive inspections and core record keeping require an internet connection."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How much does HiveTag Premium cost?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "HiveTag Premium costs £4.99 per month. The Free plan requires no credit card and can be used for as long as it suits you. There is no annual Premium subscription option currently advertised."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is the HiveTag Asian Hornet Centre free?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. The Asian Hornet Centre is available to both Free and Premium HiveTag users. It includes identification guidance, lookalike comparisons, observations, photographs and links to official reporting information. Saving an observation in HiveTag does not itself submit an official Asian Hornet report."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do I need any special hardware to use HiveTag?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. HiveTag runs in a web browser on most modern phones, tablets and laptops. Optional NFC hive tags are available on the Premium plan."
+                  "text": "Yes. HiveTag is a web app, so you can sign in using a modern web browser on different devices. Normal hive inspections and core record keeping require an internet connection."
                 }
               },
               {
@@ -456,47 +503,31 @@
                 "name": "Is HiveTag suitable for beginner beekeepers?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. HiveTag is designed to make hive record keeping straightforward for beginners as well as more experienced beekeepers. The Free plan lets you start with one apiary and two hives, record inspections and manage tasks without needing specialist equipment or a paid subscription."
+                  "text": "Yes. You can start with a single hive and add inspections and follow-up tasks as you build experience. The Free plan includes the core record-keeping tools and does not require specialist equipment."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Does HiveTag include a bee disease checker?",
+                "name": "Do I need NFC tags to use HiveTag?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. HiveTag Premium includes a guided Colony Health Check that helps you record common symptoms and observations. It is not a diagnosis tool or a replacement for official bee-health advice."
+                  "text": "No. You can select apiaries and hives manually on both plans. NFC identification is optional on Premium and requires a compatible device and separately purchased tags."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can HiveTag keep queen records and queen histories?",
+                "name": "Can I keep veterinary medicine and Varroa treatment records for free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Premium Queen Records include queen histories, introductions, splits, transfers, requeening, queenless colony plans, home-reared queen progress, swarm records and colony unions, with historical inspection context and Calendar events."
+                  "text": "Yes. Both plans support Varroa observations, medicine purchases, treatments, planned removal and completion dates, and unused-medicine disposal. Premium adds a dedicated printable veterinary medicine register. HiveTag does not prescribe treatment products or doses."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can HiveTag keep feeding records?",
+                "name": "Can I export my beekeeping records?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. HiveTag Premium includes structured Feeding records for sugar syrup, prepared syrup, fondant, pollen or protein feeds, frames of stores and other colony feeds. You can record one, several or all hives, use different quantities where required, optionally link Feeding to inspections and review the history later."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does HiveTag help me monitor colony health?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "HiveTag Premium includes Hive Health, which uses your recorded inspection information to show explainable health scores, trends, risks and recommended actions over time. It supports beekeeper decision making and does not replace diagnosis or professional advice."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does HiveTag include seasonal beekeeping guidance?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Both Free and Premium include Seasonal Beekeeper Notes and weather tools. Premium also includes the separate Year in the Apiary guide with monthly UK priorities, risks, infographic guides and one-click task creation."
+                  "text": "Yes. Both plans can export core account and hive records as CSV files in a ZIP from Settings. This is not a complete backup of every module or photograph. Premium also includes filtered CSV exports, Excel workbooks, printable reports and the medicine register."
                 }
               },
               {
@@ -504,63 +535,15 @@
                 "name": "Will HiveTag work outside South Wales?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Although it was built by a beekeeper in South Wales, HiveTag is designed for hobby and small-scale beekeepers anywhere in the UK."
+                  "text": "Yes. HiveTag was developed in South Wales but is designed for hobby and small-scale beekeepers throughout the UK."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Is my data tied to one device?",
+                "name": "Can I upgrade or cancel Premium later?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. You can log in from any device with a browser and internet connection, so you can check hive notes at home or in the apiary."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I upgrade later?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. You can stay on the Free plan for as long as you like and upgrade securely through Stripe later if your beekeeping grows."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I stop using HiveTag if it's not for me?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Of course. You can export or copy your key records at any time and cancel a paid plan if you decide it's not right for the way you keep bees."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I manage more than one apiary and multiple hives in HiveTag?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. The Free plan lets you manage 1 active apiary and up to 2 active hives. HiveTag Premium removes these limits, allowing you to manage unlimited apiaries and hives from the same account."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I export my HiveTag records?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Both plans can export core account and hive records as CSV files in a ZIP from Settings. This is not a complete backup of every module or photograph. Premium adds printable reports, filtered CSV exports, Excel workbooks and the dedicated Veterinary Medicine Print / PDF register."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can HiveTag replace paper hive inspection sheets?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. HiveTag is designed as a digital alternative to paper hive inspection sheets, notebooks and spreadsheets. You can keep inspections, hive histories, apiaries, tasks and other colony records together so previous information is easier to find and compare."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is the difference between HiveTag Free and Premium?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "HiveTag Free includes 1 active apiary, up to 2 active hives, unlimited inspections, Veterinary Medicines records, tasks, logbook, weather and seasonal notes, calendar, core CSV export and the Asian Hornet Centre. Premium (£4.99 per month) removes the apiary and hive limits and adds structured Feeding, Queen Records, Hive Health, Colony Health Check, the Year in the Apiary guide, reports, a printable veterinary medicine register, finance tools and optional NFC tags."
+                  "text": "Yes. You can remain on the Free plan while it suits you, upgrade securely through Stripe from inside HiveTag and cancel a paid plan later. There is no annual Premium plan currently advertised."
                 }
               }
             ]
@@ -598,7 +581,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
-          <li><span aria-current="page">HiveTag</span></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app" aria-current="page">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
               Members Area
@@ -609,53 +628,67 @@
     </header>
     <section class="hero hero--article hero--month" aria-label="HiveTag app banner">
       <div class="hero-image">
-        <img src="images/hivetag.webp" alt="HiveTag is a UK-focused web app designed to replace paper hive inspection sheets, notebooks and scattered spreadsheets by bringing apiaries, hives, inspections, tasks and logbook records into one place." width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
+        <img src="images/hivetag.webp" alt="Beekeeper using a phone beside beehives in an apiary." width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-inner">
         <div class="hero-card hero-card--compact">
-          <span class="hero-kicker">BeezKnees members area</span>
-          <h1 class="hero-title">HiveTag: a UK beekeeping app for hive inspections, apiary records and tasks</h1>
+          <span class="hero-kicker">BeezKnees · HiveTag</span>
+          <h1 class="hero-title">HiveTag: the UK beekeeping app for hive inspection records</h1>
           <p class="hero-intro">
-            Keep your hive inspections, apiary records and tasks organised in one place — at home or in the apiary.
+            Record hive inspections, organise your apiaries and keep track of treatments and tasks. Start free with one active apiary, up to two active hives and unlimited inspections.
           </p>
           <div class="hero-actions">
             <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary" title="Try HiveTag free">
               <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
-              Try HiveTag – Free
+              Start HiveTag Free
             </a>
+            <a href="#pricing" class="btn btn-secondary">Compare Free &amp; Premium</a>
           </div>
         </div>
       </div>
     </section>
-    <main id="main-content" class="page-wrap">
+    <main id="main-content" class="page-wrap hivetag-landing">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span aria-current="page">HiveTag</span>
+      </nav>
 
-
-
-      <!-- Detailed HiveTag introduction moved out of the hero to improve readability. -->
       <section class="content-card" id="hivetag-overview">
-        <h2>About HiveTag – A UK Beekeeping Records App</h2>
-        <p>
-          HiveTag is a UK beekeeping records app built by a beekeeper for beekeepers. Replace paper inspection sheets and scattered notebooks with organised hive histories, veterinary medicine records, tasks and seasonal guidance. Premium adds advanced colony health, queen management, feeding and finance tools.
-        </p>
-        <p>
-          HiveTag works fully without NFC for simple digital record-keeping. If you choose to upgrade to the
-          <strong>Premium</strong> plan, you can also use optional NFC hive tags to tap a hive and open its record
-          instantly — ideal for busy apiary days and wet gloves. NFC features require a compatible device and separately
-          purchased tags.
-        </p>
-        <p>
-          <strong>Free Members Area access (1 apiary &amp; 2 hives)</strong> &bull;
-          Works on phone, tablet &amp; desktop &bull; UK-focused and beekeeper-built.
-        </p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Included in the Free plan</h3>
-            <p>Apiaries &bull; Hives &bull; Inspections &bull; Veterinary Medicines &bull; Tasks &bull; Logbook &bull; Weather and seasonal notes &bull; Asian Hornet Centre</p>
+        <h2>Digital beekeeping records, made for UK beekeepers</h2>
+        <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
+        <p>HiveTag is beekeeping software built by a beekeeper in South Wales for beginners, hobby and small-scale beekeepers. Replace scattered paper inspection sheets and spreadsheets with a record of each colony, its previous inspections and the jobs that need doing next.</p>
+        <p>Use HiveTag in a web browser on your phone, tablet or computer. Normal record keeping needs an internet connection. The Free plan does not require a credit card or specialist equipment; optional NFC hive tags and advanced management tools are available on Premium.</p>
+        <nav class="ht-jump" aria-label="Explore HiveTag">
+          <a href="#hive-inspections">See the app</a>
+          <a href="#features">All features</a>
+          <a href="#pricing">Free &amp; Premium</a>
+          <a href="#hivetag-reviews">Reviews</a>
+          <a href="#faq">FAQs</a>
+        </nav>
+      </section>
+
+      <section class="content-card" id="hive-inspections">
+        <div class="ht-feature-row ht-feature-row--phone">
+          <div class="ht-feature-copy">
+            <span class="ht-plan-label">Included in Free</span>
+            <h2>Record hive inspections and organise your apiaries</h2>
+            <p>Use HiveTag as your hive inspection app to record what you actually see at each visit and review earlier records before you open a colony again.</p>
+            <ul>
+              <li>Record queen evidence, brood pattern, food stores, temperament, Varroa observations, photographs and notes.</li>
+              <li>Add optional brood and stores frame counts to follow changes over time.</li>
+              <li>Keep inspections linked to the correct hive and apiary, with searchable histories and archive options.</li>
+              <li>Create tasks and logbook entries for an individual hive or all hives in an apiary, and review jobs in the Calendar.</li>
+            </ul>
+            <p>Learn how to <a href="/hivetag-hive-inspections" class="ht-feature-link">keep digital hive inspection records</a> and use <a href="/hivetag-apiary-management" class="ht-feature-link">HiveTag apiary and hive management</a>, including Premium map markers.</p>
+            <p>New to inspections? Use the BeezKnees <a href="/step-by-step-inspections">step-by-step hive inspection guide</a> alongside your records.</p>
           </div>
-          <div class="mini-card">
-            <h3>Premium features</h3>
-            <p>Structured Feeding &bull; Queen Records &bull; Hive Health &bull; Colony Health Check &bull; Veterinary Medicines PDF register &bull; Seasonal guides &bull; Reports &bull; Finance tools &bull; NFC tags</p>
+          <figure class="ht-device-figure">
+          <div class="hivetag-device hivetag-device--phone">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-inspection-mobile.webp" alt="HiveTag hive inspection record on a phone showing queen evidence, brood, stores, notes and photographs." width="457" height="875" loading="lazy" decoding="async">
+            </div>
           </div>
+          <figcaption>Example of an individual hive inspection record.</figcaption>
+        </figure>
         </div>
       </section>
 
@@ -745,495 +778,139 @@
 
       <script src="js/hivetag-reviews.js" defer></script>
 
-      <section class="content-card">
-        <h2>Why Use a Beekeeping App?</h2>
-        <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
-        <p>Many beekeepers start with notebooks, paper inspection sheets or spreadsheets. These can work well at first, but become difficult to manage as colonies, apiaries and inspection records grow.</p>
-        <p>A dedicated <strong>beekeeping app</strong> allows you to keep all hive records in one place, including inspections, apiaries, hive histories, queen records, tasks, treatments, feeding records and seasonal notes.</p>
-        <p>HiveTag was built specifically as a <strong>UK beekeeping records app</strong>, helping hobby and small-scale beekeepers move from paper records to simple digital record keeping.</p>
-        <p>Whether you are looking for a <strong>hive inspection app</strong>, <strong>apiary management software</strong>, a <strong>beekeeping logbook app</strong> or a better way to organise colony records, HiveTag brings everything together in one place.</p>
-      </section>
-      <section class="content-card">
-        <h2>Tired of Paper Hive Records?</h2>
-        <p>Many beekeepers start with notebooks, scraps of paper or printed inspection sheets. The problem is that records become difficult to find when you need them most.</p>
-        <p>HiveTag keeps inspections, hive histories, apiaries, tasks and seasonal records together so you can quickly see what happened last week, last month or last season.</p>
-        <p>No more trying to remember whether a colony was queenless, when it was fed, when treatment was applied or which hive needed a follow-up inspection.</p>
-      </section>
-      <section class="content-card">
-        <h2>Why Beekeepers Are Moving From Paper Records to Digital Hive Records</h2>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Paper Notebook</h3>
-            <p><strong>Good:</strong> Simple and familiar.</p>
-            <p><strong>Limitation:</strong> Finding old inspections, queen history and treatment records can become difficult as records grow.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Inspection Sheets</h3>
-            <p><strong>Good:</strong> Structured inspections and easy to print.</p>
-            <p><strong>Limitation:</strong> Sheets can become separated, damaged or difficult to compare across multiple hives.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Spreadsheet</h3>
-            <p><strong>Good:</strong> Useful for data and calculations.</p>
-            <p><strong>Limitation:</strong> Often awkward to use during hive inspections and difficult to access in the apiary.</p>
-          </div>
-          <div class="mini-card">
-            <h3>HiveTag</h3>
-            <p><strong>Good:</strong> Keeps apiaries, hives, inspections, queen histories, tasks, seasonal guidance and colony health records together in one place.</p>
-            <p><strong>Benefit:</strong> Quickly see what happened last week, last month or last season without searching through paperwork.</p>
-          </div>
+      <section class="content-card" id="features">
+        <h2>More ways to manage your beekeeping records</h2>
+        <p>Choose a HiveTag feature to see how it works, what you can record and whether it is included in Free or Premium.</p>
+        <div class="ht-feature-grid">
+          <article class="mini-card" id="veterinary-medicines">
+            <span class="ht-plan-label">Free + Premium</span>
+            <h3>Veterinary medicines and treatments</h3>
+            <p>Record medicine purchases, administration, planned removal, completion and unused-medicine disposal. Premium adds a printable register.</p>
+            <a class="ht-feature-link" href="/hivetag-veterinary-medicines">Veterinary medicine records →</a>
+          </article>
+          <article class="mini-card" id="queen-records">
+            <span class="ht-plan-label ht-plan-label--premium">Premium</span>
+            <h3>Queen records and colony lifecycle</h3>
+            <p>Follow queen histories, introductions, splits, swarms, colony unions and queenless colony plans while preserving past inspection evidence.</p>
+            <a class="ht-feature-link" href="/hivetag-queen-records">Queen management →</a>
+          </article>
+          <article class="mini-card" id="feeding-records">
+            <span class="ht-plan-label ht-plan-label--premium">Premium</span>
+            <h3>Feeding records</h3>
+            <p>Record feed actually given to one or several colonies, review feeding history, link records to inspections and use the syrup recipe helper.</p>
+            <a class="ht-feature-link" href="/hivetag-feeding-records">Bee feeding records →</a>
+          </article>
+          <article class="mini-card" id="reports">
+            <span class="ht-plan-label ht-plan-label--premium">Premium</span>
+            <h3>Reports and printing</h3>
+            <p>Review filtered records for an apiary or hive, prepare printable reports and export selected data to CSV or Excel. Core CSV export is free.</p>
+            <a class="ht-feature-link" href="/hivetag-reports">Beekeeping reports and exports →</a>
+          </article>
+          <article class="mini-card" id="inventory-finance">
+            <span class="ht-plan-label ht-plan-label--premium">Premium</span>
+            <h3>Inventory, expenses and honey sales</h3>
+            <p>Keep track of equipment and stock, log sales and expenses, and review profit and loss.</p>
+            <a class="ht-feature-link" href="/hivetag-inventory-finance">Beekeeping inventory and finance →</a>
+          </article>
+          <article class="mini-card" id="nfc-tags">
+            <span class="ht-plan-label ht-plan-label--premium">Premium · Optional</span>
+            <h3>NFC hive tags</h3>
+            <p>Use a compatible device to identify a tagged hive and open its records. HiveTag also works without tags or specialist hardware.</p>
+            <a class="ht-feature-link" href="/hivetag-nfc-tags">NFC hive identification →</a>
+          </article>
         </div>
+        <p class="muted-note">HiveTag helps with record keeping and inspection support. It does not prescribe medicines or decide treatment durations or withdrawal periods. See the BeezKnees <a href="/veterinary-medicine-records" class="ht-inline-link">veterinary medicine records guide</a> and <a href="/varroa-treatment-calendar-uk" class="ht-inline-link">UK Varroa treatment calendar</a> for related guidance.</p>
       </section>
-      <section class="content-card">
-        <h2>Beekeeping Software Designed for UK Beekeepers</h2>
-        <p>HiveTag is more than a simple hive record book. It is a UK-focused <strong>beekeeping software platform</strong> designed to help hobby and small-scale beekeepers manage apiaries, hives, inspections, tasks and seasonal records from one place.</p>
-        <p>Many beekeepers begin with notebooks or spreadsheets, but as colonies grow it becomes increasingly difficult to track inspections, feeding, treatments, queen history and colony performance. HiveTag provides a structured <strong>apiary management software</strong> solution that keeps routine hive records, continuing queen histories and colony health information organised and accessible.</p>
-        <p>Whether you manage a single colony in your garden or multiple apiaries across different locations, HiveTag helps you maintain accurate records, monitor colony progress and plan future beekeeping activities.</p>
-        <p>It also works alongside the wider BeezKnees guidance library, including the <a href="/year-in-the-apiary">Year in the Apiary</a>, <a href="/step-by-step-inspections">Step-by-Step Hive Inspections</a>, <a href="/bee-diseases">Bee Health</a>, <a href="/varroa-treatment-calendar-uk">UK Varroa Treatment Calendar</a> and <a href="/hive-problems">Hive Problems</a> guides.</p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Apiary Management</h3>
-            <p>Keep records organised by apiary and hive. Premium supports unlimited apiaries and hives.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Hive Records</h3>
-            <p>Track colony history, inspections, queen status, feeding and treatments.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Task Management</h3>
-            <p>Create dated tasks and reminders for a single hive or all hives in an apiary.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Digital Beekeeping Logbook</h3>
-            <p>Keep general observations and notes for individual hives or all hives within an apiary. Review them alongside your colony history.</p>
-          </div>
-        </div>
-      </section>
-      <section class="content-card">
-        <h2>What HiveTag helps you do</h2>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Keep better hive records</h3>
-            <p>Log inspections with queen evidence, brood pattern, food stores, temperament, Varroa observations, disease signs, photographs and notes. Optionally record approximate brood and stores frame counts to compare changes over time. Supported photo uploads are automatically optimised to reduce file sizes.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Stay organised by apiary</h3>
-            <p>Plan jobs for individual hives or all hives in an apiary. Individual-hive tasks can also be linked to a related inspection.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Keep complete Queen Records</h3>
-            <p>Premium users can follow queen histories, introductions, splits, transfers, requeening, queenless colony plans, swarms and colony unions.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Follow colony health over time</h3>
-            <p>Premium Hive Health brings together explainable health scores, trends, risks and recommended actions so changes are easier to spot between inspections.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Keep a clear feeding history</h3>
-            <p>Premium users can record syrup, fondant, pollen or protein feeds and other colony feeding, including different amounts for individual hives and optional links to inspections.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Track costs and stock</h3>
-            <p>Premium users can record inventory, sales and expenses so they can see what their beekeeping is really costing or earning over the season.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Use the Colony Health Check</h3>
-            <p>Premium includes a Colony Health Check to guide what you record during inspections. It supports note-taking and follow-up, but it is not a diagnosis tool.</p>
-          </div>
-        </div>
-      </section>
-      <section class="content-card" id="veterinary-medicines">
-        <h2>Veterinary Medicines and Varroa Treatment Records – Included Free</h2>
-        <p>Keep your <strong>beekeeping veterinary medicine records</strong> alongside your hive histories. HiveTag includes a dedicated Veterinary Medicines area on both Free and Premium, so you can record medicine purchases, treatments and unused-medicine disposal without a paid subscription.</p>
-        <p>Record Varroa observations during inspections and track veterinary treatments separately, including treatments that remain in the hive and need to be removed or completed at a later date.</p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Medicine purchase records</h3>
-            <p>Record the product, supplier, purchase date, batch number, quantity and optional expiry and invoice details. Keep record-holder details associated with the relevant records.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Treatment records for one or more hives</h3>
-            <p>Record the administration date, method, quantity used in each hive, administrator and applicable withdrawal information. Review treatments alongside linked inspection history.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Planned removal and overdue warnings</h3>
-            <p>Record your planned treatment removal or completion dates. Calendar events and Dashboard summaries help you keep track of active and overdue treatments until you record completion.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Unused medicine disposal</h3>
-            <p>Record dates, quantities and methods of disposal for unused medicines separately from completed hive treatments.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Veterinary Medicines Dashboard</h3>
-            <p>See medicine purchases, active treatments and overdue treatments at a glance. Filter treatment counts by apiary or hive.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Print or save a medicine register with Premium</h3>
-            <p>Premium includes a dedicated printable Veterinary Medicine register, which can be saved as a PDF for your own records. Core medicine record keeping remains free.</p>
-          </div>
-        </div>
-        <p class="muted-note">HiveTag is a record-keeping tool, not a prescribing service. It does not choose medicines, calculate doses, treatment durations or withdrawal periods, or decide when to remove treatment products. Follow the authorised product instructions and retain the records you are required to keep. See our <a href="/veterinary-medicine-records">Veterinary Medicine Records</a> and <a href="/varroa-management">Varroa Management</a> guides.</p>
-      </section>
-      <section class="content-card" id="asian-hornet-centre">
-        <h2>Asian Hornet Identification and Reporting Tools – Included Free</h2>
-        <p>
-          HiveTag includes an <strong>Asian Hornet Centre</strong> for all users on both the
-          <strong>Free and Premium plans</strong>. It is designed to help UK beekeepers identify
-          the <strong>Yellow-legged Asian Hornet (<em>Vespa velutina</em>)</strong>, compare
-          commonly confused species and keep a record of suspected sightings.
-        </p>
-        <p>
-          If you see something suspicious, you can create an observation, add photographs,
-          review identification features and compare the insect with common lookalikes.
-          HiveTag also reminds you when a suspected sighting still needs to be reported
-          through the official reporting service.
-        </p>
-        <p>
-          Observations saved in HiveTag are private records and
-          <strong>do not themselves constitute an official Asian Hornet report</strong>.
-          Suspected sightings should still be submitted through the official UK reporting
-          channels.
-        </p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Identify Asian Hornets</h3>
-            <p>Review the main identification features of the Yellow-legged Asian Hornet and use clear visual guidance while examining a suspected sighting.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Compare Common Lookalikes</h3>
-            <p>Compare Asian Hornets with insects that are commonly mistaken for them, including the European Hornet, common wasp, giant woodwasp and hornet-mimic hoverfly.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Record Your Observations</h3>
-            <p>Keep suspected sightings together in My Observations so photographs and observation details can be reviewed again when needed.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Official Reporting Reminder</h3>
-            <p>HiveTag clearly shows when a suspected Asian Hornet observation still needs to be submitted through the official reporting service.</p>
-          </div>
-        </div>
-        <div class="grid">
-          <figure>
-            <img src="images/hivetag-asian-hornet-observation.webp" alt="HiveTag Asian Hornet observation screen showing a possible Asian Hornet sighting, reporting reminder and photograph options" class="hivetag-phone-shot" width="414" height="887" loading="lazy" decoding="async">
-            <figcaption>
-              Record suspected sightings, photographs and whether official reporting is still required.
-            </figcaption>
-          </figure>
 
-          <figure>
-            <img src="images/hivetag-asian-hornet-identification.webp" alt="HiveTag Asian Hornet identification screen comparing an Asian Hornet with a European Hornet" class="hivetag-phone-shot" width="434" height="883" loading="lazy" decoding="async">
-            <figcaption>
-              Compare the Yellow-legged Asian Hornet with commonly confused native insects.
-            </figcaption>
-          </figure>
-        </div>
-        <p class="muted-note">
-          For detailed identification, safety advice and official reporting information, see our
-          <a href="/asian-hornet-uk">Asian Hornet UK identification and reporting guide</a>.
-          Do not disturb a suspected nest or attempt nest removal yourself.
-        </p>
-      </section>
-      <section class="content-card" id="queen-records">
-        <h2>Keep Complete Queen Records and Queen Histories</h2>
-        <p>
-          Queen information can become difficult to follow when colonies are split, requeened or moved between hives. HiveTag Premium includes dedicated <strong>Queen Records</strong> so the story of each queen does not disappear into old inspection notes.
-        </p>
-        <p>
-          Record introductions, splits, transfers, requeening, swarm events and colony unions, and manage queenless colonies through the replacement process. Dated queen events and historical inspection context help preserve the story of each colony even when records are entered later.
-        </p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Build a continuing queen history</h3>
-            <p>Keep previous and current queen information together instead of relying on scattered notebook entries or individual inspection notes.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Record important queen events</h3>
-            <p>Log introductions, queen status changes, requeening and other key events so you can see when and why the colony changed.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Follow splits and transfers</h3>
-            <p>When a queen moves with a split or is transferred to another hive, the history can follow the queen while the original colony record remains historically accurate.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Review before opening the hive</h3>
-            <p>Check the queen record alongside recent colony information before an inspection so you know what you are expecting to find.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Manage queenless colonies and home-reared queens</h3>
-            <p>Record queen-cell types, replacement plans and follow-up dates, then track progress from queen emergence and mating through to eggs and confirmation of a laying queen.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Record swarms and colony unions</h3>
-            <p>Record lost or recovered swarms, transfer recovered queens where appropriate and retain the relevant queen histories when combining two colonies.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Preserve historical queen evidence</h3>
-            <p>Establish existing queens retrospectively, record unknown or estimated queen years and keep earlier inspection snapshots separate from later queen changes.</p>
-          </div>
-          <div class="mini-card">
-            <h3>See queen events in the Calendar</h3>
-            <p>Review dated queen lifecycle events and active-process follow-up dates, with links back to the relevant Queen Records.</p>
-          </div>
-        </div>
-        <p class="muted-note">
-          Looking for practical queen guidance as well as digital records? See the <a href="/swarm-queen">Swarm &amp; Queen Guides</a> and <a href="/queen-timeline">Queen Bee Development Timeline</a>.
-        </p>
-        <!-- Add the supplied Queen Records mobile screenshot here when available. -->
-      </section>
-      <section class="content-card" id="hive-health">
-        <h2>See Colony Health Trends with Hive Health</h2>
-        <p>
-          A single inspection only shows what you saw on one day. <strong>Hive Health</strong> is designed to help Premium users look across their recorded colony information and see how the picture is changing over time.
-        </p>
-        <p>
-          HiveTag presents explainable health scores, trends, risks and recommended actions, together with a dashboard overview and colony timeline. The aim is to make your own records easier to interpret and help you decide what deserves attention at the next inspection.
-        </p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Explainable health scores</h3>
-            <p>See a health view based on the information you record, with supporting detail rather than an unexplained number on its own.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Track trends between inspections</h3>
-            <p>Review how colony indicators are moving over time instead of relying only on the most recent inspection.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Prioritise risks and actions</h3>
-            <p>Use highlighted risks and recommended follow-up actions to help plan what needs attention next.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Keep the colony timeline in view</h3>
-            <p>Bring recent health information and colony events together so changes have useful context.</p>
-          </div>
-        </div>
-        <p class="muted-note">
-          Hive Health supports record keeping and beekeeper decision making; it is not a diagnosis service. For practical health information, use the <a href="/bee-diseases">Bee Health</a> and <a href="/varroa-management">Varroa Management</a> guides.
-        </p>
-        <!-- Add the supplied Hive Health mobile screenshot here when available. -->
-      </section>
-      <section class="content-card" id="feeding-records">
-        <h2>Keep Structured Feeding Records with HiveTag Premium</h2>
-        <p>
-          Feeding can be easy to forget once several colonies and apiaries are involved. HiveTag Premium includes dedicated <strong>Feeding records</strong> so you can record what each colony was actually given rather than relying on scattered inspection notes or general logbook entries.
-        </p>
-        <p>
-          Record homemade sugar syrup, prepared or invert syrup, fondant or bee candy, pollen and protein feeds, frames of stores, dry sugar and other feeds. Feeding can be recorded for one hive, several selected hives or all active hives in an apiary, with the same quantity for each colony or different quantities where required.
-        </p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Record what each hive actually receives</h3>
-            <p>Select one, several or all hives and record quantities individually where colonies receive different amounts.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Use the sugar syrup recipe helper</h3>
-            <p>Choose Thin, Medium, Thick or Custom syrup and use the built-in recipe helper to calculate the approximate water required for the amount of sugar being prepared.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Link feeding to inspections</h3>
-            <p>Feeding can optionally be linked to the inspection that led to the decision to feed. Feeding carried out separately is still retained as its own colony record.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Review feeding history</h3>
-            <p>See recent Feeding on the Dashboard, review the full feeding history by apiary or hive, edit mistakes later and include Feeding in printable reports, CSV exports and the complete Excel report.</p>
-          </div>
-        </div>
-        <p class="muted-note">
-          HiveTag provides practical feeding guidance inside the app, but the beekeeper remains responsible for deciding whether and when a colony needs feeding based on stores, season, weather and colony condition.
-        </p>
-      </section>
       <section class="content-card" id="weather-seasonal-notes">
-        <h2>Weather and Seasonal Beekeeper Notes – Included Free</h2>
-        <p>Plan your apiary visits using local weather forecasts and season-aware beekeeping guidance. Both Free and Premium members can use the Weather page and optional Dashboard weather information to review conditions and practical seasonal priorities.</p>
-        <div class="grid">
-          <div class="mini-card">
-            <h3>Local weather forecasts</h3>
-            <p>Review forecast conditions for your apiary to help decide when a visit or inspection may be appropriate.</p>
+        <div class="ht-feature-row">
+          <div class="ht-feature-copy">
+            <h2>Plan apiary visits with weather and seasonal guidance</h2>
+            <span class="ht-plan-label">Weather and notes included in Free</span>
+            <p>Review local forecasts and Seasonal Beekeeper Notes for your default apiary to help plan visits, identify seasonal priorities and organise follow-up jobs.</p>
+            <h3 id="seasonal-guide">Year in the Apiary — Premium</h3>
+            <p>Explore monthly visual guides, seasonal risks and practical checklists, with the option to turn relevant actions into tasks.</p>
+            <p><a class="ht-feature-link" href="/hivetag-weather-seasonal-guidance">Explore HiveTag weather and seasonal guidance →</a></p>
+            <p class="muted-note">Use forecasts and guidance alongside the conditions you actually observe at your apiary.</p>
           </div>
-          <div class="mini-card">
-            <h3>Seasonal priorities and practical jobs</h3>
-            <p>Review UK seasonal advice, including colony stores, equipment preparation, monitoring and non-prescriptive Varroa treatment planning cues.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Plan follow-up actions</h3>
-            <p>Use the forecast and seasonal guidance alongside your inspection records and tasks, adapting your plans to actual conditions at the apiary.</p>
-          </div>
-          <div class="mini-card">
-            <h3>More detailed guidance with Premium</h3>
-            <p>The separate Year in the Apiary guide adds monthly infographic guides and actions that can be turned directly into tasks.</p>
-          </div>
-        </div>
-        <p class="muted-note">Weather forecasts and seasonal notes are guidance, not a guarantee of suitable inspection or treatment conditions. Check local conditions and relevant product instructions.</p>
-      </section>
-      <section class="content-card" id="seasonal-guide">
-        <h2>Year in the Apiary Seasonal Guide – Premium</h2>
-        <p>
-          Premium members have a built-in <strong>Year in the Apiary seasonal guide</strong>, giving month-by-month beekeeping guidance, practical checklists and full visual infographic guides inside HiveTag.
-        </p>
-        <div class="grid">
-          <div class="app-step-list">
-            <div class="mini-card">
-              <h3>Know what to do each month</h3>
-              <p>
-                Open the Seasonal Guide, choose the current month and see the key jobs, risks and priorities for UK beekeeping.
-              </p>
-            </div>
-            <div class="mini-card">
-              <h3>Turn guidance into tasks</h3>
-              <p>
-                Seasonal actions can be turned into HiveTag tasks with one click, then linked to an apiary, hive or all hives.
-              </p>
-            </div>
-            <div class="mini-card">
-              <h3>Use full visual guides</h3>
-              <p>
-                Each month includes a branded infographic guide so Premium users can quickly review the season before planning their next apiary visit.
-              </p>
+          <figure class="ht-device-figure">
+          <div class="hivetag-device hivetag-device--desktop">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-seasonal-notes.webp" alt="HiveTag five-day weather forecast and seasonal beekeeper notes with monthly priorities and practical apiary jobs." width="1052" height="621" loading="lazy" decoding="async">
             </div>
           </div>
-          <figure>
-            <img src="images/hivetag-seasonal-guide-premium.png" alt="HiveTag Premium Year in the Apiary seasonal guide showing monthly beekeeping tasks, risks and one-click task creation" width="1536" height="1536" loading="lazy" decoding="async">
-            <figcaption>
-              HiveTag Premium includes the Year in the Apiary seasonal guide with monthly actions and task creation.
-            </figcaption>
-          </figure>
+          <figcaption>Local forecast and seasonal notes on a desktop.</figcaption>
+        </figure>
         </div>
       </section>
-      <section class="content-card">
-        <h2>Built around the way you actually work in the apiary</h2>
-        <p class="muted-note">
-          HiveTag focuses on a few things done well rather than endless menus and settings. It is meant to support the way real beekeepers work in the field.
-        </p>
-        <div class="grid">
-          <article class="feature-card">
-            <img src="images/site_inspection.webp" alt="Hive inspection screen in the HiveTag app showing record-keeping for a colony" width="1050" height="548" loading="lazy" decoding="async">
-            <div class="feature-card-content">
-              <h3>Stay organised at each hive</h3>
-              <p>
-                Record brood, stores, queen evidence, Varroa observations and actions taken. Add photographs and review previous visits to each hive.
-              </p>
+
+      <section class="content-card" id="hive-health">
+        <div class="ht-feature-row">
+          <div class="ht-feature-copy">
+            <span class="ht-plan-label ht-plan-label--premium">Premium</span>
+            <h2>Understand your colony records with Hive Health</h2>
+            <p>Review the latest inspection-based assessment, see how the health score was calculated and compare previous inspections over time. The Colony Health Check also helps you record relevant signs and observations.</p>
+            <p>Use the findings, priority items and suggested follow-up actions as an aid to your own inspection routine.</p>
+            <p><a class="ht-feature-link" href="/hivetag-hive-health">Explore Hive Health and the Colony Health Check →</a></p>
+            <p class="muted-note">These tools provide educational decision support, not a disease diagnosis or a substitute for physical inspections, official bee-health guidance or professional advice.</p>
+          </div>
+          <figure class="ht-device-figure">
+          <div class="hivetag-device hivetag-device--tablet">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-health-score.webp" alt="HiveTag Hive Health score breakdown showing positive inspection findings, information-only observations and suggested actions." width="940" height="687" loading="lazy" decoding="async">
             </div>
-          </article>
-          <article class="feature-card">
-            <img src="images/Logbook_entries.webp" alt="HiveTag logbook or apiary records screen showing linked hive and apiary information" width="1600" height="813" loading="lazy" decoding="async">
-            <div class="feature-card-content">
-              <h3>Know what needs doing – and where</h3>
-              <p>
-                Link tasks to individual hives or all hives in an apiary, and review follow-up jobs in your Calendar.
-              </p>
-            </div>
-          </article>
-          <article class="feature-card">
-            <img src="images/inventory.webp" alt="HiveTag inventory screen showing beekeeping equipment and stock records" width="1600" height="813" loading="lazy" decoding="async">
-            <div class="feature-card-content">
-              <h3>Keep on top of costs</h3>
-              <p>
-                Premium users can track inventory items, expenses and sales so they can see what their beekeeping is really costing or earning.
-              </p>
-            </div>
-          </article>
-          <article class="feature-card">
-            <img src="images/mobile_health.webp" alt="HiveTag Colony Health Check screen for recording bee health observations" width="1574" height="912" loading="lazy" decoding="async">
-            <div class="feature-card-content">
-              <h3>Use Hive Health and Guided Checks</h3>
-              <p>
-                Premium adds Hive Health, the Colony Health Check, siting guides and the step-by-step inspection guide to help you understand recorded trends, capture observations and plan next steps more clearly.
-              </p>
-            </div>
-          </article>
+          </div>
+          <figcaption>An example of the Premium Hive Health score breakdown.</figcaption>
+        </figure>
         </div>
       </section>
-      <section class="content-card">
-        <h2>How HiveTag fits into your season</h2>
-        <p>
-          The app is designed to be simple enough that you will actually use it after a long afternoon in the bees.
-        </p>
-        <div class="app-step-list">
-          <div class="app-step-card">
-            <div class="app-step-number">1</div>
-            <div>
-              <h3>Create your account on the Free plan</h3>
-              <p>Add your email, log in from any device and get started with 1 apiary and 2 hives.</p>
+
+      <section class="content-card" id="asian-hornet-centre">
+        <div class="ht-feature-row ht-feature-row--tablet">
+          <div class="ht-feature-copy">
+            <span class="ht-plan-label">Included in Free</span>
+            <h2>Asian Hornet Centre</h2>
+            <p>Use the identification guide to compare the Yellow-legged Asian Hornet (<em>Vespa velutina</em>) with common lookalikes, record suspected sightings privately and attach photographs. HiveTag provides reminders and links to official reporting information.</p>
+            <p><strong>Saving an observation in HiveTag does not submit an official report.</strong> Follow the official UK reporting route for suspected sightings.</p>
+            <p>See the BeezKnees <a href="/asian-hornet-uk">Asian Hornet identification and reporting guide</a>.</p>
+          </div>
+          <figure class="ht-device-figure">
+          <div class="hivetag-device hivetag-device--tablet">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-asian-hornet-lookalikes.webp" alt="HiveTag Asian Hornet Centre tablet view comparing Asian and European hornets, with side-by-side identification features." width="1052" height="861" loading="lazy" decoding="async">
             </div>
           </div>
-          <div class="app-step-card">
-            <div class="app-step-number">2</div>
-            <div>
-              <h3>Add your apiary and hives</h3>
-              <p>Give each colony a clear home in the app so you know which hive is where and what is happening in it.</p>
-            </div>
-          </div>
-          <div class="app-step-card">
-            <div class="app-step-number">3</div>
-            <div>
-              <h3>Record inspections and jobs</h3>
-              <p>Log inspections, Varroa observations and veterinary treatments, create tasks for jobs that still need doing, and use Premium Feeding to record feed actually given to each colony.</p>
-            </div>
-          </div>
-          <div class="app-step-card">
-            <div class="app-step-number">4</div>
-            <div>
-              <h3>Plan with the Seasonal Guide on Premium</h3>
-              <p>Use the Year in the Apiary guide to see monthly priorities, spot seasonal risks and turn actions into tasks.</p>
-            </div>
-          </div>
-          <div class="app-step-card">
-            <div class="app-step-number">5</div>
-            <div>
-              <h3>Use Feeding, Queen Records, Hive Health, finance and NFC tools on Premium</h3>
-              <p>Premium adds structured Feeding records, continuing Queen Records and Hive Health alongside inventory, sales, expenses, profit-and-loss tools and optional NFC hive tags.</p>
-            </div>
-          </div>
+          <figcaption>Compare Asian Hornets with common lookalikes using the in-app identification guide.</figcaption>
+        </figure>
         </div>
-        <p class="muted-note">
-          HiveTag works perfectly well without any additional hardware. Optional NFC hive tags are available as a Premium feature for faster access at the apiary.
-        </p>
       </section>
-      <section class="content-card">
-        <h2>Looking for a Free Beekeeping App?</h2>
-        <p>
-          If you are looking for a <strong>free beekeeping app</strong>, HiveTag lets you start keeping digital hive records without paying anything upfront. The Free plan includes one active apiary, up to two active hives, unlimited inspection records, Veterinary Medicines record keeping, tasks, logbook entries, weather and seasonal notes, calendar access, core CSV data export and the Asian Hornet Centre.
-        </p>
-        <p>
-          It is designed for new and hobby beekeepers who want a simple alternative to paper inspection sheets and spreadsheets. You can remain on the Free plan for as long as it suits you, then upgrade later if you need unlimited apiaries, structured Feeding records, Queen Records, Hive Health, reports, finance features or optional NFC hive tags.
-        </p>
-      </section>
+
       <section class="content-card" id="pricing">
-        <h2>Free first. Premium when you are ready.</h2>
-        <h3>Choose a plan that fits the way you keep bees</h3>
-        <p class="muted-note">
-          HiveTag is designed so you can start small and grow into more features when you need them – no pressure to upgrade.
-        </p>
+        <h2>HiveTag pricing: Free or Premium?</h2>
+        <p>Start with the core record-keeping tools. Upgrade when you need more apiaries, hives or advanced management features.</p>
         <div class="grid">
           <article class="plan-card">
             <h3>Free Plan</h3>
             <p class="plan-price">£0 per month</p>
-            <p class="muted-note">Perfect for trying HiveTag properly with 1 apiary and 2 hives included.</p>
+            <p class="muted-note">No credit card required. Stay on Free for as long as it suits you.</p>
             <ul class="feature-list">
-              <li>1 active apiary</li>
-              <li>Up to 2 active hives</li>
-              <li>Unlimited inspection records, including Varroa observations and optional brood and stores frame counts</li>
-              <li>Veterinary Medicines purchase, treatment, completion and unused-medicine disposal records</li>
-              <li>Treatment calendar dates, overdue warnings and Dashboard summary</li>
-              <li>Tasks, reminders and logbook entries for individual or all hives within an apiary</li>
+              <li>1 active apiary and up to 2 active hives</li>
+              <li>Unlimited hive inspections, including Varroa observations and photographs</li>
+              <li>Veterinary medicine records, treatment dates, reminders and disposal records</li>
+              <li>Tasks, logbook, Calendar and hive archive</li>
               <li>Local weather forecasts and Seasonal Beekeeper Notes</li>
-              <li>Calendar view, photograph uploads with automatic optimisation for supported formats, and hive archive</li>
-              <li>Core CSV data export from Settings</li>
-              <li>Asian Hornet Centre with identification, lookalike comparisons, observations and reporting guidance</li>
+              <li>Core account and hive CSV export from Settings</li>
+              <li>Asian Hornet Centre</li>
             </ul>
             <div class="hero-actions">
-              <a href="https://beezknees-members.netlify.app/register" class="btn btn-secondary" title="Start on the Free plan">
-                Start on the Free plan
-              </a>
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-secondary">Start the Free plan</a>
             </div>
-            <p class="muted-note">No credit card required.</p>
           </article>
           <article class="plan-card highlight">
             <span class="plan-pill">Most room to grow</span>
             <h3>Premium Plan</h3>
-            <p class="plan-price">£4.99 / month</p>
-            <p class="muted-note">
-              Everything in Free, with no apiary or hive limits, plus advanced colony-management tools, structured Feeding, reports and optional NFC tap-to-log inspections.
-            </p>
+            <p class="plan-price">£4.99 per month</p>
+            <p class="muted-note">Everything in Free, with no apiary or hive limits, plus advanced colony-management tools, structured Feeding, reports and optional NFC tap-to-log inspections.</p>
             <ul class="feature-list">
               <li>Unlimited apiaries and hives</li>
               <li>Structured Feeding records for one, several or all hives, with individual quantities where required</li>
@@ -1246,176 +923,92 @@
               <li>Colony Health Check</li>
               <li>Apiary Siting Guide, Hive Siting Guide and step-by-step inspection guide</li>
               <li>Year in the Apiary seasonal guide with monthly actions and infographic guides</li>
-              <li>Asian Hornet Centre with identification, lookalike comparisons, observations and reporting guidance</li>
+              <li>Asian Hornet Centre with identification, lookalike comparisons, observations and reporting guidance (also included in Free)</li>
               <li>Apiary Map Markers for forage, water, risk and access notes</li>
               <li>Reports &amp; Exports, including printable reports, filtered CSV exports and Excel workbooks</li>
               <li>Inventory, Sales, Expenses and Profit &amp; Loss</li>
-              <li>HiveTag NFC tap-to-log inspections</li>
-              <li>NFC quick-select in New Inspection</li>
-              <li>NFC dashboard summary and tagged hives list</li>
+              <li>Optional NFC hive tags for tap-to-log inspections, quick-select in New Inspection, Dashboard summary and tagged hives list</li>
             </ul>
             <div class="hero-actions">
-              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary" title="Start free and upgrade later">
-                Start Free and Upgrade Later
-              </a>
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Start free and upgrade in the app</a>
             </div>
           </article>
         </div>
-        <p class="muted-note">
-          Cancel anytime. All prices include VAT where applicable. NFC features require compatible devices and separately purchased tags.
-        </p>
-        <p class="muted-note">
-          You can stay on the Free plan for as long as you like. If your beekeeping grows and you want more headroom, you
-          can upgrade securely through Stripe from inside the app.
-        </p>
+        <p class="muted-note">Cancel Premium anytime. All prices include VAT where applicable. NFC features require compatible devices and separately purchased tags. Both plans need an internet connection for normal record keeping.</p>
       </section>
 
-      <section class="content-card">
+      <section class="content-card" id="getting-started">
+        <h2>Get started with HiveTag</h2>
+        <ol class="ht-start-list">
+          <li class="mini-card"><h3>1. Create a Free account</h3><p>Register with your email and sign in using your web browser.</p></li>
+          <li class="mini-card"><h3>2. Add your apiary and hives</h3><p>Give each colony a name and set up its record.</p></li>
+          <li class="mini-card"><h3>3. Record your next inspection</h3><p>Add your observations, photographs and any jobs to follow up.</p></li>
+        </ol>
+        <p>Need a hand? Visit the <a class="ht-inline-link" href="/hivetag-help">HiveTag Help and User Guides</a> page for guidance on using the Free and Premium features.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Create your free HiveTag account</a>
+          <a href="https://beezknees-members.netlify.app/login" class="btn btn-secondary">Already a member? Sign in</a>
+        </div>
+      </section>
+
+      <section class="content-card" id="associations">
         <h2>Are you a member of a beekeeping association?</h2>
-        <p>
-          HiveTag works with UK beekeeping associations through the
-          <strong>HiveTag Association Partner Programme</strong>. Participating
-          associations can offer their members an exclusive discount on HiveTag Premium,
-          while also helping to shape future development.
-
-          Find out about the <a href="/hivetag-association-partner-program">HiveTag Association Partner Programme.</a>
-        </p>
-
+        <p>Participating UK beekeeping associations can offer their members an exclusive discount on HiveTag Premium and help shape future development. Find out about the <a href="/hivetag-association-partner-program" class="ht-inline-link">HiveTag Association Partner Programme</a>.</p>
       </section>
-
       <section class="content-card" id="faq">
-        <h2>Questions beekeepers often ask</h2>
+        <h2>Frequently asked questions about HiveTag</h2>
         <div class="faq-grid">
           <div class="faq-card">
-            <h3>Can I keep veterinary medicine and Varroa treatment records for free?</h3>
-            <p>
-              Yes. Free and Premium members can record Varroa observations, medicine purchases, treatments, planned removal and completion dates and unused-medicine disposal. Calendar events and overdue warnings help track treatments. Premium adds a dedicated printable Veterinary Medicine register that can be saved as a PDF. HiveTag does not prescribe medicines or calculate treatment durations.
-            </p>
+            <h3>Is HiveTag a free beekeeping app?</h3>
+            <p>Yes. HiveTag Free includes one active apiary, up to two active hives and unlimited hive inspections, plus veterinary medicine records, tasks, logbook, weather and seasonal notes. No credit card is required. Premium costs £4.99 per month and adds unlimited apiaries and hives and advanced tools.</p>
           </div>
           <div class="faq-card">
-            <h3>Does HiveTag need an internet connection?</h3>
-            <p>
-              Yes. HiveTag runs in a modern web browser on a phone, tablet or computer. Normal hive inspections and core record keeping require an internet connection.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>How much does HiveTag Premium cost?</h3>
-            <p>
-              HiveTag Premium costs £4.99 per month. The Free plan requires no credit card and can be used for as long as it suits you. There is no annual Premium subscription option currently advertised.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Is the HiveTag Asian Hornet Centre free?</h3>
-            <p>
-              Yes. The Asian Hornet Centre is available to both Free and Premium HiveTag users. It includes identification guidance, lookalike comparisons, observations, photographs and links to official reporting information. Saving an observation in HiveTag does not itself submit an official Asian Hornet report.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Do I need any special hardware to use HiveTag?</h3>
-            <p>
-              No. HiveTag runs in a web browser on most modern phones, tablets and laptops. Optional NFC hive tags are available on the Premium plan.
-            </p>
+            <h3>Does HiveTag work on phones, tablets and computers?</h3>
+            <p>Yes. HiveTag is a web app, so you can sign in using a modern web browser on different devices. Normal hive inspections and core record keeping require an internet connection.</p>
           </div>
           <div class="faq-card">
             <h3>Is HiveTag suitable for beginner beekeepers?</h3>
-            <p>
-              Yes. HiveTag is designed to make hive record keeping straightforward for beginners as well as more experienced beekeepers. The Free plan lets you start with one apiary and two hives, record inspections and manage tasks without needing specialist equipment or a paid subscription.
-            </p>
+            <p>Yes. You can start with a single hive and add inspections and follow-up tasks as you build experience. The Free plan includes the core record-keeping tools and does not require specialist equipment.</p>
           </div>
           <div class="faq-card">
-            <h3>Does HiveTag include a bee disease checker?</h3>
-            <p>
-              Yes. HiveTag Premium includes a guided Colony Health Check that helps you record common symptoms and observations. It is not a diagnosis tool or a replacement for official bee-health advice.
-            </p>
+            <h3>Do I need NFC tags to use HiveTag?</h3>
+            <p>No. You can select apiaries and hives manually on both plans. NFC identification is optional on Premium and requires a compatible device and separately purchased tags.</p>
           </div>
           <div class="faq-card">
-            <h3>Can HiveTag keep queen records and queen histories?</h3>
-            <p>
-              Yes. Premium Queen Records include queen histories, introductions, splits, transfers, requeening, queenless colony plans, home-reared queen progress, swarm records and colony unions, with historical inspection context and Calendar events.
-            </p>
+            <h3>Can I keep veterinary medicine and Varroa treatment records for free?</h3>
+            <p>Yes. Both plans support Varroa observations, medicine purchases, treatments, planned removal and completion dates, and unused-medicine disposal. Premium adds a dedicated printable veterinary medicine register. HiveTag does not prescribe treatment products or doses.</p>
           </div>
           <div class="faq-card">
-            <h3>Can HiveTag keep feeding records?</h3>
-            <p>
-              Yes. HiveTag Premium includes structured Feeding records for sugar syrup, prepared syrup, fondant, pollen or protein feeds, frames of stores and other colony feeds. You can record one, several or all hives, use different quantities where required, optionally link Feeding to inspections and review the history later.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>How does HiveTag help me monitor colony health?</h3>
-            <p>
-              HiveTag Premium includes Hive Health, which uses your recorded inspection information to show explainable health scores, trends, risks and recommended actions over time. It supports beekeeper decision making and does not replace diagnosis or professional advice.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Does HiveTag include seasonal beekeeping guidance?</h3>
-            <p>
-              Yes. Both Free and Premium include Seasonal Beekeeper Notes and weather tools. Premium also includes the separate Year in the Apiary guide with monthly UK priorities, risks, infographic guides and one-click task creation.
-            </p>
+            <h3>Can I export my beekeeping records?</h3>
+            <p>Yes. Both plans can export core account and hive records as CSV files in a ZIP from Settings. This is not a complete backup of every module or photograph. Premium also includes filtered CSV exports, Excel workbooks, printable reports and the medicine register.</p>
           </div>
           <div class="faq-card">
             <h3>Will HiveTag work outside South Wales?</h3>
-            <p>
-              Yes. Although it was built by a beekeeper in South Wales, HiveTag is designed for hobby and small-scale beekeepers anywhere in the UK.
-            </p>
+            <p>Yes. HiveTag was developed in South Wales but is designed for hobby and small-scale beekeepers throughout the UK.</p>
           </div>
           <div class="faq-card">
-            <h3>Is my data tied to one device?</h3>
-            <p>
-              No. You can log in from any device with a browser and internet connection, so you can check hive notes at home or in the apiary.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Can I upgrade later?</h3>
-            <p>
-              Yes. You can stay on the Free plan for as long as you like and upgrade securely through Stripe later if your beekeeping grows.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Can I stop using HiveTag if it's not for me?</h3>
-            <p>
-              Of course. You can export or copy your key records at any time and cancel a paid plan if you decide it's not
-              right for the way you keep bees.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Can I manage more than one apiary and multiple hives in HiveTag?</h3>
-            <p>
-              Yes. The Free plan lets you manage 1 active apiary and up to 2 active hives. HiveTag Premium removes these limits, allowing you to manage unlimited apiaries and hives from the same account.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Can I export my HiveTag records?</h3>
-            <p>
-              Yes. Both plans can export core account and hive records as CSV files in a ZIP from Settings. This is not a complete backup of every module or photograph. Premium adds printable reports, filtered CSV exports, Excel workbooks and the dedicated Veterinary Medicine Print / PDF register.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>Can HiveTag replace paper hive inspection sheets?</h3>
-            <p>
-              Yes. HiveTag is designed as a digital alternative to paper hive inspection sheets, notebooks and spreadsheets. You can keep inspections, hive histories, apiaries, tasks and other colony records together so previous information is easier to find and compare.
-            </p>
-          </div>
-          <div class="faq-card">
-            <h3>What is the difference between HiveTag Free and Premium?</h3>
-            <p>
-              HiveTag Free includes 1 active apiary, up to 2 active hives, unlimited inspections, Veterinary Medicines records, tasks, logbook, weather and seasonal notes, calendar, core CSV export and the Asian Hornet Centre. Premium (£4.99 per month) removes the apiary and hive limits and adds structured Feeding, Queen Records, Hive Health, Colony Health Check, the Year in the Apiary guide, reports, a printable veterinary medicine register, finance tools and optional NFC tags.
-            </p>
+            <h3>Can I upgrade or cancel Premium later?</h3>
+            <p>Yes. You can remain on the Free plan while it suits you, upgrade securely through Stripe from inside HiveTag and cancel a paid plan later. There is no annual Premium plan currently advertised.</p>
           </div>
         </div>
       </section>
-      <section class="content-card">
-        <h2>Built by a beekeeper in South Wales</h2>
-        <p>
-          HiveTag comes from the same place as the main BeezKnees website – a hobby beekeeper in South Wales who wanted clearer records and less guesswork from one season to the next.
-        </p>
-        <p>
-          Whether you are running a single hive at the end of the garden or starting a small out-apiary, HiveTag is there to support your decision making, not replace it.
-        </p>
-        <p>
-          Want to know more about BeezKnees and the thinking behind the site?
-          <a href="/about-us" title="Read more about BeezKnees">Read our About page</a>.
-        </p>
+      <section class="content-card" id="about-hivetag">
+        <h2>Built by a beekeeper, for beekeepers</h2>
+        <p>HiveTag grew out of my own experience keeping bees in South Wales and wanting clearer hive records from one season to the next. It works alongside the BeezKnees practical guidance library, including the <a class="ht-inline-link" href="/year-in-the-apiary">Year in the Apiary</a>, <a class="ht-inline-link" href="/bee-diseases">bee health guides</a> and <a class="ht-inline-link" href="/hive-problems">hive problems</a>.</p>
+        <p>Find out about the beekeeper behind HiveTag on the <a class="ht-inline-link" href="/about-us">BeezKnees About page</a>.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Try HiveTag free</a>
+        </div>
       </section>
+      <script>
+        /* Local VS Code Live Server preview only; production URLs stay canonical. */
+        if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+          document.querySelectorAll('.hivetag-landing a[href^="/"]').forEach((link) => {
+            const href = link.getAttribute("href");
+            if (/^\/[a-z0-9-]+$/.test(href)) link.setAttribute("href", href + ".html");
+          });
+        }
+      </script>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
@@ -1507,6 +1100,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app" aria-current="page">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -1580,5 +1210,6 @@
     </button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>

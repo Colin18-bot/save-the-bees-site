@@ -1,0 +1,197 @@
+/* HiveTag navigation prototype — used only by pages that include this file. */
+.hivetag-nav-item {
+  position: relative;
+}
+
+.hivetag-nav-panel[hidden] {
+  display: none !important;
+}
+
+.hivetag-nav-toggle {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.hivetag-nav-chevron {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -0.2rem;
+}
+
+.hivetag-nav-toggle[aria-expanded="true"] .hivetag-nav-chevron {
+  transform: rotate(225deg);
+  margin-top: 0.2rem;
+}
+
+.hivetag-nav-toggle--desktop {
+  min-height: 46px;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hivetag-nav-toggle--desktop:hover,
+.hivetag-nav-toggle--desktop[aria-expanded="true"] {
+  background: #f97316;
+  color: #fff;
+}
+
+.hivetag-nav-item--current > .hivetag-nav-toggle--desktop {
+  background: var(--yellow-500);
+  color: var(--text);
+}
+
+.hivetag-nav-item--current > .hivetag-nav-toggle--desktop:hover,
+.hivetag-nav-item--current > .hivetag-nav-toggle--desktop[aria-expanded="true"] {
+  background: var(--yellow-400);
+}
+
+.hivetag-nav-toggle--desktop:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.hivetag-nav-panel--desktop {
+  position: absolute;
+  top: 100%;
+  left: var(--hivetag-panel-left, auto);
+  right: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.85fr;
+  gap: 0.85rem;
+  width: min(725px, calc(100vw - 32px));
+  max-height: var(--hivetag-panel-height, 70vh);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  background: var(--green-900);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  z-index: 1200;
+}
+
+.hivetag-nav-heading {
+  color: var(--yellow-400);
+  margin: 0 0 0.45rem;
+  padding: 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hivetag-nav-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hivetag-nav-panel--desktop .hivetag-nav-group + .hivetag-nav-group {
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hivetag-nav-panel--desktop .hivetag-nav-links a {
+  display: block;
+  padding: 0.58rem 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.hivetag-nav-panel--desktop .hivetag-nav-links a:hover,
+.hivetag-nav-panel--desktop .hivetag-nav-links a:focus-visible,
+.hivetag-nav-panel--desktop .hivetag-nav-links a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hivetag-nav-panel--desktop .hivetag-nav-links a:focus-visible {
+  outline: 2px solid var(--yellow-400);
+  outline-offset: -2px;
+}
+
+.hivetag-nav-panel--desktop .hivetag-nav-links a[aria-current="page"] {
+  color: var(--yellow-400);
+}
+
+.hivetag-nav-toggle--mobile {
+  width: 100%;
+  min-height: 52px;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.hivetag-nav-toggle--mobile:hover,
+.hivetag-nav-toggle--mobile[aria-expanded="true"] {
+  background: var(--green-100);
+}
+
+.hivetag-nav-item--current > .hivetag-nav-toggle--mobile {
+  background: var(--yellow-500);
+}
+
+
+.hivetag-nav-toggle--mobile:focus-visible {
+  outline: 2px solid var(--green-900);
+  outline-offset: -3px;
+}
+
+.hivetag-nav-panel--mobile {
+  padding: 0.85rem 0.65rem;
+  background: var(--green-050);
+  border-top: 1px solid var(--border);
+}
+
+.hivetag-nav-panel--mobile .hivetag-nav-heading {
+  color: var(--green-800);
+  padding: 0.35rem 0.65rem;
+  margin-bottom: 0;
+}
+
+.hivetag-nav-panel--mobile .hivetag-nav-group + .hivetag-nav-group {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-links .hivetag-nav-links li + li {
+  border-top: 0;
+}
+
+.mobile-links .hivetag-nav-links a {
+  padding: 0.66rem 0.65rem;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.91rem;
+  line-height: 1.35;
+}
+
+.mobile-links .hivetag-nav-links a:hover,
+.mobile-links .hivetag-nav-links a:focus-visible,
+.mobile-links .hivetag-nav-links a[aria-current="page"] {
+  color: var(--green-900);
+  background: var(--green-100);
+}
+
+.mobile-links .hivetag-nav-links a:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: -2px;
+}

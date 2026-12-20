@@ -1,0 +1,164 @@
+/*
+ * HiveTag reusable device frames
+ * Apply hivetag-device plus one modifier:
+ *   hivetag-device--phone
+ *   hivetag-device--tablet
+ *   hivetag-device--tablet-portrait
+ *   hivetag-device--desktop
+ * Place the screenshot inside .hivetag-device__screen.
+ * These styles intentionally affect only device mockups.
+ */
+
+.hivetag-device {
+  --device-shell: #25272a;
+  --device-edge: #565a60;
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--device-shell);
+  border: 1px solid var(--device-edge);
+  padding: 12px;
+}
+
+.hivetag-device .hivetag-device__screen {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hivetag-device .hivetag-device__screen img,
+.hivetag-feature .hivetag-device .hivetag-device__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+/* Portrait smartphone. The screenshot sets the natural screen height. */
+.hivetag-device--phone {
+  max-width: 340px;
+  border-radius: 29px;
+  padding: 22px 9px 14px;
+}
+
+.hivetag-device--phone .hivetag-device__screen {
+  border-radius: 13px;
+}
+
+.hivetag-device--phone::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  background: #73777c;
+  border-radius: 3px;
+}
+
+.hivetag-device--phone::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  background: #8c8f94;
+  border-radius: 3px;
+}
+
+/* Landscape tablet. Use landscape screenshots for best readability. */
+.hivetag-device--tablet,
+.hivetag-device--tablet-portrait {
+  max-width: 760px;
+  border-radius: 18px;
+  padding: 18px 12px 12px;
+}
+
+.hivetag-device--tablet .hivetag-device__screen {
+  aspect-ratio: 4 / 3;
+}
+
+/* Optional portrait tablet for vertically oriented screenshots. */
+.hivetag-device--tablet-portrait {
+  max-width: 460px;
+}
+
+.hivetag-device--tablet-portrait .hivetag-device__screen {
+  aspect-ratio: 3 / 4;
+}
+
+.hivetag-device--tablet::before,
+.hivetag-device--tablet-portrait::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: #707883;
+  border-radius: 50%;
+}
+
+/* Desktop monitor. The extra bottom margin reserves room for its stand. */
+.hivetag-device--desktop {
+  max-width: 900px;
+  border-radius: 10px;
+  padding: 10px 9px 19px;
+  margin-bottom: 36px;
+}
+
+.hivetag-device--desktop .hivetag-device__screen {
+  aspect-ratio: 16 / 10;
+}
+
+.hivetag-device--desktop::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15%;
+  height: 25px;
+  background: #44474b;
+}
+
+.hivetag-device--desktop::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 25px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36%;
+  height: 7px;
+  background: #44474b;
+  border-radius: 4px 4px 2px 2px;
+}
+
+/* Fit the entire screenshot within fixed-aspect-ratio screens.
+   No stretching or cropping: a portrait image may have white side space. */
+.hivetag-device--tablet .hivetag-device__screen img,
+.hivetag-device--tablet-portrait .hivetag-device__screen img,
+.hivetag-device--desktop .hivetag-device__screen img,
+.hivetag-feature .hivetag-device--tablet .hivetag-device__screen img,
+.hivetag-feature .hivetag-device--tablet-portrait .hivetag-device__screen img,
+.hivetag-feature .hivetag-device--desktop .hivetag-device__screen img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

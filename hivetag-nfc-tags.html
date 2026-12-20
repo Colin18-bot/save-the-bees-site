@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Hive Tags for Beekeeping | HiveTag Premium</title>
+    <link rel="canonical" href="https://beezknees.co.uk/hivetag-nfc-tags">
+    <meta name="description" content="Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.">
+    <meta name="keywords" content="HiveTag NFC, HiveTag NFC tags, HiveTag hive tags, NFC hive tags, NFC beehive tags, beehive NFC tags, hive identification tags, hive tagging, NFC hive identification, NFC tap-to-log, tap to log inspection, tap hive tag, scan NFC tag, NFC scanning, NFC quick-select, quick hive selection, tagged hives, associate NFC tag, compatible NFC device, optional NFC, digital hive identification, NFC Premium, how to use NFC hive tags" />
+    <meta name="author" content="Colin Chorley">
+    <!-- REVIEW COPY: change to index,follow when the page is approved for production. -->
+    <meta name="robots" content="index,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NFC Hive Tags for Beekeeping | HiveTag Premium">
+    <meta property="og:description" content="Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.">
+    <meta property="og:url" content="https://beezknees.co.uk/hivetag-nfc-tags">
+    <meta property="og:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta property="og:image:width" content="1914">
+    <meta property="og:image:height" content="822">
+    <meta property="og:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NFC Hive Tags for Beekeeping | HiveTag Premium">
+    <meta name="twitter:description" content="Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.">
+    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta name="twitter:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
+    <link rel="stylesheet" href="css/hivetag-device-frames.css" />
+
+    <style>
+      /* HiveTag feature-page template. Scoped so the shared site CSS is unchanged. */
+      .hivetag-feature .feature-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin: 0 0 1.5rem;
+        padding: .85rem 1rem;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+      .hivetag-feature .feature-jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .35rem .85rem;
+        border-radius: 999px;
+        color: var(--green-900);
+        background: var(--green-100);
+        font-weight: 700;
+        font-size: .94rem;
+      }
+      .hivetag-feature .feature-jump a:hover,
+      .hivetag-feature .feature-jump a:focus-visible {
+        background: var(--green-800);
+        color: var(--white);
+      }
+      .hivetag-feature .feature-intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        align-items: start;
+        text-align: left;
+        gap: 1.6rem;
+      }
+      .hivetag-feature figure { margin: 0; min-width: 0; }
+      .hivetag-feature figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+      }
+      .hivetag-feature figcaption {
+        margin: .65rem 0 0;
+        color: var(--text-soft);
+        font-size: .9rem;
+      }
+      .hivetag-feature .feature-facts {
+        display: grid;
+        gap: .4rem;
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--green-100);
+        color: var(--green-900);
+      }
+      .hivetag-feature .feature-facts p { margin: 0; color: var(--green-900); }
+      .hivetag-feature .feature-cards h3 {
+        display: flex;
+        align-items: baseline;
+        gap: .55rem;
+      }
+      .hivetag-feature .feature-cards h3 i { color: var(--green-700); }
+      .hivetag-feature .feature-cards p:last-child,
+      .hivetag-feature .app-step-card p:last-child,
+      .hivetag-feature .faq-card p:last-child { margin-bottom: 0; }
+      .hivetag-feature .example-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .hivetag-feature .example-record {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--white);
+      }
+      .hivetag-feature .example-record header {
+        padding: 1rem 1.15rem;
+        background: var(--green-900);
+        color: var(--white);
+      }
+      .hivetag-feature .example-record header h3 { margin: 0; color: var(--white); }
+      .hivetag-feature .example-record header p { margin: .15rem 0 0; color: var(--green-100); font-size: .9rem; }
+      .hivetag-feature .example-record dl { margin: 0; padding: .5rem 1.15rem; }
+      .hivetag-feature .example-record dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: .75rem;
+        padding: .55rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hivetag-feature .example-record dl > div:last-child { border-bottom: 0; }
+      .hivetag-feature .example-record dt { font-weight: 700; color: var(--green-900); }
+      .hivetag-feature .example-record dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+      .hivetag-feature .example-next { display: flex; flex-direction: column; justify-content: center; }
+      .hivetag-feature .feature-final { background: var(--green-900); color: var(--white); }
+      .hivetag-feature .feature-final h2,
+      .hivetag-feature .feature-final p { color: var(--white); }
+      .hivetag-feature .feature-final a.btn-secondary {
+        background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.65);
+      }
+      .hivetag-feature .feature-final a.btn-secondary:hover,
+      .hivetag-feature .feature-final a.btn-secondary:focus-visible { background: var(--white); color: var(--green-900); }
+      @media (max-width: 760px) {
+        .hivetag-feature .feature-intro-grid,
+        .hivetag-feature .example-layout { grid-template-columns: minmax(0, 1fr); }
+        .hivetag-feature .feature-jump { padding: .7rem; gap: .4rem; }
+        .hivetag-feature .feature-jump a { padding: .3rem .65rem; font-size: .88rem; }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beezknees.co.uk/#organization",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://beezknees.co.uk/#logo",
+        "url": "https://beezknees.co.uk/images/BeezKnees-Logo.webp",
+        "width": 1024,
+        "height": 1024
+      },
+      "sameAs": [
+        "https://www.facebook.com/beezkneesbeekeeping",
+        "https://www.tiktok.com/@colinchorley"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": "info@beezknees.co.uk"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beezknees.co.uk/#colin-chorley",
+      "name": "Colin Chorley",
+      "url": "https://beezknees.co.uk/about-us",
+      "affiliation": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@colinchorley"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beezknees.co.uk/#website",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://beezknees.co.uk/hivetag-nfc-tags#primaryimage",
+      "url": "https://beezknees.co.uk/images/hivetag-nfc-tag-on-hive.webp",
+      "width": 1536,
+      "height": 1024,
+      "caption": "Illustration of a small black NFC tag attached to the front of a wooden beehive for optional hive identification."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beezknees.co.uk/hivetag-nfc-tags#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beezknees.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HiveTag",
+          "item": "https://beezknees.co.uk/hivetag-app"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NFC Hive Tags",
+          "item": "https://beezknees.co.uk/hivetag-nfc-tags"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "dateModified": "2026-12-20",
+      "datePublished": "2026-12-20",
+      "@id": "https://beezknees.co.uk/hivetag-nfc-tags#webpage",
+      "url": "https://beezknees.co.uk/hivetag-nfc-tags",
+      "name": "NFC Hive Tags for Beekeeping | HiveTag Premium",
+      "description": "Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://beezknees.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "author": {
+        "@id": "https://beezknees.co.uk/#colin-chorley"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://beezknees.co.uk/hivetag-nfc-tags#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://beezknees.co.uk/hivetag-nfc-tags#breadcrumbs"
+      },
+      "about": {
+        "@id": "https://beezknees.co.uk/hivetag-app#software"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="topbar">
+        <a href="/" class="brand" aria-label="BeezKnees home">
+          <img src="images/BeezKnees-Logo.webp" alt="BeezKnees logo" class="brand-logo" width="1024" height="1024" decoding="async">
+          <span>BeezKnees</span>
+        </a>
+        <div class="header-actions">
+          <button class="search-toggle" id="openSearch" aria-label="Open site search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button class="mobile-menu-toggle" id="openMobileMain" aria-label="Open mobile navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Top Navigation -->
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="nav-menu" aria-label="Main Navigation Links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags" aria-current="page">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="members-link" href="https://beezknees-members.netlify.app/login">
+              Members Area
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="hero hero--article hero--month" aria-label="HiveTag NFC Hive Tags">
+      <div class="hero-image">
+        <img src="images/hivetag.webp" alt="Beekeeper checking records on a phone beside beehives in an apiary" width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-card hero-card--compact">
+          <span class="hero-kicker">HiveTag · NFC Hive Tags</span>
+          <h1 class="hero-title">NFC hive tags for faster inspection recording</h1>
+          <p class="hero-intro">Identify the hive you are standing beside and move into its inspection records with optional NFC tags, while keeping ordinary manual selection available.</p>
+          <div class="hero-actions">
+            <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Start with HiveTag free
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main id="main-content" class="page-wrap hivetag-feature">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/hivetag-app">HiveTag</a> / <span aria-current="page">NFC Hive Tags</span>
+      </nav>
+      <nav class="feature-jump" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#example">Example</a>
+        <a href="#plans">Free &amp; Premium</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <section class="content-card" id="overview">
+        <div class="feature-intro-grid">
+          <div>
+            <h2>Less time searching for the right hive</h2>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
+            <p>HiveTag Premium supports optional NFC hive identification. A compatible phone can read a suitable tag associated with a hive, helping you reach the relevant hive record or quickly select it for a new inspection.</p>
+            <p>The tag is an optional shortcut, not a requirement for keeping records. You can use HiveTag without buying hardware, and you should always confirm that the selected hive matches the colony in front of you.</p>
+            <div class="feature-facts">
+              <p><strong>Free:</strong> Select apiaries and hives manually.</p>
+              <p><strong>Premium:</strong> Optional NFC tap-to-log and quick-select features.</p>
+              <p><strong>Requirements:</strong> A compatible device, separately purchased tags and an internet connection for normal record keeping.</p>
+            </div>
+          </div>
+          <figure>
+            <img src="images/hivetag-nfc-tag-on-hive.webp" alt="Small black circular NFC hive tag on the front of a green wooden beehive with honey bees flying nearby" width="1536" height="1024" loading="lazy" decoding="async">
+            <figcaption>Illustration of an NFC tag attached to the front of a wooden hive, showing how an optional physical identifier could be positioned.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-card" id="features">
+        <h2>What can NFC identification help you do?</h2>
+        <div class="grid grid-3 feature-cards">
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Tap-to-log</h3>
+            <p>Use the optional tag shortcut to reach the appropriate hive record on a compatible device.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Quick-select inspections</h3>
+            <p>Identify the relevant hive more quickly when starting a new inspection.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-tags" aria-hidden="true"></i> Associate tags with hives</h3>
+            <p>Keep the tag associated with the hive you intend it to identify. Check the association before using it in the apiary.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Review tagged hives</h3>
+            <p>Use the Premium NFC dashboard summary and tagged hives list to review which hives have been tagged.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Manual selection remains available</h3>
+            <p>If a tag cannot be read, select the relevant apiary and hive through the normal app interface.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-wifi" aria-hidden="true"></i> Device compatibility</h3>
+            <p>Check that your device and browser can use the relevant NFC feature before buying or fitting tags.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="how-it-works">
+        <h2>How to use nfc hive tags in HiveTag</h2>
+        <div class="app-step-list">
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Check compatibility</h3>
+              <p>Review the NFC feature available to your device and ensure Premium is active before purchasing optional tags.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Set up your hive record</h3>
+              <p>Create a distinct hive identity in HiveTag and label the physical hive consistently.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Associate and test the tag</h3>
+              <p>Follow the in-app NFC setup instructions and test whether it identifies the intended hive.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">4</span>
+            <div>
+              <h3>Check before saving</h3>
+              <p>When using tap-to-log or quick-select, confirm the hive and record your observations as normal.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="example">
+        <h2>Example: selecting a tagged hive</h2>
+        <div class="example-layout">
+          <div class="example-record">
+            <header>
+              <h3>Garden Apiary · Hive 01</h3>
+              <p>Illustrative identification workflow</p>
+            </header>
+            <dl>
+              <div><dt>Physical label</dt><dd>Hive 01</dd></div>
+              <div><dt>NFC action</dt><dd>Read associated tag</dd></div>
+              <div><dt>App selection</dt><dd>Garden Apiary — Hive 01</dd></div>
+              <div><dt>Before saving</dt><dd>Confirm the hive and inspection date</dd></div>
+            </dl>
+          </div>
+          <div class="mini-card example-next">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Check the match</h3>
+            <p>If the tag identifies the wrong hive or fails to read, use manual selection and investigate the association before relying on it again.</p>
+            <p class="muted-note"><small>Illustrative example, not a screenshot or a real account record.</small></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card" id="plans">
+        <h2>NFC Hive Tags: Free and Premium</h2>
+        <div class="grid">
+          <article class="plan-card">
+            <h3>Free Plan</h3>
+            <p class="plan-price">£0 per month</p>
+            <ul class="feature-list">
+              <li>No hardware required</li>
+              <li>Manual apiary and hive selection</li>
+              <li>Unlimited inspections within the Free plan hive limits</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Start free</a>
+            </div>
+          </article>
+          <article class="plan-card highlight">
+            <h3>Premium Plan</h3>
+            <p class="plan-price">£4.99 / month</p>
+            <ul class="feature-list">
+              <li>Optional NFC tap-to-log inspections</li>
+              <li>NFC quick-select in New Inspection</li>
+              <li>Dashboard summary and tagged hive list</li>
+              <li>Unlimited apiaries and hives</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="/hivetag-app#pricing" class="btn btn-secondary">Compare all plan features</a>
+            </div>
+          </article>
+        </div>
+        <p class="muted-note">Free includes 1 active apiary and up to 2 active hives; Premium removes these limits. Both plans require an internet connection for normal record keeping.</p>
+      </section>
+
+      <section class="content-card" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>Do I need NFC tags to use HiveTag?</h3>
+            <p>No. Ordinary hive selection works without tags on both plans.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Are physical tags included with Premium?</h3>
+            <p>NFC capability is included in Premium, but compatible physical tags must be purchased separately.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Will NFC work on every phone?</h3>
+            <p>No. Compatibility depends on the device, browser and NFC feature. Test your setup before committing to tags.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Does using a tag mean HiveTag works offline?</h3>
+            <p>No. NFC helps identify the hive; normal digital record keeping requires an internet connection.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>Related HiveTag features and beekeeping guides</h2>
+        <div class="grid grid-3">
+          <article class="mini-card">
+            <h3><a href="/hivetag-hive-inspections">Hive inspection app</a></h3>
+            <p>See what you record after selecting a hive.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/hivetag-apiary-management">Apiary and hive management</a></h3>
+            <p>Create identifiable hive records before adding tags.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/hivetag-help">HiveTag help</a></h3>
+            <p>Find practical steps and support.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card feature-final">
+        <h2>Start without buying extra equipment</h2>
+        <p>Try HiveTag Free using ordinary hive labels, then explore optional NFC on Premium if it suits your way of working.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Create your free HiveTag account</a>
+          <a href="/hivetag-app" class="btn btn-secondary">Explore all HiveTag features</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>Contact &amp; Social</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-envelope social-icon" aria-hidden="true"></i> <a href="/contact" title="Send us a message">Contact</a></li>
+            <li>
+              <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
+
+              <a href="https://www.facebook.com/beezkneesbeekeeping" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Facebook">
+                BeezKnees
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-x-twitter social-icon" aria-hidden="true"></i>
+              <a href="https://x.com/HiveTagApp" target="_blank" rel="noopener noreferrer" aria-label="HiveTag on X">
+                @HiveTagApp
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+              <a href="https://www.instagram.com/beezknees101/" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Instagram">
+                @beezknees101
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+            <li><a href="/hive-problems">Hive Problems</a></li>
+            <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+            <li><a href="/bee-diseases">Bee Health</a></li>
+            <li><a href="/varroa-management">Varroa Management</a></li>
+            <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+            <li><a href="/hivetag-app">HiveTag</a></li>
+            <li><a href="/hivetag-association-partner-program">HiveTag Partner Programme</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Useful Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/downloads">Free Downloads</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/disclaimer">Educational Disclaimer</a></li>
+            <li><a href="#" data-open-cookie-settings>Cookie Settings</a></li>
+            <li><a href="/site-map">Site Map</a></li>
+            <li><a href="/donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Beekeeping Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/uk-beekeeping-associations">UK Beekeeping Associations Directory</a></li>
+            <li><a href="https://www.bbka.org.uk/" target="_blank" rel="noopener noreferrer">British Beekeepers Association</a></li>
+            <li><a href="https://www.cardiffbeekeepers.co.uk/" target="_blank" rel="noopener noreferrer">Cardiff, Vale and Valleys Beekeepers Association</a></li>
+            <li><a href="https://www.legislation.gov.uk/wsi/2015/1507/data.xht?view=snippet&amp;wrap=true" target="_blank" rel="noopener noreferrer">The Honey (Wales) Regulations 2015</a></li>
+            <li><a href="https://www.biodiversitywales.org.uk/Bee-Friendly" target="_blank" rel="noopener noreferrer">Wales Biodiversity Partnership</a></li>
+            <li><a href="https://www.nationalbeeunit.com/" target="_blank" rel="noopener noreferrer">BeeBase</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
+        <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
+      </div>
+    </footer>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <h2 id="mobileMenuTitle">Menu</h2>
+        <button class="mobile-close" id="closeMobileMenu" aria-label="Close mobile menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-content">
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags" aria-current="page">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="mobile-menu-cta">
+          <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Try HiveTag Free
+          </a>
+          <a class="btn btn-secondary" href="https://beezknees-members.netlify.app/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+          <a class="btn btn-secondary" href="/hivetag-app">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            HiveTag Overview
+          </a>
+        </div>
+      </div>
+    </aside>
+    <div class="search-overlay" id="searchOverlay"></div>
+    <div class="search-panel" id="searchPanel" aria-label="Search panel">
+      <form class="search-form" role="search" onsubmit="return false;">
+        <input type="search" name="q" placeholder="Search all pages... e.g. spring build-up, swarm control, feeding" aria-label="Search all pages">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="cookie-popup" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle">
+      <div class="cookie-copy cookie-panel" id="cookieIntroPanel">
+        <span class="cookie-eyebrow">Privacy choices</span>
+        <h2 id="cookieBannerTitle">We use cookies to keep the site working and measure what helps visitors most.</h2>
+        <p>
+          Necessary cookies help core parts of the site work. Analytics cookies help us understand page use through Google Analytics, but only if you choose to allow them.
+          Read our <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+      <div class="cookie-copy cookie-panel cookie-settings-panel" id="cookieSettingsPanel" hidden>
+        <span class="cookie-eyebrow">Cookie settings</span>
+        <h2>Manage your cookie preferences</h2>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <strong>Strictly necessary</strong>
+            <p>Always active. These are needed for core site functions such as saving your cookie preference.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <span class="cookie-status-pill">Always on</span>
+          </div>
+        </div>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <label for="analyticsCookiesToggle"><strong>Analytics</strong></label>
+            <p>Allows Google Analytics so we can understand which pages are used and how visitors move around the site.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <label class="cookie-switch" for="analyticsCookiesToggle">
+              <input type="checkbox" id="analyticsCookiesToggle">
+              <span class="cookie-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="cookie-actions" id="cookieIntroActions">
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="rejectCookies">Reject all</button>
+        <button type="button" class="cookie-btn cookie-btn-outline" id="openCookieSettings">Change settings</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="acceptCookies">Accept all</button>
+      </div>
+      <div class="cookie-actions" id="cookieSettingsActions" hidden>
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="backToCookieIntro">Back</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="saveCookieSettings">Save settings</button>
+      </div>
+    </div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <script src="js/search-data.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
+  </body>
+</html>

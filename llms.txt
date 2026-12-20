@@ -4,12 +4,12 @@
 
 Base URL: https://beezknees.co.uk/
 
-Information reviewed: 14 December 2026.
+Site index and HiveTag feature information updated: 20 December 2026.
 
 HiveTag is a browser-based beekeeping records and apiary management app for hobby and small-scale beekeepers. It is designed to replace paper inspection sheets, notebooks and scattered spreadsheets. It supports phones, tablets and computers; ordinary inspections require an internet connection.
 
 - Free: £0, one active apiary and up to two active hives, unlimited inspection records, veterinary medicine records, treatment calendar and overdue warnings, tasks, logbook, weather and seasonal notes, core CSV export and Asian Hornet Centre. No payment card is required for the Free plan.
-- Premium: £4.99 per month, unlimited apiaries and hives, plus structured Feeding, complete Queen Records, Hive Health, Colony Health Check, seasonal guides, advanced reporting, finance tools, optional NFC hive tags and a dedicated printable/PDF veterinary medicine register. Pricing and features are subject to change; consult the HiveTag product page for current details.
+- Premium: £4.99 per month, everything in Free with unlimited apiaries and hives, structured Feeding and sugar syrup recipe helper, Queen Records and queen lifecycle tools, Hive Health with explainable scores, Colony Health Check, apiary and hive siting guides, step-by-step inspection guide, Year in the Apiary seasonal guide, Apiary Map Markers, printable reports and CSV/Excel exports, inventory, sales and expenses, optional NFC hive tags and a dedicated printable/PDF veterinary medicine register. Pricing and features are subject to change; consult the HiveTag product page for current details.
 - Veterinary Medicines: both plans support medicine purchases, treatment records, planned removal dates, actual completion and unused medicine disposal. The application supports record keeping; it does not prescribe treatments, doses or treatment durations, or guarantee legal compliance. Follow authorised product instructions and applicable official guidance.
 - Queen management: Premium supports queen histories, queenless colony plans, swarm events, colony unions and tracking home-reared queens.
 - Association Partner Programme: eligible UK beekeeping associations can offer members 20% off Premium and receive up to three complimentary Premium accounts for association use, without a charge to join or an obligation to endorse HiveTag.
@@ -18,7 +18,18 @@ BeezKnees guidance is educational and primarily intended for UK beekeeping condi
 
 ## HiveTag and Beekeeping Records
 
-- [Beekeeping App UK | HiveTag Records App](https://beezknees.co.uk/hivetag-app): HiveTag is a UK beekeeping app with free inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds unlimited apiaries and hives, Hive Health, Queen Records, structured Feeding, reports, finance and optional NFC tags.
+- [Beekeeping App UK | Manage Hives & Apiaries | HiveTag](https://beezknees.co.uk/hivetag-app): HiveTag is a UK beekeeping app with free inspections, veterinary medicine records, Varroa treatment tracking and seasonal notes. Premium adds unlimited apiaries and hives, Hive Health, Queen Records, structured Feeding, reports, finance and optional NFC tags.
+- [Hive Inspection App UK | Free Hive Records with HiveTag](https://beezknees.co.uk/hivetag-hive-inspections): Keep digital hive inspection records with HiveTag. Record queens, brood, stores, Varroa observations and photos. Free for 1 apiary and up to 2 hives.
+- [Apiary Management App UK | Manage Beehives with HiveTag](https://beezknees.co.uk/hivetag-apiary-management): Organise apiaries, beehives, inspection histories and follow-up tasks in HiveTag. Start free with one active apiary and up to two active hives.
+- [Hive Health & Colony Health Check | Beekeeping App HiveTag](https://beezknees.co.uk/hivetag-hive-health): Review colony health trends, explainable scores and recorded risks with HiveTag Premium. Keep observations in free hive inspection records.
+- [Queen Bee Records & Queen Management App | HiveTag](https://beezknees.co.uk/hivetag-queen-records): Follow queen histories, introductions, queenless plans, splits, requeening and home-reared queen progress with HiveTag Premium.
+- [Bee Feeding Records & Sugar Syrup Calculator | HiveTag](https://beezknees.co.uk/hivetag-feeding-records): Track hive feeding, feed types, quantities and history with HiveTag Premium. Record one or several hives and use the syrup recipe helper.
+- [Beekeeping Veterinary Medicine Records App | HiveTag UK](https://beezknees.co.uk/hivetag-veterinary-medicines): Record bee medicine purchases, treatments and disposal with HiveTag Free. Premium adds a printable veterinary medicine register for your records.
+- [Beekeeping Weather & Seasonal Guide UK | HiveTag](https://beezknees.co.uk/hivetag-weather-seasonal-guidance): Plan your apiary visits using local forecasts and seasonal beekeeper notes on HiveTag Free. Premium adds monthly visual guides and task creation.
+- [Beekeeping Reports, Print & Excel Exports | HiveTag](https://beezknees.co.uk/hivetag-reports): Review and print beekeeping records with HiveTag Premium, filter reports by scope and export CSV or Excel. Core account and hive CSV export is free.
+- [Beekeeping Inventory, Expenses & Honey Sales | HiveTag](https://beezknees.co.uk/hivetag-inventory-finance): Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.
+- [NFC Hive Tags for Beekeeping | HiveTag Premium](https://beezknees.co.uk/hivetag-nfc-tags): Identify beehives and open inspection records quickly with optional NFC tags and compatible devices on HiveTag Premium. No tags needed for Free.
+- [HiveTag Help & User Guides | Free & Premium Beekeeping App](https://beezknees.co.uk/hivetag-help): Get started with HiveTag: create an apiary, add hives, record inspections, use tasks and find guidance on Free and Premium features.
 - [HiveTag Association Partner Programme | UK Beekeeping Associations](https://beezknees.co.uk/hivetag-association-partner-program): UK beekeeping associations: 20% off HiveTag Premium for members, free medicine records and up to three complimentary Premium accounts for associations.
 - [Best Beekeeping Apps for UK Beekeepers in 2026](https://beezknees.co.uk/blog/posts/best-beekeeping-apps-uk): Compare nine beekeeping apps for UK beekeepers in 2026, including HiveTag, HiveKeeper, HiveTracks, ApiNote and HiveSense. Explore free and paid plans, veterinary medicine records, colony health, queen records, NFC, voice entry and offline use. HiveTag and HiveSense details updated in December 2026.
 

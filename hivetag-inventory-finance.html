@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beekeeping Inventory, Expenses &amp; Honey Sales | HiveTag</title>
+    <link rel="canonical" href="https://beezknees.co.uk/hivetag-inventory-finance">
+    <meta name="description" content="Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.">
+    <meta name="keywords" content="HiveTag inventory, HiveTag finance, HiveTag honey sales, HiveTag expenses, HiveTag profit and loss, beekeeping inventory, beekeeping finance, beekeeping expenses, beekeeping costs, honey sales records, honey sales, record honey sales, record beekeeping expenses, beekeeping accounts, profit and loss, beekeeping profit, stock records, equipment records, hive equipment stock, inventory items, purchase price, expense tracking, sales revenue, cost of goods sold, COGS, beekeeping income" />
+    <meta name="author" content="Colin Chorley">
+    <!-- REVIEW COPY: change to index,follow when the page is approved for production. -->
+    <meta name="robots" content="index,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Beekeeping Inventory, Expenses &amp; Honey Sales | HiveTag">
+    <meta property="og:description" content="Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.">
+    <meta property="og:url" content="https://beezknees.co.uk/hivetag-inventory-finance">
+    <meta property="og:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta property="og:image:width" content="1914">
+    <meta property="og:image:height" content="822">
+    <meta property="og:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beekeeping Inventory, Expenses &amp; Honey Sales | HiveTag">
+    <meta name="twitter:description" content="Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.">
+    <meta name="twitter:image" content="https://beezknees.co.uk/images/hivetag.webp">
+    <meta name="twitter:image:alt" content="Beekeeper checking records on a phone beside beehives in an apiary">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
+    <link rel="stylesheet" href="css/hivetag-device-frames.css" />
+
+    <style>
+      /* HiveTag feature-page template. Scoped so the shared site CSS is unchanged. */
+      .hivetag-feature .feature-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin: 0 0 1.5rem;
+        padding: .85rem 1rem;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+      .hivetag-feature .feature-jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .35rem .85rem;
+        border-radius: 999px;
+        color: var(--green-900);
+        background: var(--green-100);
+        font-weight: 700;
+        font-size: .94rem;
+      }
+      .hivetag-feature .feature-jump a:hover,
+      .hivetag-feature .feature-jump a:focus-visible {
+        background: var(--green-800);
+        color: var(--white);
+      }
+      .hivetag-feature .feature-intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        align-items: start;
+        text-align: left;
+        gap: 1.6rem;
+      }
+      /* Fit each frame to its privacy-safe demonstration image. */
+      .hivetag-feature #overview .hivetag-device__screen {
+        aspect-ratio: 1774 / 887;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature #sales,
+      .hivetag-feature #expenses {
+        text-align: left;
+      }
+      .hivetag-feature #sales figure,
+      .hivetag-feature #expenses figure {
+        margin-top: 1.25rem;
+      }
+      .hivetag-feature #sales .hivetag-device__screen {
+        aspect-ratio: 2171 / 724;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature #expenses .hivetag-device__screen {
+        aspect-ratio: 2222 / 708;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature #profit-loss .hivetag-device {
+        max-width: 400px;
+      }
+      .hivetag-feature #profit-loss .hivetag-device__screen {
+        aspect-ratio: 1178 / 1335;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+      .hivetag-feature figure { margin: 0; min-width: 0; }
+      .hivetag-feature figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+      }
+      .hivetag-feature figcaption {
+        margin: .65rem 0 0;
+        color: var(--text-soft);
+        font-size: .9rem;
+      }
+      .hivetag-feature .feature-facts {
+        display: grid;
+        gap: .4rem;
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--green-100);
+        color: var(--green-900);
+      }
+      .hivetag-feature .feature-facts p { margin: 0; color: var(--green-900); }
+      .hivetag-feature .feature-cards h3 {
+        display: flex;
+        align-items: baseline;
+        gap: .55rem;
+      }
+      .hivetag-feature .feature-cards h3 i { color: var(--green-700); }
+      .hivetag-feature .feature-cards p:last-child,
+      .hivetag-feature .app-step-card p:last-child,
+      .hivetag-feature .faq-card p:last-child { margin-bottom: 0; }
+      .hivetag-feature .example-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .hivetag-feature .example-record {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--white);
+      }
+      .hivetag-feature .example-record header {
+        padding: 1rem 1.15rem;
+        background: var(--green-900);
+        color: var(--white);
+      }
+      .hivetag-feature .example-record header h3 { margin: 0; color: var(--white); }
+      .hivetag-feature .example-record header p { margin: .15rem 0 0; color: var(--green-100); font-size: .9rem; }
+      .hivetag-feature .example-record dl { margin: 0; padding: .5rem 1.15rem; }
+      .hivetag-feature .example-record dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: .75rem;
+        padding: .55rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hivetag-feature .example-record dl > div:last-child { border-bottom: 0; }
+      .hivetag-feature .example-record dt { font-weight: 700; color: var(--green-900); }
+      .hivetag-feature .example-record dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+      .hivetag-feature .example-next { display: flex; flex-direction: column; justify-content: center; }
+      .hivetag-feature .feature-final { background: var(--green-900); color: var(--white); }
+      .hivetag-feature .feature-final h2,
+      .hivetag-feature .feature-final p { color: var(--white); }
+      .hivetag-feature .feature-final a.btn-secondary {
+        background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.65);
+      }
+      .hivetag-feature .feature-final a.btn-secondary:hover,
+      .hivetag-feature .feature-final a.btn-secondary:focus-visible { background: var(--white); color: var(--green-900); }
+      @media (max-width: 760px) {
+        .hivetag-feature .feature-intro-grid,
+        .hivetag-feature .example-layout { grid-template-columns: minmax(0, 1fr); }
+        .hivetag-feature .feature-jump { padding: .7rem; gap: .4rem; }
+        .hivetag-feature .feature-jump a { padding: .3rem .65rem; font-size: .88rem; }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beezknees.co.uk/#organization",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://beezknees.co.uk/#logo",
+        "url": "https://beezknees.co.uk/images/BeezKnees-Logo.webp",
+        "width": 1024,
+        "height": 1024
+      },
+      "sameAs": [
+        "https://www.facebook.com/beezkneesbeekeeping",
+        "https://www.tiktok.com/@colinchorley"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": "info@beezknees.co.uk"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beezknees.co.uk/#colin-chorley",
+      "name": "Colin Chorley",
+      "url": "https://beezknees.co.uk/about-us",
+      "affiliation": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@colinchorley"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beezknees.co.uk/#website",
+      "name": "BeezKnees",
+      "url": "https://beezknees.co.uk",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://beezknees.co.uk/hivetag-inventory-finance#primaryimage",
+      "url": "https://beezknees.co.uk/images/hivetag-finance-inventory.webp",
+      "width": 1774,
+      "height": 887,
+      "caption": "An illustrative HiveTag Premium inventory interface with fictional equipment, consumables, packaging, SKUs, quantities and purchase prices."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beezknees.co.uk/hivetag-inventory-finance#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beezknees.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HiveTag",
+          "item": "https://beezknees.co.uk/hivetag-app"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Inventory & Finance",
+          "item": "https://beezknees.co.uk/hivetag-inventory-finance"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "dateModified": "2026-12-20",
+      "datePublished": "2026-12-20",
+      "@id": "https://beezknees.co.uk/hivetag-inventory-finance#webpage",
+      "url": "https://beezknees.co.uk/hivetag-inventory-finance",
+      "name": "Beekeeping Inventory, Expenses & Honey Sales | HiveTag",
+      "description": "Track beekeeping equipment, stock, expenses, honey sales and profit and loss with the HiveTag Premium inventory and finance tools.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://beezknees.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://beezknees.co.uk/#organization"
+      },
+      "author": {
+        "@id": "https://beezknees.co.uk/#colin-chorley"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://beezknees.co.uk/hivetag-inventory-finance#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://beezknees.co.uk/hivetag-inventory-finance#breadcrumbs"
+      },
+      "about": {
+        "@id": "https://beezknees.co.uk/hivetag-app#software"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="topbar">
+        <a href="/" class="brand" aria-label="BeezKnees home">
+          <img src="images/BeezKnees-Logo.webp" alt="BeezKnees logo" class="brand-logo" width="1024" height="1024" decoding="async">
+          <span>BeezKnees</span>
+        </a>
+        <div class="header-actions">
+          <button class="search-toggle" id="openSearch" aria-label="Open site search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button class="mobile-menu-toggle" id="openMobileMain" aria-label="Open mobile navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Top Navigation -->
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="nav-menu" aria-label="Main Navigation Links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance" aria-current="page">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="members-link" href="https://beezknees-members.netlify.app/login">
+              Members Area
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="hero hero--article hero--month" aria-label="HiveTag Inventory &amp; Finance">
+      <div class="hero-image">
+        <img src="images/hivetag.webp" alt="Beekeeper checking records on a phone beside beehives in an apiary" width="1914" height="822" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-card hero-card--compact">
+          <span class="hero-kicker">HiveTag · Inventory &amp; Finance</span>
+          <h1 class="hero-title">Beekeeping inventory and finance records</h1>
+          <p class="hero-intro">Keep track of equipment and stock, what your beekeeping costs and the income it brings in, without mixing everything into your hive inspection notes.</p>
+          <div class="hero-actions">
+            <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Explore HiveTag free
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main id="main-content" class="page-wrap hivetag-feature">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/hivetag-app">HiveTag</a> / <span aria-current="page">Inventory &amp; Finance</span>
+      </nav>
+      <nav class="feature-jump" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#sales">Sales</a>
+        <a href="#expenses">Expenses</a>
+        <a href="#profit-loss">Profit &amp; loss</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#example">Example</a>
+        <a href="#plans">Free &amp; Premium</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <section class="content-card" id="overview">
+        <div class="feature-intro-grid">
+          <div>
+            <h2>See what your beekeeping is costing and earning</h2>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
+            <p>HiveTag Premium includes separate Inventory, Sales, Expenses and Profit &amp; Loss tools. They help you organise the practical costs and income of your beekeeping alongside your colony records.</p>
+            <p>Whether you buy replacement equipment, keep track of jars or record local honey sales, consistent entries make it easier to review your activity later.</p>
+            <div class="feature-facts">
+              <p><strong>Premium:</strong> Inventory, Sales, Expenses and Profit &amp; Loss.</p>
+              <p><strong>Free:</strong> Core colony records and tasks remain available.</p>
+              <p><strong>Purpose:</strong> Practical record keeping, not a full accounting or tax filing system.</p>
+            </div>
+          </div>
+          <figure>
+            <div class="hivetag-device hivetag-device--desktop">
+              <div class="hivetag-device__screen">
+                <img src="images/hivetag-finance-inventory.webp" alt="Illustrative HiveTag Premium Inventory screen with beekeeping equipment, packaging, consumables, item codes, quantities and purchase prices" width="1774" height="887" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>Example of the HiveTag Inventory interface, using fictional equipment and stock records. All displayed names, quantities and values are demonstration data. <a href="images/hivetag-finance-inventory.webp" target="_blank" rel="noopener">View full-size example</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-card" id="features">
+        <h2>What can you keep track of?</h2>
+        <div class="grid grid-3 feature-cards">
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Equipment and inventory</h3>
+            <p>Record items you hold so you have a clearer idea of your equipment and stock.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Purchases and expenses</h3>
+            <p>Record expenditure on your beekeeping activities, equipment and consumables.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-jar" aria-hidden="true"></i> Honey and other sales</h3>
+            <p>Enter income from your beekeeping sales so it can be reviewed together with recorded expenditure.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Profit and loss</h3>
+            <p>Review recorded income and expenses using the Profit &amp; Loss tools to understand your recorded financial position.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Separate operational records</h3>
+            <p>Keep finance and stock records in their own modules rather than burying them inside inspections.</p>
+          </article>
+          <article class="mini-card">
+            <h3><i class="fa-solid fa-file-export" aria-hidden="true"></i> Review over time</h3>
+            <p>Use the recorded information to review purchases, stock and sales and plan what you may need for the next season.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="sales">
+        <h2>Record honey sales and other beekeeping income</h2>
+        <p>HiveTag Premium provides a Sales area for recording beekeeping transactions. Review recorded sales, item quantities, revenue, cost of goods sold (COGS) and the resulting gross profit. The totals depend on the information you have entered, including any applicable cost of goods.</p>
+        <figure>
+          <div class="hivetag-device hivetag-device--desktop">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-finance-sales.webp" alt="Illustrative HiveTag Sales screen with fictional transactions, item counts, revenue, cost of goods sold and gross profit totals" width="2171" height="724" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>Example of the Sales interface with fictional transactions and calculated totals, not a real beekeeper’s financial records. <a href="images/hivetag-finance-sales.webp" target="_blank" rel="noopener">View full-size example</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-card" id="expenses">
+        <h2>Keep beekeeping expenses organised</h2>
+        <p>Maintain records of expenditure such as equipment, consumables, packaging and insurance. The separate Expenses area allows you to review recorded dates, categories, suppliers, invoice references and amounts without mixing these entries into your colony inspection records.</p>
+        <figure>
+          <div class="hivetag-device hivetag-device--desktop">
+            <div class="hivetag-device__screen">
+              <img src="images/hivetag-finance-expenses.webp" alt="Illustrative HiveTag Expenses screen with fictional expense dates, categories, suppliers, invoice references and amounts" width="2222" height="708" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>Example of the Expenses interface using fictional suppliers, invoice references, dates and amounts. <a href="images/hivetag-finance-expenses.webp" target="_blank" rel="noopener">View full-size example</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-card" id="profit-loss">
+        <div class="feature-intro-grid">
+          <div>
+            <h2>Review your profit and loss</h2>
+            <p>Use HiveTag Premium's Profit &amp; Loss tools to review recorded sales and expenses. Sale details show the recorded product, quantity, unit price, cost of goods sold and gross profit. Review relevant expense records alongside the sales figures to understand the recorded income and costs for the chosen period.</p>
+            <div class="feature-facts">
+              <p><strong>Remember:</strong> The figures reflect the records you have entered. Missing or incomplete costs and expenses can affect the result.</p>
+              <p><strong>For demonstration:</strong> The example shown uses fictional honey sales, prices and costs.</p>
+            </div>
+          </div>
+          <figure>
+            <div class="hivetag-device hivetag-device--tablet-portrait">
+              <div class="hivetag-device__screen">
+                <img src="images/hivetag-finance-profit-loss.webp" alt="Illustrative HiveTag Profit and Loss sale detail with fictional honey product, quantity, unit price, cost per unit, gross revenue, cost of goods sold and profit" width="1178" height="1335" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>Example of a Profit &amp; Loss sale detail for a fictional product. The amounts are demonstration figures rather than actual business data. <a href="images/hivetag-finance-profit-loss.webp" target="_blank" rel="noopener">View full-size example</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-card" id="how-it-works">
+        <h2>How to use inventory &amp; finance in HiveTag</h2>
+        <div class="app-step-list">
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Record the items you hold</h3>
+              <p>Open Inventory on Premium and add the relevant equipment or stock records.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Enter expenses</h3>
+              <p>Record actual expenditure in the Expenses module rather than relying on memory.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Record sales</h3>
+              <p>Add your actual beekeeping sales to the Sales module, checking details before saving.</p>
+            </div>
+          </article>
+          <article class="app-step-card">
+            <span class="app-step-number" aria-hidden="true">4</span>
+            <div>
+              <h3>Review the totals</h3>
+              <p>Use Profit &amp; Loss to review recorded income and expenditure. Correct missing or duplicated entries before drawing conclusions.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card" id="example">
+        <h2>Example: a small honey sale and purchase</h2>
+        <div class="example-layout">
+          <div class="example-record">
+            <header>
+              <h3>Beekeeping finances</h3>
+              <p>Illustrative figures</p>
+            </header>
+            <dl>
+              <div><dt>Sales recorded</dt><dd>£60.00</dd></div>
+              <div><dt>Expenses recorded</dt><dd>£24.00</dd></div>
+              <div><dt>Difference</dt><dd>£36.00</dd></div>
+              <div><dt>Context</dt><dd>Only the example entries above</dd></div>
+            </dl>
+          </div>
+          <div class="mini-card example-next">
+            <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Understand what the figures represent</h3>
+            <p>The difference is based on the recorded entries alone. It does not account for missing costs, valuation of stock, tax or other accounting adjustments.</p>
+            <p class="muted-note"><small>Illustrative example, not a screenshot or a real account record.</small></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card" id="plans">
+        <h2>Inventory &amp; Finance: Free and Premium</h2>
+        <div class="grid">
+          <article class="plan-card">
+            <h3>Free Plan</h3>
+            <p class="plan-price">£0 per month</p>
+            <ul class="feature-list">
+              <li>Apiary and hive records</li>
+              <li>Tasks and logbook</li>
+              <li>Core record keeping for 1 active apiary and up to 2 active hives</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Start free</a>
+            </div>
+          </article>
+          <article class="plan-card highlight">
+            <h3>Premium Plan</h3>
+            <p class="plan-price">£4.99 / month</p>
+            <ul class="feature-list">
+              <li>Inventory records</li>
+              <li>Separate Sales and Expenses modules</li>
+              <li>Profit &amp; Loss tools</li>
+              <li>Unlimited apiaries and hives</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="/hivetag-app#pricing" class="btn btn-secondary">Compare all plan features</a>
+            </div>
+          </article>
+        </div>
+        <p class="muted-note">Free includes 1 active apiary and up to 2 active hives; Premium removes these limits. Both plans require an internet connection for normal record keeping.</p>
+      </section>
+
+      <section class="content-card" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>Can I record honey sales in HiveTag?</h3>
+            <p>Yes. Premium includes a Sales module for keeping the relevant records.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Can I track equipment I already own?</h3>
+            <p>Yes. Premium Inventory is designed for keeping records of equipment and stock.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Are finance tools part of HiveTag Free?</h3>
+            <p>The dedicated inventory and finance modules are Premium features.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Does HiveTag replace accounting software?</h3>
+            <p>No. The finance modules help organise beekeeping information; they are not intended to replace formal accounting or tax advice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>Related HiveTag features and beekeeping guides</h2>
+        <div class="grid grid-3">
+          <article class="mini-card">
+            <h3><a href="/hivetag-apiary-management">Apiary and hive records</a></h3>
+            <p>Keep a separate record of your colonies.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/hivetag-reports">Reports and exports</a></h3>
+            <p>Explore report and spreadsheet options for supported records.</p>
+          </article>
+          <article class="mini-card">
+            <h3><a href="/hivetag-help">Getting started with HiveTag</a></h3>
+            <p>Find practical setup steps.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card feature-final">
+        <h2>Understand your beekeeping records and costs</h2>
+        <p>Try the core record-keeping tools free, and explore Premium when your stock and finance records need a dedicated home.</p>
+        <div class="hero-actions">
+          <a href="https://beezknees-members.netlify.app/register" class="btn btn-primary">Create your free HiveTag account</a>
+          <a href="/hivetag-app" class="btn btn-secondary">Explore all HiveTag features</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>Contact &amp; Social</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-envelope social-icon" aria-hidden="true"></i> <a href="/contact" title="Send us a message">Contact</a></li>
+            <li>
+              <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
+
+              <a href="https://www.facebook.com/beezkneesbeekeeping" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Facebook">
+                BeezKnees
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-x-twitter social-icon" aria-hidden="true"></i>
+              <a href="https://x.com/HiveTagApp" target="_blank" rel="noopener noreferrer" aria-label="HiveTag on X">
+                @HiveTagApp
+              </a>
+            </li>
+            <li>
+              <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+              <a href="https://www.instagram.com/beezknees101/" target="_blank" rel="noopener noreferrer" aria-label="BeezKnees on Instagram">
+                @beezknees101
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+            <li><a href="/hive-problems">Hive Problems</a></li>
+            <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+            <li><a href="/bee-diseases">Bee Health</a></li>
+            <li><a href="/varroa-management">Varroa Management</a></li>
+            <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+            <li><a href="/hivetag-app">HiveTag</a></li>
+            <li><a href="/hivetag-association-partner-program">HiveTag Partner Programme</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Useful Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/downloads">Free Downloads</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/disclaimer">Educational Disclaimer</a></li>
+            <li><a href="#" data-open-cookie-settings>Cookie Settings</a></li>
+            <li><a href="/site-map">Site Map</a></li>
+            <li><a href="/donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Beekeeping Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/uk-beekeeping-associations">UK Beekeeping Associations Directory</a></li>
+            <li><a href="https://www.bbka.org.uk/" target="_blank" rel="noopener noreferrer">British Beekeepers Association</a></li>
+            <li><a href="https://www.cardiffbeekeepers.co.uk/" target="_blank" rel="noopener noreferrer">Cardiff, Vale and Valleys Beekeepers Association</a></li>
+            <li><a href="https://www.legislation.gov.uk/wsi/2015/1507/data.xht?view=snippet&amp;wrap=true" target="_blank" rel="noopener noreferrer">The Honey (Wales) Regulations 2015</a></li>
+            <li><a href="https://www.biodiversitywales.org.uk/Bee-Friendly" target="_blank" rel="noopener noreferrer">Wales Biodiversity Partnership</a></li>
+            <li><a href="https://www.nationalbeeunit.com/" target="_blank" rel="noopener noreferrer">BeeBase</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
+        <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
+      </div>
+    </footer>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <h2 id="mobileMenuTitle">Menu</h2>
+        <button class="mobile-close" id="closeMobileMenu" aria-label="Close mobile menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-content">
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/beekeeping-guides">Beekeeping Guides</a></li>
+          <li><a href="/hive-problems">Hive Problems</a></li>
+          <li><a href="/year-in-the-apiary">Apiary Calendar</a></li>
+          <li><a href="/bee-diseases">Bee Health</a></li>
+          <li><a href="/varroa-management">Varroa Management</a></li>
+          <li><a href="/swarm-queen">Swarm &amp; Queen Guides</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile hivetag-nav-item--current">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance" aria-current="page">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="mobile-menu-cta">
+          <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Try HiveTag Free
+          </a>
+          <a class="btn btn-secondary" href="https://beezknees-members.netlify.app/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+          <a class="btn btn-secondary" href="/hivetag-app">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            HiveTag Overview
+          </a>
+        </div>
+      </div>
+    </aside>
+    <div class="search-overlay" id="searchOverlay"></div>
+    <div class="search-panel" id="searchPanel" aria-label="Search panel">
+      <form class="search-form" role="search" onsubmit="return false;">
+        <input type="search" name="q" placeholder="Search all pages... e.g. spring build-up, swarm control, feeding" aria-label="Search all pages">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="cookie-popup" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle">
+      <div class="cookie-copy cookie-panel" id="cookieIntroPanel">
+        <span class="cookie-eyebrow">Privacy choices</span>
+        <h2 id="cookieBannerTitle">We use cookies to keep the site working and measure what helps visitors most.</h2>
+        <p>
+          Necessary cookies help core parts of the site work. Analytics cookies help us understand page use through Google Analytics, but only if you choose to allow them.
+          Read our <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+      <div class="cookie-copy cookie-panel cookie-settings-panel" id="cookieSettingsPanel" hidden>
+        <span class="cookie-eyebrow">Cookie settings</span>
+        <h2>Manage your cookie preferences</h2>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <strong>Strictly necessary</strong>
+            <p>Always active. These are needed for core site functions such as saving your cookie preference.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <span class="cookie-status-pill">Always on</span>
+          </div>
+        </div>
+        <div class="cookie-setting-row">
+          <div class="cookie-setting-text">
+            <label for="analyticsCookiesToggle"><strong>Analytics</strong></label>
+            <p>Allows Google Analytics so we can understand which pages are used and how visitors move around the site.</p>
+          </div>
+          <div class="cookie-setting-control">
+            <label class="cookie-switch" for="analyticsCookiesToggle">
+              <input type="checkbox" id="analyticsCookiesToggle">
+              <span class="cookie-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="cookie-actions" id="cookieIntroActions">
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="rejectCookies">Reject all</button>
+        <button type="button" class="cookie-btn cookie-btn-outline" id="openCookieSettings">Change settings</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="acceptCookies">Accept all</button>
+      </div>
+      <div class="cookie-actions" id="cookieSettingsActions" hidden>
+        <button type="button" class="cookie-btn cookie-btn-secondary" id="backToCookieIntro">Back</button>
+        <button type="button" class="cookie-btn cookie-btn-primary" id="saveCookieSettings">Save settings</button>
+      </div>
+    </div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <script src="js/search-data.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
+  </body>
+</html>

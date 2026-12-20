@@ -34,6 +34,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hivetag-navigation.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -118,7 +119,7 @@
               "@id": "https://beezknees.co.uk/#organization"
             },
             "datePublished": "2026-05-01",
-              "dateModified": "2026-08-15",
+              "dateModified": "2026-12-20",
             "primaryImageOfPage": {
               "@id": "https://beezknees.co.uk/swarm-queen#primaryimage"
             },
@@ -187,7 +188,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><span aria-current="page">Swarm &amp; Queen Guides</span></li>
-          <li><a href="/hivetag-app">HiveTag</a></li>
+          <li class="hivetag-nav-item hivetag-nav-item--desktop">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--desktop" id="hivetagNavToggleDesktop" aria-expanded="false" aria-controls="hivetagNavPanelDesktop">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--desktop" id="hivetagNavPanelDesktop" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
           <li>
             <a class="members-link" href="https://beezknees-members.netlify.app/login">
             Members Area
@@ -433,7 +470,7 @@
           <div class="content-card" id="overview">
             <p class="hero-kicker">Swarm &amp; Queen Management (UK)</p>
             <h2>Swarm &amp; Queen Management (UK)</h2>
-            <p class="article-updated"><strong>Last updated:</strong> 15 August 2026</p>
+            <p class="article-updated"><strong>Last updated:</strong> 20 December 2026</p>
             <p>Swarming and queen problems are where many beekeepers lose confidence. One inspection shows <a href="/queen-cups" title="What empty queen cups mean and when UK beekeepers should worry">queen cups</a>, the next shows sealed queen cells, then suddenly there are fewer bees, no eggs, or a queen that cannot be found. What matters most at that point is not panic, but understanding what stage the colony is in and choosing the right response.</p>
             <p>This section brings together the main BeezKnees guides on <a href="/queen-cell-guide" title="Queen cell identification and swarm vs supersedure guidance (UK)">queen cells</a>, <a href="/capped-queen-cells" title="What capped queen cells mean and what UK beekeepers should do next">capped queen cells</a>, <a href="/swarm-prevention" title="How to prevent swarming in UK honey bee colonies using practical swarm control methods">swarm control</a>, <a href="/split-hive" title="How to split a hive to prevent swarming in UK beekeeping">hive splits</a>, <a href="/virgin-queen-timeline" title="Virgin queen timeline after swarm, split or supersedure">virgin queen timing</a>, <a href="/supersedure-explained" title="Supersedure in bees and queen replacement explained">supersedure</a>, <a href="/queen-failing-signs" title="How to recognise a poor or failing queen">failing queen signs</a>, <a href="/drone-laying-queen" title="How to recognise a drone-laying queen">drone-laying queens</a>, <a href="/laying-workers-uk" title="Laying workers in queenless colonies">laying workers</a> and common <a href="/queenless-or-supersedure" title="How to tell the difference between a queenless colony and supersedure">queen-related problems</a>. Use it as a starting point if you are trying to work out what is happening in the hive, what to do next, or which guide you need first.</p>
             <p>It also links swarm decisions back to the wider beekeeping year: inspection timing, brood development, colony build-up and the <a href="/year-in-the-apiary" title="Monthly tasks in the apiary">seasonal changes in the colony</a>. If you understand when queens develop, how colonies build pressure in spring and what you should see during a normal <a href="/step-by-step-inspections" title="Step-by-step hive inspection guide for UK beekeepers">inspection</a>, swarm management becomes much easier to judge calmly.</p>
@@ -516,7 +553,7 @@
             <strong>Keep a continuous queen history with HiveTag:</strong>
             Queen management can quickly become difficult to follow once you start dealing with splits, swarms, introductions, supersedure or requeening. HiveTag Premium includes Queen Records, helping you keep queen details, status changes and important queen events together with the relevant hive history.
             <br>
-            <a class="btn btn-secondary" href="/hivetag-app" title="Learn more about HiveTag Queen Records">
+            <a class="btn btn-secondary" href="/hivetag-queen-records" title="Learn more about HiveTag Queen Records">
               Explore HiveTag Queen Records
             </a>
           </div>
@@ -750,7 +787,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2025 BeezKnees. All rights reserved.</span>
+        <span>&copy; 2026 BeezKnees. All rights reserved.</span>
         <span>Practical beekeeping guidance and resources for UK beekeepers.</span>
       </div>
     </footer>
@@ -773,6 +810,43 @@
           <li><a href="/bee-diseases">Bee Health</a></li>
           <li><a href="/varroa-management">Varroa Management</a></li>
           <li><span aria-current="page">Swarm &amp; Queen Guides</span></li>
+          <li class="hivetag-nav-item hivetag-nav-item--mobile">
+            <button type="button" class="hivetag-nav-toggle hivetag-nav-toggle--mobile" id="hivetagNavToggleMobile" aria-expanded="false" aria-controls="hivetagNavPanelMobile">
+              HiveTag <span class="hivetag-nav-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="hivetag-nav-panel hivetag-nav-panel--mobile" id="hivetagNavPanelMobile" hidden>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Hive management</p>
+                <ul class="hivetag-nav-links" aria-label="Hive management">
+                  <li><a href="/hivetag-apiary-management">Apiaries &amp; Hive Management</a></li>
+                  <li><a href="/hivetag-hive-inspections">Hive Inspections</a></li>
+                  <li><a href="/hivetag-queen-records">Queen Records</a></li>
+                  <li><a href="/hivetag-hive-health">Hive Health</a></li>
+                  <li><a href="/hivetag-feeding-records">Feeding Records</a></li>
+                  <li><a href="/hivetag-veterinary-medicines">Veterinary Medicines</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Tools &amp; guidance</p>
+                <ul class="hivetag-nav-links" aria-label="Tools &amp; guidance">
+                  <li><a href="/hivetag-weather-seasonal-guidance">Weather &amp; Seasonal Guidance</a></li>
+                  <li><a href="/hivetag-reports">Reports &amp; Printing</a></li>
+                  <li><a href="/hivetag-inventory-finance">Inventory &amp; Finance</a></li>
+                  <li><a href="/hivetag-nfc-tags">NFC Hive Tags</a></li>
+                </ul>
+              </div>
+              <div class="hivetag-nav-group">
+                <p class="hivetag-nav-heading">Getting started</p>
+                <ul class="hivetag-nav-links" aria-label="Getting started">
+                  <li><a href="/hivetag-app">HiveTag Overview</a></li>
+                  <li><a href="/hivetag-app#pricing">Pricing</a></li>
+                  <li><a href="/hivetag-help">Help &amp; User Guides</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/register">Register Free</a></li>
+                  <li><a href="https://beezknees-members.netlify.app/login">Sign In</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
         </ul>
         <div class="mobile-menu-cta">
           <a class="btn btn-primary" href="https://beezknees-members.netlify.app/register">
@@ -846,5 +920,6 @@
     </button>
     <script src="js/search-data.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/hivetag-navigation.js" defer></script>
   </body>
 </html>
