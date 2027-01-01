@@ -4,8 +4,9 @@
 // authorizes exactly one job. Production and other accounts are refused.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
 import { sweepStagingMemberships } from "./lifecycle-cleanup.mjs";
+import { campaignPreflight } from "./campaign-preflight.mjs";
 
-async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.get(name), fetcher = fetch) {
+async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.get(name), fetcher = fetch, suppressionStore) {
   const normalize = (value) => typeof value === "string" ? value.trim().toLowerCase() : "";
   const email = normalize(user.email);
   if (env("SUPABASE_URL") !== "https://ifftieqpxlychzrqetto.supabase.co" ||
@@ -21,6 +22,10 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
   if (free !== 11 || premium !== 12 || !apiKey) {
     throw new Error("Staging Brevo configuration is missing or unexpected.");
   }
+  if (!suppressionStore || typeof suppressionStore.has !== "function" ||
+      typeof suppressionStore.record !== "function") throw new Error("Suppression configuration missing");
+  const rememberedSuppression = await suppressionStore.has(email);
+  if (typeof rememberedSuppression !== "boolean") throw new Error("Unverified suppression status");
   const allowed = [free, premium];
   if (!["free", "premium"].includes(profile.subscription_level)) {
     throw new Error("Unexpected test membership level.");
@@ -72,13 +77,22 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
     return contact.emailBlacklisted || (contact.listUnsubscribed ?? []).some((id) => allowed.includes(id));
   }
 
+  const rememberProviderSuppression = async (contact) => {
+    if (suppressed(contact)) {
+      // Persist evidence before any unlink: Brevo may drop list-level
+      // unsubscribe state when the contact leaves that list.
+      await suppressionStore.record(email, contact.emailBlacklisted ? "global" : "list");
+    }
+  };
   let contact = await request("GET", path, undefined, true);
   if (!contact) {
+    if (rememberedSuppression) return { status: "suppressed", contactId: linkedId || null };
     if (!want) return { status: "not_subscribed", contactId: null };
     if (linkedId) throw new Error("Previously linked Brevo contact is missing; automatic recreation refused.");
     // Never upsert/merge a pre-existing contact. Never set emailBlacklisted.
     const created = await request("POST", "/contacts", { email, listIds: [target], updateEnabled: false });
     contact = validate(await request("GET", path));
+    await rememberProviderSuppression(contact);
     if (String(created.id) !== String(contact.id) || suppressed(contact) ||
         contact.listIds.length !== 1 || contact.listIds[0] !== target) {
       throw new Error("Created Brevo contact could not be verified.");
@@ -86,6 +100,7 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
     return { status: "subscribed", contactId: String(contact.id), listId: target };
   }
   validate(contact);
+  await rememberProviderSuppression(contact);
   // A Brevo contact is account-wide. Only the two explicitly configured staging
   // list memberships are ours to manage. Never change memberships in other lists.
   const managed = (ids) => ids.filter((id) => allowed.includes(id));
@@ -96,12 +111,12 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
   // Do not claim a completely unrelated contact for a test account that has
   // opted out. If there is an owned membership, still remove it safely.
   if (!linkedId && !want && ownedBefore.length === 0) {
-    return { status: suppressed(contact) ? "suppressed" : "not_subscribed", contactId: null };
+    return { status: (rememberedSuppression || suppressed(contact)) ? "suppressed" : "not_subscribed", contactId: null };
   }
 
   // Never override an existing campaign blocklist or list unsubscribe.
   // A suppressed contact is not added to either list, even when the app says yes.
-  const isSuppressed = suppressed(contact);
+  const isSuppressed = rememberedSuppression || suppressed(contact);
   const desired = want && !isSuppressed ? [target] : [];
   const remove = ownedBefore.filter((id) => !desired.includes(id));
   const add = desired.filter((id) => !ownedBefore.includes(id));
@@ -113,6 +128,7 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
       ...(remove.length ? { unlinkListIds: remove } : {}),
     });
     contact = validate(await request("GET", path));
+    await rememberProviderSuppression(contact);
     const ownedAfter = managed(contact.listIds);
     const unrelatedAfter = unrelated(contact.listIds);
     if (contact.id !== originalId || ownedAfter.length !== desired.length ||
@@ -172,6 +188,21 @@ Deno.serve(async (req) => {
   }
   if (!job) return reply(401, { error: "Invalid, expired or already claimed job" });
 
+  const suppressionStore = {
+    has: async (email) => {
+      const hash = await sha256(email.trim().toLowerCase());
+      const { data, error } = await admin.from("hivetag_brevo_suppressions_staging")
+        .select("email_hash").eq("email_hash", hash).maybeSingle();
+      if (error) throw new Error("Suppression lookup failed");
+      return !!data;
+    },
+    record: async (email, reason) => {
+      const hash = await sha256(email.trim().toLowerCase());
+      const { error } = await admin.from("hivetag_brevo_suppressions_staging")
+        .upsert({ email_hash: hash, reason }, { onConflict: "email_hash", ignoreDuplicates: true });
+      if (error) throw new Error("Suppression evidence could not be saved");
+    },
+  };
   const finish = async (status, outcome, retryable = false) => {
     const { error } = await admin.from(TABLE)
       .update({ status, outcome, retryable, finished_at: new Date().toISOString(),
@@ -185,6 +216,40 @@ Deno.serve(async (req) => {
     if (job.simulate_failure) {
       await finish("failed", "simulated_brevo_503", true);
       return reply(503, { error: "Simulated staging outage" });
+    }
+    if (job.job_kind === "campaign_preflight") {
+      const readState = async () => {
+        const { count, error: queueError } = await admin.from(TABLE)
+          .select("job_id", { head: true, count: "exact" })
+          .in("status", ["pending","processing","failed","dispatch_failed"])
+          .neq("job_kind", "campaign_preflight");
+        if (queueError || !Number.isSafeInteger(count)) throw new Error("Campaign queue state unavailable");
+        const norm=(email)=>typeof email==="string"?email.trim().toLowerCase():"";
+        const pilotEmails=[...new Set([norm(Deno.env.get("BREVO_STAGING_TEST_EMAIL")),
+          "cchorley19+hivetagtest2@gmail.com","cchorley19+hivetagtest3@gmail.com"].filter(Boolean))];
+        const { data, error } = await admin.from("profiles")
+          .select("user_id,email,marketing_email_consent,marketing_email_consent_updated_at,subscription_level,brevo_contact_id")
+          .in("email",pilotEmails);
+        if (error || !Array.isArray(data)) throw new Error("Campaign profile state unavailable");
+        const profiles=[];
+        for(const p of data){
+          const {data:a,error:authError}=await admin.auth.admin.getUserById(p.user_id);
+          if(authError||!a?.user)throw new Error("Campaign auth state unavailable");
+          const u=a.user;
+          if(u.banned_until&&!Number.isFinite(Date.parse(u.banned_until)))throw new Error("Unverified account status");
+          profiles.push({
+            userId:p.user_id,email:p.email,authEmail:u.email,authConfirmed:!!u.email_confirmed_at,
+            authConfirmedAt:u.email_confirmed_at??null,active:!u.deleted_at&&(!u.banned_until||Date.parse(u.banned_until)<=Date.now()),
+            consent:p.marketing_email_consent,consentUpdatedAt:p.marketing_email_consent_updated_at,
+            level:p.subscription_level,linkedId:p.brevo_contact_id??null,
+            rememberedSuppression:await suppressionStore.has(norm(p.email)),
+          });
+        }
+        return {outstanding:count,profiles};
+      };
+      const report=await campaignPreflight({env:(name)=>Deno.env.get(name),fetcher:fetch,readState});
+      await finish("succeeded", JSON.stringify({kind:"campaign_preflight",...report}));
+      return reply(200,{status:report.ready?"ready":"not_ready"});
     }
     if (job.job_kind === "lifecycle_audit" || job.job_kind === "lifecycle_cleanup") {
       // For cleanup the old account may no longer exist. The authoritative
@@ -233,7 +298,7 @@ Deno.serve(async (req) => {
       .eq("user_id", job.user_id).maybeSingle();
     if (profileError || !profile) throw new Error("Unable to read test profile");
     // Always reconcile the latest profile, not a stale event payload.
-    const result = await syncStagingBrevoConsent(auth.user, profile);
+    const result = await syncStagingBrevoConsent(auth.user, profile, (name) => Deno.env.get(name), fetch, suppressionStore);
     if (result.status === "not_enabled_for_account") {
       await finish("skipped", result.status);
       return reply(200, { status: "skipped" });
