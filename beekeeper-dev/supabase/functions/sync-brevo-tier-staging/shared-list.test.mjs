@@ -72,9 +72,14 @@ function mockBrevo(initial, options = {}) {
     }
   }
   const writes = () => requests.filter(r => r.method !== 'GET');
+  const saved = new Set(options.remembered ? [email] : []);
+  const store = {
+    has: async (addr) => { if (options.failSuppressionRead) throw Error("Suppression lookup failed"); return saved.has(addr); },
+    record: async (addr) => { if (options.failSuppressionWrite) throw Error("Suppression evidence could not be saved"); saved.add(addr); },
+  };
   const run = (p = profile(), u = defaultUser, e = {}) =>
-    sync(u, p, key => ({ ...envDefaults, ...e })[key], fetcher);
-  return { get, requests, writes, run };
+    sync(u, p, key => ({ ...envDefaults, ...e })[key], fetcher, store);
+  return { get, requests, writes, run, saved, clearRemoteUnsubscribe:()=>{state.listUnsubscribed=[];state.emailBlacklisted=false;} };
 }
 const lists = m => [...m.get().listIds].sort((a,b)=>a-b);
 const nonListFields = m => { const c = m.get(); delete c.listIds; return c; };
@@ -187,4 +192,31 @@ test('temporary Brevo API failure causes no unrelated list modifications',async(
   const m=mockBrevo(makeContact([8,11]),{failPut:true});
   await assert.rejects(m.run(profile({marketing_email_consent:false})),/HTTP 503/);
   assert.deepEqual(lists(m),[8,11]);
+});
+
+test('Brevo unsubscribe remains blocked after provider forgets list-level evidence on unlink', async()=>{
+  const m=mockBrevo(makeContact([8,11],{listUnsubscribed:[11]}));
+  assert.equal((await m.run()).status,'suppressed');
+  assert(m.saved.has(email));
+  assert.deepEqual(lists(m),[8]);
+  m.clearRemoteUnsubscribe();
+  assert.equal((await m.run(profile({subscription_level:'premium'}))).status,'suppressed');
+  assert.deepEqual(lists(m),[8]);
+  assert.equal(m.writes().length,1);
+});
+test('remembered suppression blocks new contact creation even if Brevo contact is missing',async()=>{
+  const m=mockBrevo(null,{remembered:true});
+  assert.equal((await m.run()).status,'suppressed');
+  assert.equal(m.writes().length,0);
+});
+test('failure to save suppression evidence prevents unlinking',async()=>{
+  const m=mockBrevo(makeContact([8,11],{listUnsubscribed:[11]}),{failSuppressionWrite:true});
+  await assert.rejects(m.run(),/evidence could not be saved/);
+  assert.equal(m.writes().length,0);
+  assert.deepEqual(lists(m),[8,11]);
+});
+test('suppression lookup outage prevents any Brevo call',async()=>{
+  const m=mockBrevo(makeContact([8]),{failSuppressionRead:true});
+  await assert.rejects(m.run(),/Suppression lookup failed/);
+  assert.equal(m.requests.length,0);
 });
