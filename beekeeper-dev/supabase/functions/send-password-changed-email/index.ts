@@ -69,7 +69,10 @@ Deno.serve(async (req) => {
               email: user.email,
             },
           ],
-          templateId: 8,
+          // Only the HiveTag staging project uses the staging confirmation template.
+          templateId: Deno.env.get("SUPABASE_URL") === "https://ifftieqpxlychzrqetto.supabase.co"
+            ? 31
+            : 8,
         }),
       }
     );
