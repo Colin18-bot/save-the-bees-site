@@ -8,7 +8,7 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
   const normalize = (value) => typeof value === "string" ? value.trim().toLowerCase() : "";
   const email = normalize(user.email);
   if (env("SUPABASE_URL") !== "https://ifftieqpxlychzrqetto.supabase.co" ||
-      !email || email !== normalize(env("BREVO_STAGING_TEST_EMAIL"))) {
+      !email || ![normalize(env("BREVO_STAGING_TEST_EMAIL")), "cchorley19+hivetagtest2@gmail.com"].includes(email)) {
     return { status: "not_enabled_for_account" };
   }
   if (!user.email_confirmed_at || normalize(profile.email) !== email) {
@@ -84,6 +84,11 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
     return { status: "subscribed", contactId: String(contact.id), listId: target };
   }
   validate(contact);
+  // An unlinked contact may be recovered only if its membership is already
+  // confined to these staging lists (e.g. creation succeeded before linking).
+  if (!linkedId && contact.listIds.length === 0) {
+    throw new Error("Unlinked existing contact failed staging ownership safety checks.");
+  }
 
   // Never override an existing campaign blocklist or list unsubscribe.
   // A suppressed contact is not added to either list, even when the app says yes.
@@ -175,17 +180,26 @@ Deno.serve(async (req) => {
       .select("email,subscription_level,marketing_email_consent,brevo_contact_id")
       .eq("user_id", job.user_id).maybeSingle();
     if (profileError || !profile) throw new Error("Unable to read test profile");
-    if (!profile.brevo_contact_id) {
-      await finish("skipped", "not_linked");
-      return reply(200, { status: "skipped" });
-    }
     // Always reconcile the latest profile, not a stale event payload.
     const result = await syncStagingBrevoConsent(auth.user, profile);
-    if (result.status === "not_enabled_for_account" || result.status === "suppressed") {
+    if (result.status === "not_enabled_for_account") {
       await finish("skipped", result.status);
       return reply(200, { status: "skipped" });
     }
-    if (result.contactId !== String(profile.brevo_contact_id)) throw new Error("Test contact ID mismatch");
+    if (profile.brevo_contact_id != null && result.contactId !== String(profile.brevo_contact_id)) {
+      throw new Error("Test contact ID mismatch");
+    }
+    if (profile.brevo_contact_id == null && result.contactId != null) {
+      const { data: linked, error: linkError } = await admin.from("profiles")
+        .update({ brevo_contact_id: result.contactId })
+        .eq("user_id", job.user_id).eq("email", profile.email).is("brevo_contact_id", null)
+        .select("user_id").maybeSingle();
+      if (linkError || !linked) throw new Error("Unable to save the verified test contact link");
+    }
+    if (result.status === "suppressed") {
+      await finish("skipped", result.status);
+      return reply(200, { status: "skipped" });
+    }
     await finish("succeeded", result.status + (result.listId ? ":" + result.listId : ""));
     return reply(200, { status: "succeeded" });
   } catch (err) {
