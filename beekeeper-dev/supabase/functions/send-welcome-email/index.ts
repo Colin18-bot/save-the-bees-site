@@ -201,7 +201,10 @@ Deno.serve(async (req: Request) => {
      */
     const brevoResult = await sendBrevoTemplateEmail(
       {
-        templateId: EMAIL_TEMPLATES.WELCOME,
+        // The staging duplicate has its own staging login link. Production retains C01.
+        templateId: SUPABASE_URL === "https://ifftieqpxlychzrqetto.supabase.co"
+          ? 30
+          : EMAIL_TEMPLATES.WELCOME,
 
         to: {
           email: user.email,
