@@ -25,7 +25,21 @@ function errorOutcome(error){
  return {code:"review_or_retry_required",retry:/state changed|HTTP request could not be completed|RPC unavailable|timeout/i.test(s)};
 }
 
-export function makeHandler({env,rpc,fetcher}){
+// Keep contact reads comfortably below the provider's general rate limit.
+// Per-job pacing, and no automatic retries within a job on 429/5xx. The
+// database dispatcher owns retry/backoff. Do not cache contact responses.
+export function paceBrevoReads(fetcher,{minIntervalMs=450,now=()=>Date.now(),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
+ let nextReadAt=0;
+ return async (url,options)=>{
+  if((options?.method??"GET")==="GET"){
+   const wait=nextReadAt-now();if(wait>0)await sleep(wait);
+   if(options?.signal?.aborted)throw Error("Brevo HTTP request could not be completed");
+   nextReadAt=now()+minIntervalMs;
+  }
+  return fetcher(url,options);
+ };
+}
+export function makeHandler({env,rpc,fetcher:transport,readIntervalMs=450}){
  return async req=>{
   if(env("SUPABASE_URL")!==PROJECT)return response(403,{error:"wrong_environment"});
   if(req.method!=="POST")return response(405,{error:"method_not_allowed"});
@@ -41,6 +55,7 @@ export function makeHandler({env,rpc,fetcher}){
   let job;
   try{job=await call("claim");}catch{return response(503,{error:"job_unavailable"});}
   if(!job)return response(401,{error:"invalid_or_expired_job"});
+  const fetcher=paceBrevoReads(transport,{minIntervalMs:readIntervalMs});
   const finish=async(status,outcome)=>{
    if(await call("finish",{status,outcome})!==true)throw Error("RPC unavailable");
   };
@@ -76,17 +91,23 @@ export function makeHandler({env,rpc,fetcher}){
     // Read-only dry run: check both lists plus all confirmed opted-in identities.
     // No suppression recording, link saves, creates or membership changes.
     const state=await checkSnapshot();
-    const report={eligible:0,wouldCreate:0,wouldUpdate:0,alreadyCorrect:0,suppressed:0,review:0};
+    const counts=()=>({eligible:0,wouldCreate:0,wouldUpdate:0,alreadyCorrect:0,suppressed:0,review:0});
+    const report={...counts(),byTier:{free:counts(),premium:counts()}};
     for(const p of state.profiles){
      if(p.consent===true&&!p.consentEvidenceValid){report.review++;continue;}
      if(!eligible(p))continue;
      report.eligible++;
+     const tier=report.byTier[p.level];tier.eligible++;
      try{
       const {user,profile}=toPolicy(p);
       const r=await syncProductionBrevoConsent(user,profile,env,fetcher,store,{mode:"audit"});
       const prop={would_create:"wouldCreate",would_update:"wouldUpdate",already_correct:"alreadyCorrect",suppressed:"suppressed"}[r.status];
-      if(!prop)report.review++;else report[prop]++;
-     }catch{report.review++;}
+      if(!prop){report.review++;tier.review++;}else{report[prop]++;tier[prop]++;}
+     }catch(error){
+      const e=errorOutcome(error);
+      if(e.retry||/^brevo_http_(401|403)$/.test(e.code))throw error;
+      report.review++;tier.review++;
+     }
     }
     const preflight=await campaignPreflight({env,fetcher,readState:checkSnapshot});
     await finish("succeeded",{kind:"inventory",...report,freeMembers:preflight.freeMembers,premiumMembers:preflight.premiumMembers,
