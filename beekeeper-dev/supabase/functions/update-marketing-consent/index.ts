@@ -236,7 +236,7 @@ serve(async (request: Request) => {
     // Consent is saved independently of temporary email-provider availability.
     const isPilot = SUPABASE_URL === "https://ifftieqpxlychzrqetto.supabase.co" &&
       typeof userData.user.email === "string" &&
-      [Deno.env.get("BREVO_STAGING_TEST_EMAIL")?.trim().toLowerCase(), "cchorley19+hivetagtest2@gmail.com"].includes(userData.user.email.trim().toLowerCase()) &&
+      [Deno.env.get("BREVO_STAGING_TEST_EMAIL")?.trim().toLowerCase(), "cchorley19+hivetagtest2@gmail.com", "cchorley19+hivetagtest3@gmail.com"].includes(userData.user.email.trim().toLowerCase()) &&
       !!userData.user.email_confirmed_at;
     return jsonResponse({
       success: true,
