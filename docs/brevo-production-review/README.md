@@ -1,6 +1,6 @@
 # HiveTag production Brevo sync — review candidate, 1 January 2027
 
-**Not deployed. Do not merge or execute as a live integration.** This folder contains production-specific policy modules and mock-only tests, not an active Edge Function or Supabase migration. The staging rehearsal remains separate. Main and staging deployment branches must remain untouched until separately approved.
+**Not deployed. Do not merge or execute as a live integration.** This folder contains production-specific policy modules, a worker adapter, inactive installation SQL, separate activation/scheduling SQL, a transactional fixture rehearsal and tests. Nothing has been deployed or placed in an active migration path. See ROLLOUT.md for approval gates and verification. The staging rehearsal remains separate. Main and staging deployment branches must remain untouched until separately approved.
 
 ## Configuration and scope
 
@@ -17,16 +17,10 @@
 - lifecycle-cleanup.mjs: audit both lists and repair only identities previously managed by HiveTag as verified by durable ownership records. Unknown identities block repair and require manual resolution. Preserve suppression evidence before unlink and other memberships. Recheck eligibility before mutation.
 - campaign-preflight.mjs: read both managed lists, verify counts/pagination, current eligible members, links, consent evidence, suppression and outstanding jobs; fail closed if the DB state changes. The result is a manual go/no-go check; it cannot disable Brevo's Send button.
 
-Run `node --test *.test.mjs` from this folder. All 59 tests passed using fictional addresses and fake credentials; no network/user records accessed by the tests.
+Run `node --test *.test.mjs` from this folder. All 70 tests passed using fictional addresses and fake credentials; no network/user records accessed by the tests.
 
-## Remaining implementation work (before deployment approval)
-
-1. Implement production-only private database migrations and worker adapter, initially disabled. No staging SQL migration may be applied to production. Verify against current production schema (read-only) and rehearse on isolated fixtures. Use a server-only queue and unguessable expiring one-time hashed job credentials, exact project/list guards, serial dispatcher, retry/backoff and sanitized statuses. Never expose the service role or provider key. No cron installed or enabled yet.
-2. Queue profile consent and tier updates and trusted auth-address changes/deletion; periodic discovery must include newly confirmed registration consent. Discovery must also notice bans/unconfirmation and provider suppression, without repeatedly recreating contacts. Address changes use the agreed Option B: reset affirmative to undecided, retain declines, clear old contact link, require fresh verified consent and enqueue old-address cleanup. Reconcile latest state, not stored event payload. New ownership ledger stores a protected address hash and verified provider identity, records intent before a possible external write and finalizes ownership after identity verification; recovery of ambiguous partial results must be manual/fail-closed. Ledger must outlive identity deletion for safe removal; minimize stored personal information. No automatic removal for unknown identities. Persist suppression ledger before any unlink, including stale address cleanup.
-3. Provide complete, consistent profile/auth/consent and suppression snapshots (without client exposure), with pagination or an authoritative bounded RPC; re-read immediately before write and again before campaign. Include all account states and validate complete result counts. Use exact recognized consent evidence. Use private configuration and bounded batches plus approval-gated activation; do not queue real backfill or create/update contacts merely by installing worker. Validate unconfirmed, opt-out, tier change, lost response, conflicting ownership and deletion on fixtures. Test prod adapter, triggers, RLS/grants, queue, rollback, and scheduled discovery before launch.
-4. After explicit approval for live installation, deploy with writes disabled; provision a separate contact-only key and configuration. Run read-only provider audit scoped to #3/#4 and currently eligible addresses, reporting aggregate intended creations, existing contacts, suppression and conflicts; no membership writes. Stop on any unexpected list members, target ambiguity, consent discrepancies or unreadable provider data.
-5. Obtain explicit approval for controlled initial sync (only eligible approved pilot account if available), then for initial bulk sync in bounded batches. Confirm expected 26 Free / 8 Premium is an upper bound, not a promise; current eligibility and Brevo opt-outs may lower it. Verify counts, preservation of unrelated lists and no unresolved errors. Ongoing automatic sync requires separate activation, with recurring health checks and alerts.
-6. Obtain separate approval for any campaign send. Run fresh preflight immediately before sending. Manual Brevo Send must not be used if not ready; no scheduled campaigns until operational controls reviewed.
+## Implementation status
+The production-specific SQL/worker adapter is prepared. The PostgreSQL fixture rehearsal passed in a rolled-back synthetic schema on staging. Real production runtime deployment, provider audit, cron activation, approved pilot and initial live synchronisation still require the separate approvals described in ROLLOUT.md. No production configuration was changed.
 
 ## Rollback
 
