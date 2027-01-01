@@ -31,119 +31,7 @@ const ALLOWED_SOURCES = new Set([
   "settings",
 ]);
 
-/*
- * HiveTag staging-only Brevo consent rehearsal.
- * Intentionally fail closed outside the dedicated staging project and test email.
- * No global blocklist, other list, transactional-email, or campaign changes.
- */
-async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.get(name), fetcher = fetch) {
-  const normalize = (value) => typeof value === "string" ? value.trim().toLowerCase() : "";
-  const email = normalize(user.email);
-  if (env("SUPABASE_URL") !== "https://ifftieqpxlychzrqetto.supabase.co" ||
-      !email || email !== normalize(env("BREVO_STAGING_TEST_EMAIL"))) {
-    return { status: "not_enabled_for_account" };
-  }
-  if (!user.email_confirmed_at || normalize(profile.email) !== email) {
-    throw new Error("Test account email is not confirmed or does not match its profile.");
-  }
-  const free = Number(env("BREVO_FREE_LIST_ID"));
-  const premium = Number(env("BREVO_PREMIUM_LIST_ID"));
-  const apiKey = env("BREVO_API_KEY");
-  if (free !== 11 || premium !== 12 || !apiKey) {
-    throw new Error("Staging Brevo configuration is missing or unexpected.");
-  }
-  const allowed = [free, premium];
-  if (!["free", "premium"].includes(profile.subscription_level)) {
-    throw new Error("Unexpected test membership level.");
-  }
-  if (typeof profile.marketing_email_consent !== "boolean") {
-    throw new Error("Test account has no explicit consent decision.");
-  }
-  const target = profile.subscription_level === "premium" ? premium : free;
-  const want = profile.marketing_email_consent;
-  const url = "https://api.brevo.com/v3";
-  const path = "/contacts/" + encodeURIComponent(email) + "?identifierType=email_id";
-  const linkedId = profile.brevo_contact_id == null ? "" : String(profile.brevo_contact_id).trim();
-
-  async function request(method, endpoint, body, allow404 = false) {
-    let response;
-    try {
-      response = await fetcher(url + endpoint, {
-      method,
-      headers: { "api-key": apiKey, "Content-Type": "application/json", accept: "application/json" },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      signal: AbortSignal.timeout(10000),
-      });
-    } catch {
-      throw new Error("Brevo HTTP request could not be completed.");
-    }
-    if (allow404 && response.status === 404) return null;
-    if (!response.ok) throw new Error("Brevo " + method + " request failed (HTTP " + response.status + ").");
-    if (response.status === 204) return {};
-    try { return await response.json(); } catch { throw new Error("Brevo returned an invalid response."); }
-  }
-
-  function validate(contact) {
-    if (!contact || normalize(contact.email) !== email || !Number.isSafeInteger(contact.id) ||
-        contact.id <= 0 || !Array.isArray(contact.listIds) ||
-        !contact.listIds.every((id) => allowed.includes(id)) ||
-        (linkedId && linkedId !== String(contact.id))) {
-      throw new Error("Brevo test contact identity or list membership failed safety checks.");
-    }
-    if (typeof contact.emailBlacklisted !== "boolean" ||
-        (contact.listUnsubscribed != null && (!Array.isArray(contact.listUnsubscribed) ||
-          !contact.listUnsubscribed.every(Number.isSafeInteger)))) {
-      throw new Error("Brevo suppression status could not be verified.");
-    }
-    return contact;
-  }
-
-  function suppressed(contact) {
-    return contact.emailBlacklisted || (contact.listUnsubscribed ?? []).some((id) => allowed.includes(id));
-  }
-
-  let contact = await request("GET", path, undefined, true);
-  if (!contact) {
-    if (!want) return { status: "not_subscribed", contactId: null };
-    if (linkedId) throw new Error("Previously linked Brevo contact is missing; automatic recreation refused.");
-    // Never upsert/merge a pre-existing contact. Never set emailBlacklisted.
-    const created = await request("POST", "/contacts", { email, listIds: [target], updateEnabled: false });
-    contact = validate(await request("GET", path));
-    if (String(created.id) !== String(contact.id) || suppressed(contact) ||
-        contact.listIds.length !== 1 || contact.listIds[0] !== target) {
-      throw new Error("Created Brevo contact could not be verified.");
-    }
-    return { status: "subscribed", contactId: String(contact.id), listId: target };
-  }
-  validate(contact);
-
-  // Never override an existing campaign blocklist or list unsubscribe.
-  // A suppressed contact is not added to either list, even when the app says yes.
-  const isSuppressed = suppressed(contact);
-  const desired = want && !isSuppressed ? [target] : [];
-  const remove = contact.listIds.filter((id) => !desired.includes(id));
-  const add = desired.filter((id) => !contact.listIds.includes(id));
-  const originalId = contact.id;
-  if (add.length || remove.length) {
-    // Use the verified contact ID rather than the email after the lookup.
-    await request("PUT", "/contacts/" + originalId + "?identifierType=contact_id", {
-      ...(add.length ? { listIds: add } : {}),
-      ...(remove.length ? { unlinkListIds: remove } : {}),
-    });
-    contact = validate(await request("GET", path));
-    if (contact.id !== originalId || contact.listIds.length !== desired.length ||
-        !desired.every((id) => contact.listIds.includes(id)) ||
-        (desired.length && suppressed(contact))) {
-      throw new Error("Brevo list changes could not be verified.");
-    }
-  }
-  return {
-    status: isSuppressed ? "suppressed" : want ? "subscribed" : "not_subscribed",
-    contactId: String(contact.id),
-    ...(desired.length ? { listId: target } : {}),
-  };
-}
-
+// Brevo calls now run only in the dedicated staging queue worker.
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -343,33 +231,17 @@ serve(async (request: Request) => {
       );
     }
 
-    // Only the allowlisted, confirmed test account can reach Brevo on staging.
-    let brevoSync;
-    try {
-      brevoSync = await syncStagingBrevoConsent(userData.user, profile);
-      if (brevoSync.contactId != null && brevoSync.contactId !== profile.brevo_contact_id) {
-        const { data: linked, error: linkError } = await admin
-          .from("profiles")
-          .update({ brevo_contact_id: brevoSync.contactId })
-          .eq("user_id", userId)
-          .eq("marketing_email_consent_updated_at", updatedAt)
-          .select("user_id")
-          .maybeSingle();
-        if (linkError || !linked) throw new Error("Brevo contact link was not saved; retry.");
-      }
-    } catch (syncError) {
-      // Do not log email addresses, API keys or Brevo response bodies.
-      console.error("Staging Brevo synchronisation failed:", syncError.message);
-      return jsonResponse({
-        success: false,
-        consentSaved: true,
-        error: "Consent was recorded, but staging Brevo synchronisation failed. Please retry.",
-      }, 502);
-    }
-
+    // The private staging database trigger queues changes for the linked pilot.
+    // No inline Brevo calls: the serial worker reconciles the latest consent/tier.
+    // Consent is saved independently of temporary email-provider availability.
+    const isLinkedPilot = SUPABASE_URL === "https://ifftieqpxlychzrqetto.supabase.co" &&
+      typeof userData.user.email === "string" &&
+      userData.user.email.trim().toLowerCase() === Deno.env.get("BREVO_STAGING_TEST_EMAIL")?.trim().toLowerCase() &&
+      !!userData.user.email_confirmed_at &&
+      !!profile.brevo_contact_id;
     return jsonResponse({
       success: true,
-      brevoSync,
+      brevoSync: { status: isLinkedPilot ? "queued" : "not_enabled_for_account" },
 
       consent: {
         marketingEmailConsent:
