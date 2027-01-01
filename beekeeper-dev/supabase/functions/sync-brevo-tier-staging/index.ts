@@ -3,6 +3,7 @@
 // No public client permission: a one-time random database-issued token
 // authorizes exactly one job. Production and other accounts are refused.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
+import { sweepStagingMemberships } from "./lifecycle-cleanup.mjs";
 
 async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.get(name), fetcher = fetch) {
   const normalize = (value) => typeof value === "string" ? value.trim().toLowerCase() : "";
@@ -164,7 +165,7 @@ Deno.serve(async (req) => {
     .update({ status: "processing", started_at: new Date().toISOString() })
     .eq("job_id", jobId).eq("token_hash", tokenHash).eq("status", "pending")
     .gt("dispatched_at", new Date(Date.now() - 10 * 60 * 1000).toISOString())
-    .select("job_id,user_id,simulate_failure").maybeSingle();
+    .select("job_id,user_id,simulate_failure,job_kind").maybeSingle();
   if (claimError) {
     console.error("Staging Brevo tier job claim failed");
     return reply(503, { error: "Job unavailable" });
@@ -184,6 +185,46 @@ Deno.serve(async (req) => {
     if (job.simulate_failure) {
       await finish("failed", "simulated_brevo_503", true);
       return reply(503, { error: "Simulated staging outage" });
+    }
+    if (job.job_kind === "lifecycle_audit" || job.job_kind === "lifecycle_cleanup") {
+      // For cleanup the old account may no longer exist. The authoritative
+      // lookup always resolves by the Brevo contact's current email address.
+      // A lookup error is not interpreted as a missing profile.
+      const lookup = async (email) => {
+        const { data: p, error } = await admin.from("profiles")
+          .select("user_id,email,marketing_email_consent,subscription_level")
+          .eq("email", email).maybeSingle();
+        if (error) throw new Error("Lifecycle profile lookup failed");
+        if (!p) return { kind: "missing" };
+        const { data: a, error: authError } = await admin.auth.admin.getUserById(p.user_id);
+        if (authError || !a?.user) throw new Error("Lifecycle auth lookup failed");
+        const u = a.user;
+        if (u.banned_until && !Number.isFinite(Date.parse(u.banned_until))) {
+          throw new Error("Unverified account status");
+        }
+        return {
+          kind: "found", profileEmail: p.email, authEmail: u.email,
+          authConfirmed: !!u.email_confirmed_at,
+          active: !u.deleted_at && (!u.banned_until || Date.parse(u.banned_until) <= Date.now()),
+          consent: p.marketing_email_consent, level: p.subscription_level,
+        };
+      };
+      const mode = job.job_kind === "lifecycle_audit" ? "audit" : "repair";
+      const summary = await sweepStagingMemberships({
+        env: (name) => Deno.env.get(name), fetcher: fetch, lookup, mode,
+      });
+      // Counts only; no addresses, contact identifiers, or secrets.
+      const outcome = JSON.stringify({ mode, ...summary });
+      if (summary.unexpected || summary.suppressionReview) {
+        await finish("failed", outcome, false);
+        return reply(409, { status: "review_required" });
+      }
+      await finish("succeeded", outcome);
+      return reply(200, { status: "succeeded" });
+    }
+    if (job.job_kind !== "reconcile") {
+      await finish("failed", "invalid_job_kind", false);
+      return reply(400, { error: "Invalid job kind" });
     }
     const { data: auth, error: authError } = await admin.auth.admin.getUserById(job.user_id);
     if (authError || !auth?.user) throw new Error("Unable to read test account");
@@ -216,7 +257,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     // No token, email, key, Brevo body or personal details in logs or responses.
     console.error("Staging Brevo tier sync failed");
-    const code = typeof err?.message === "string" ? err.message.match(/Brevo (?:GET|POST|PUT) request failed [(]HTTP ([0-9]{3})[)]/)?.[1] : null;
+    const code = typeof err?.message === "string" ? err.message.match(/Brevo (?:GET|POST|PUT)(?: request)? failed [(]?HTTP ([0-9]{3})[)]?/)?.[1] : null;
     const retryable = code ? [408, 425, 429].includes(Number(code)) || Number(code) >= 500 :
       !/safety checks|configuration|Unexpected test|no explicit consent|not confirmed|automatic recreation refused|contact ID mismatch/i.test(String(err?.message ?? ""));
     try { await finish("failed", code ? "brevo_http_" + code : "sync_failed", retryable); } catch { console.error("Job result could not be recorded"); }
