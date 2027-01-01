@@ -103,4 +103,4 @@ FOR EACH ROW WHEN (OLD.subscription_level IS DISTINCT FROM NEW.subscription_leve
 EXECUTE FUNCTION hivetag_brevo_test_internal.enqueue_tier_sync();
 COMMIT;
 -- After both Edge Functions are deployed:
--- SELECT cron.schedule('hivetag-brevo-staging-retry','10 seconds','SELECT hivetag_brevo_test_internal.dispatch_retry();');
+-- SELECT cron.schedule('hivetag-brevo-staging-retry','* * * * *','SELECT hivetag_brevo_test_internal.dispatch_retry();');
