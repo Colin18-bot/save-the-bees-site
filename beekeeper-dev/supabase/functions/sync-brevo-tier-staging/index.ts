@@ -8,7 +8,7 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
   const normalize = (value) => typeof value === "string" ? value.trim().toLowerCase() : "";
   const email = normalize(user.email);
   if (env("SUPABASE_URL") !== "https://ifftieqpxlychzrqetto.supabase.co" ||
-      !email || ![normalize(env("BREVO_STAGING_TEST_EMAIL")), "cchorley19+hivetagtest2@gmail.com"].includes(email)) {
+      !email || ![normalize(env("BREVO_STAGING_TEST_EMAIL")), "cchorley19+hivetagtest2@gmail.com", "cchorley19+hivetagtest3@gmail.com"].includes(email)) {
     return { status: "not_enabled_for_account" };
   }
   if (!user.email_confirmed_at || normalize(profile.email) !== email) {
