@@ -231,17 +231,16 @@ serve(async (request: Request) => {
       );
     }
 
-    // The private staging database trigger queues changes for the linked pilot.
+    // The private staging database trigger queues changes for the allowlisted pilots.
     // No inline Brevo calls: the serial worker reconciles the latest consent/tier.
     // Consent is saved independently of temporary email-provider availability.
-    const isLinkedPilot = SUPABASE_URL === "https://ifftieqpxlychzrqetto.supabase.co" &&
+    const isPilot = SUPABASE_URL === "https://ifftieqpxlychzrqetto.supabase.co" &&
       typeof userData.user.email === "string" &&
-      userData.user.email.trim().toLowerCase() === Deno.env.get("BREVO_STAGING_TEST_EMAIL")?.trim().toLowerCase() &&
-      !!userData.user.email_confirmed_at &&
-      !!profile.brevo_contact_id;
+      [Deno.env.get("BREVO_STAGING_TEST_EMAIL")?.trim().toLowerCase(), "cchorley19+hivetagtest2@gmail.com"].includes(userData.user.email.trim().toLowerCase()) &&
+      !!userData.user.email_confirmed_at;
     return jsonResponse({
       success: true,
-      brevoSync: { status: isLinkedPilot ? "queued" : "not_enabled_for_account" },
+      brevoSync: { status: isPilot ? "queued" : "not_enabled_for_account" },
 
       consent: {
         marketingEmailConsent:
