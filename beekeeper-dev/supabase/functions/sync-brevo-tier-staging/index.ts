@@ -1,5 +1,5 @@
 // @ts-nocheck
-// HiveTag staging rehearsal: process one committed membership-change job.
+// HiveTag staging rehearsal: process one committed, retryable consent/tier job.
 // No public client permission: a one-time random database-issued token
 // authorizes exactly one job. Production and other accounts are refused.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
@@ -143,24 +143,32 @@ Deno.serve(async (req) => {
   }
   const admin = createClient(PROJECT_URL, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
   // Atomically claim exactly one pending, recent job. No caller-supplied user ID.
+  const tokenHash = await sha256(token);
   const { data: job, error: claimError } = await admin.from(TABLE)
     .update({ status: "processing", started_at: new Date().toISOString() })
-    .eq("job_id", jobId).eq("token_hash", await sha256(token)).eq("status", "pending")
-    .gt("created_at", new Date(Date.now() - 15 * 60 * 1000).toISOString())
-    .select("job_id,user_id").maybeSingle();
+    .eq("job_id", jobId).eq("token_hash", tokenHash).eq("status", "pending")
+    .gt("dispatched_at", new Date(Date.now() - 10 * 60 * 1000).toISOString())
+    .select("job_id,user_id,simulate_failure").maybeSingle();
   if (claimError) {
     console.error("Staging Brevo tier job claim failed");
     return reply(503, { error: "Job unavailable" });
   }
   if (!job) return reply(401, { error: "Invalid, expired or already claimed job" });
 
-  const finish = async (status, outcome) => {
+  const finish = async (status, outcome, retryable = false) => {
     const { error } = await admin.from(TABLE)
-      .update({ status, outcome, finished_at: new Date().toISOString() })
-      .eq("job_id", job.job_id).eq("status", "processing");
+      .update({ status, outcome, retryable, finished_at: new Date().toISOString(),
+        ...(status === "failed" ? { last_failure: outcome, last_failure_at: new Date().toISOString() } : {}) })
+      .eq("job_id", job.job_id).eq("token_hash", tokenHash).eq("status", "processing");
     if (error) throw new Error("Unable to record job result");
   };
   try {
+    // Controlled one-shot outage simulation, set only by the private database dispatcher.
+    // It must fail before accessing the real Brevo API.
+    if (job.simulate_failure) {
+      await finish("failed", "simulated_brevo_503", true);
+      return reply(503, { error: "Simulated staging outage" });
+    }
     const { data: auth, error: authError } = await admin.auth.admin.getUserById(job.user_id);
     if (authError || !auth?.user) throw new Error("Unable to read test account");
     const { data: profile, error: profileError } = await admin.from("profiles")
@@ -184,7 +192,9 @@ Deno.serve(async (req) => {
     // No token, email, key, Brevo body or personal details in logs or responses.
     console.error("Staging Brevo tier sync failed");
     const code = typeof err?.message === "string" ? err.message.match(/Brevo (?:GET|POST|PUT) request failed [(]HTTP ([0-9]{3})[)]/)?.[1] : null;
-    try { await finish("failed", code ? "brevo_http_" + code : "sync_failed"); } catch { console.error("Job result could not be recorded"); }
+    const retryable = code ? [408, 425, 429].includes(Number(code)) || Number(code) >= 500 :
+      !/safety checks|configuration|Unexpected test|no explicit consent|not confirmed|automatic recreation refused|contact ID mismatch/i.test(String(err?.message ?? ""));
+    try { await finish("failed", code ? "brevo_http_" + code : "sync_failed", retryable); } catch { console.error("Job result could not be recorded"); }
     return reply(502, { error: "Staging tier sync failed" });
   }
 });
