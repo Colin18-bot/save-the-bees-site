@@ -46,7 +46,7 @@ export async function syncProductionBrevoConsent(user, profile, env, fetcher, su
   async function request(method, endpoint, body, allow404 = false) {
     if (method !== "GET") {
       if (mode !== "write") throw new Error("Audit must not write");
-      if (await assertCurrent(user, profile) !== true) throw new Error("Current account state changed or writes disabled");
+      if (await assertCurrent(user, profile, {method, contactId:method === "PUT" ? endpoint.match(/^\/contacts\/([1-9][0-9]*)\?/)[1] : null}) !== true) throw new Error("Current account state changed or writes disabled");
     }
     let response;
     try {
