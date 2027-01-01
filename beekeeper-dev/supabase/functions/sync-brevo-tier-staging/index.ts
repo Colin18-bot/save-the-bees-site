@@ -54,7 +54,8 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
   function validate(contact) {
     if (!contact || normalize(contact.email) !== email || !Number.isSafeInteger(contact.id) ||
         contact.id <= 0 || !Array.isArray(contact.listIds) ||
-        !contact.listIds.every((id) => allowed.includes(id)) ||
+        !contact.listIds.every((id) => Number.isSafeInteger(id) && id > 0) ||
+        new Set(contact.listIds).size !== contact.listIds.length ||
         (linkedId && linkedId !== String(contact.id))) {
       throw new Error("Brevo test contact identity or list membership failed safety checks.");
     }
@@ -84,18 +85,25 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
     return { status: "subscribed", contactId: String(contact.id), listId: target };
   }
   validate(contact);
-  // An unlinked contact may be recovered only if its membership is already
-  // confined to these staging lists (e.g. creation succeeded before linking).
-  if (!linkedId && contact.listIds.length === 0) {
-    throw new Error("Unlinked existing contact failed staging ownership safety checks.");
+  // A Brevo contact is account-wide. Only the two explicitly configured staging
+  // list memberships are ours to manage. Never change memberships in other lists.
+  const managed = (ids) => ids.filter((id) => allowed.includes(id));
+  const unrelated = (ids) => ids.filter((id) => !allowed.includes(id)).sort((a, b) => a - b);
+  const ownedBefore = managed(contact.listIds);
+  const unrelatedBefore = unrelated(contact.listIds);
+
+  // Do not claim a completely unrelated contact for a test account that has
+  // opted out. If there is an owned membership, still remove it safely.
+  if (!linkedId && !want && ownedBefore.length === 0) {
+    return { status: suppressed(contact) ? "suppressed" : "not_subscribed", contactId: null };
   }
 
   // Never override an existing campaign blocklist or list unsubscribe.
   // A suppressed contact is not added to either list, even when the app says yes.
   const isSuppressed = suppressed(contact);
   const desired = want && !isSuppressed ? [target] : [];
-  const remove = contact.listIds.filter((id) => !desired.includes(id));
-  const add = desired.filter((id) => !contact.listIds.includes(id));
+  const remove = ownedBefore.filter((id) => !desired.includes(id));
+  const add = desired.filter((id) => !ownedBefore.includes(id));
   const originalId = contact.id;
   if (add.length || remove.length) {
     // Use the verified contact ID rather than the email after the lookup.
@@ -104,8 +112,11 @@ async function syncStagingBrevoConsent(user, profile, env = (name) => Deno.env.g
       ...(remove.length ? { unlinkListIds: remove } : {}),
     });
     contact = validate(await request("GET", path));
-    if (contact.id !== originalId || contact.listIds.length !== desired.length ||
-        !desired.every((id) => contact.listIds.includes(id)) ||
+    const ownedAfter = managed(contact.listIds);
+    const unrelatedAfter = unrelated(contact.listIds);
+    if (contact.id !== originalId || ownedAfter.length !== desired.length ||
+        !desired.every((id) => ownedAfter.includes(id)) ||
+        JSON.stringify(unrelatedAfter) !== JSON.stringify(unrelatedBefore) ||
         (desired.length && suppressed(contact))) {
       throw new Error("Brevo list changes could not be verified.");
     }
